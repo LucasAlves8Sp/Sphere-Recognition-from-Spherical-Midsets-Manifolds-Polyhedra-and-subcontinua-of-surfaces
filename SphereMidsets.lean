@@ -9,3 +9,5 @@ public import SphereMidsets.RoundSphere
 public import SphereMidsets.Dimension
 public import SphereMidsets.Cohomology
 public import SphereMidsets.Exchange
+public import SphereMidsets.Hypotheses
+public import SphereMidsets.TheoremA

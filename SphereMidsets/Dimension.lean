@@ -174,4 +174,13 @@ theorem coveringDimLE_one_of_injective [CompactSpace X] [T2Space X] {f : X → �
   exact (coveringDimLE_one_of_isCompact hS).of_homeomorph
     (he.isEmbedding.toHomeomorph).symm
 
+/-- If `dim X ≤ k + 1` but not `≤ k`, then `dim X = k + 1`. -/
+theorem coveringDim_eq_succ {k : ℕ} (h1 : CoveringDimLE X (k + 1)) (h2 : ¬ CoveringDimLE X k) :
+    coveringDim X = k + 1 := by
+  have hle : coveringDim X ≤ ((k + 1 : ℕ) : ℕ∞) := coveringDim_le_iff.2 h1
+  have hlt : (k : ℕ∞) < coveringDim X := lt_of_not_ge fun h => h2 (coveringDim_le_iff.1 h)
+  have : ((k + 1 : ℕ) : ℕ∞) ≤ coveringDim X := by
+    rw [Nat.cast_add, Nat.cast_one]; exact Order.add_one_le_of_lt hlt
+  rw [le_antisymm hle this]; push_cast; rfl
+
 end SphereMidsets
