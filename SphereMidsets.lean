@@ -11,3 +11,4 @@ public import SphereMidsets.Cohomology
 public import SphereMidsets.Exchange
 public import SphereMidsets.Hypotheses
 public import SphereMidsets.TheoremA
+public import SphereMidsets.Carrier
