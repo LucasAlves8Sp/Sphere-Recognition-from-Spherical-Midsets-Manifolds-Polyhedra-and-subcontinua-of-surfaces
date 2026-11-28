@@ -12,3 +12,4 @@ public import SphereMidsets.Exchange
 public import SphereMidsets.Hypotheses
 public import SphereMidsets.TheoremA
 public import SphereMidsets.Carrier
+public import SphereMidsets.TheoremB2
