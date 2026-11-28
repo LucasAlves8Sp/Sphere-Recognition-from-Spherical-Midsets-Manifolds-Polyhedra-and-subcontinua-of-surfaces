@@ -1,6 +1,8 @@
 module
 
-public import SphereMidsets.Pi1Basic
+public import SphereMidsets.Pi1Defs
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!

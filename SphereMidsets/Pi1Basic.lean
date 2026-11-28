@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import SphereMidsets.Pi1Defs
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Homotopy.Lifting
 
@@ -19,13 +19,6 @@ namespace SphereMidsets
 universe u
 
 variable {X : Type u} [TopologicalSpace X]
-
-/-- The inclusion of a subset as a continuous map. -/
-def incl (A : Set X) : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-
-/-- The image `G(A, x) ≤ π₁(X, x)` of `π₁(A, x)` under the inclusion. -/
-def imgSub (A : Set X) (x : X) (hx : x ∈ A) : Subgroup (FundamentalGroup X x) :=
-  (FundamentalGroup.map (incl A) ⟨x, hx⟩).range
 
 /-- Change of base point along a path. -/
 abbrev pe {x y : X} (p : Path x y) : FundamentalGroup X x ≃* FundamentalGroup X y :=
@@ -75,9 +68,6 @@ theorem map_pe (A : Set X) {a b : A} (δ : Path a b) (g : FundamentalGroup A a) 
       pe (δ.map (incl A).continuous) (FundamentalGroup.map (incl A) a g) := by
   rw [pe_apply, pe_apply]
   exact grpd_map_conj (FundamentalGroupoid.map (incl A)) _ _
-
-/-- The inclusion `A' ↪ A` of a smaller subset, as a continuous map. -/
-def inclSub {A' A : Set X} (h : A' ⊆ A) : C(A', A) := ⟨inclusion h, continuous_inclusion h⟩
 
 theorem imgSub_mono {A' A : Set X} (h : A' ⊆ A) {x : X} (hx : x ∈ A') :
     imgSub A' x hx ≤ imgSub A x (h hx) := by

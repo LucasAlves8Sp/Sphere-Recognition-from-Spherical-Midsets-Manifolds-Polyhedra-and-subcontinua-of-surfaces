@@ -38,8 +38,9 @@ with coefficients in an `R`-module `L` (paper, §2.2, properties (C1)–(C4)). -
 structure CechCohomology (X : Type u) [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace.MetrizableSpace X] (R : Type v) [CommRing R]
     (L : Type w) [AddCommGroup L] [Module R L] where
-  /-- `H q C` is the Čech cohomology group `Ȟ^q(C; L)` of a closed subset `C ⊆ X` (the value on a
-  non-closed set is never used). -/
+  /-- `H q C` is the Čech cohomology group `Ȟ^q(C; L)` of a closed subset `C ⊆ X`. On non-closed
+  sets only `res`, `res_refl`, `res_trans` and `δ` mention `H`; no property is required there, so
+  any value (e.g. the Čech cohomology of `closure C`) satisfies the structure. -/
   H : ℕ → Set X → Type w'
   /-- The group structure on `Ȟ^q(C; L)`. -/
   [addCommGroup : ∀ q C, AddCommGroup (H q C)]
@@ -55,7 +56,9 @@ structure CechCohomology (X : Type u) [TopologicalSpace X] [CompactSpace X]
   /-- The Mayer–Vietoris connecting map `δ : Ȟ^q(A ∩ B) → Ȟ^{q+1}(A ∪ B)`. -/
   δ : ∀ (q : ℕ) (A B : Set X), H q (A ∩ B) →ₗ[R] H (q + 1) (A ∪ B)
   /-- (C1) closed Mayer–Vietoris: `δ` followed by restriction to `A` is zero
-  (Spanier 6.1.?, 6.4–6.6; exactness of the closed Mayer–Vietoris sequence of a compact space). -/
+  (exactness of the Mayer–Vietoris sequence of two closed subsets of a compact space for
+  Čech = Alexander–Spanier cohomology: Spanier, *Algebraic Topology*, Chapter 6, §§6.1 and 6.6;
+  Eilenberg–Steenrod, *Foundations*, Chapters I §15 and X; citation at section level). -/
   mv_res_δ_left : ∀ (q : ℕ) (A B : Set X), IsClosed A → IsClosed B → ∀ w : H q (A ∩ B),
     res (q + 1) subset_union_left (δ q A B w) = 0
   /-- (C1) `δ` followed by restriction to `B` is zero. -/
@@ -102,8 +105,9 @@ structure CechCohomology (X : Type u) [TopologicalSpace X] [CompactSpace X]
   sphere_vanish : ∀ (n : ℕ) (K : Set X) (q : ℕ), 2 ≤ n → IsClosed K →
     Nonempty (K ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) → 0 < q → q ≠ n - 1 →
       ∀ u : H q K, u = 0
-  /-- (C4) **Alexander duality** (Spanier 6.2): a proper closed subset `E` of a closed `K ≅ S^{n−1}`,
-  `n ≥ 2`, has `Ȟ^{n−1}(E; L) = 0`. -/
+  /-- (C4) A proper closed subset `E` of a closed `K ≅ S^{n−1}`, `n ≥ 2`, has `Ȟ^{n−1}(E; L) = 0`
+  (Alexander duality, Spanier 6.2; or directly: `E` misses a point, so it embeds in a cube
+  `I^{n−1}` and `Ȟ^{n−1}(I^{n−1}) = 0 → Ȟ^{n−1}(E)` is onto because `dim I^{n−1} = n − 1`). -/
   sphere_proper : ∀ (n : ℕ) (K E : Set X), 2 ≤ n → IsClosed K → IsClosed E → E ⊆ K → E ≠ K →
     Nonempty (K ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) → ∀ u : H (n - 1) E, u = 0
   /-- Degree zero: for closed `C ⊆ D` with `C` connected, restriction `Ȟ⁰(D) → Ȟ⁰(C)` is onto

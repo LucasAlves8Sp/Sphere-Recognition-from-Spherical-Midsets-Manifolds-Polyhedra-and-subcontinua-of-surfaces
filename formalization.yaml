@@ -1,0 +1,244 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Sphere recognition from spherical midsets (Theorems A and B)"
+  description: >-
+    Lean 4 / Mathlib formalization of Theorem A and Theorem B of the paper "Sphere recognition
+    from spherical midsets: closed manifolds, finite polyhedra, and subcontinua of surfaces"
+    (Lucas Alves de Almeida). Theorem A: a nondegenerate compact metric space whose midsets are
+    (n − 1)-spheres, n ≥ 2, has covering dimension n (also the general form for closed
+    k-manifold midsets). Theorem B: a nondegenerate closed topological manifold with a compatible
+    metric whose midsets are (n − 1)-spheres is homeomorphic to Sⁿ, for every n ≥ 2. Also
+    formalized: Example 2.1 and Lemmas 4.1, 4.2, 4.4(b,c) and 5.1. Results that Mathlib lacks
+    (Čech cohomology, dimension theory, universal covers, van Kampen, π₁(Sⁿ) = 0, the Poincaré
+    conjecture, and a bundled package of universal coefficients / Poincaré duality / Hurewicz /
+    Whitehead) enter as explicit, cited hypotheses, never as Lean axioms. The paper's open
+    Conjecture 1.1 is neither assumed nor claimed.
+  authors:
+    - "Lucas Alves de Almeida (ORCID 0009-0009-5606-7291)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Lucas Alves de Almeida"
+
+classification:
+  arxiv: ["math.GN", "math.GT"]
+  msc2020: ["54E35", "57N65", "54F15", "55M10"]
+
+sources:
+  - title: "Sphere recognition from spherical midsets: closed manifolds, finite polyhedra, and subcontinua of surfaces"
+    authors:
+      - "Lucas Alves de Almeida"
+    type: "paper"
+    location: "Preprint (version sphere_recognition_2.pdf, 32 pp.); not yet publicly posted at the time of formalization"
+    relationship: "formalizes"
+    note: "Not peer reviewed. Section and statement numbers are those of this version."
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "Metric characterizations of dimension for separable metric spaces"
+    authors:
+      - "L. Janos"
+      - "H. Martin"
+    type: "paper"
+    location: "Proc. Amer. Math. Soc. 70 (1978), 209-212"
+    relationship: "background"
+    note: "Theorem 1, one direction, used as the explicit hypothesis JanosMartin."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Algebraic Topology"
+    authors:
+      - "A. Hatcher"
+    type: "book"
+    location: "Cambridge University Press, 2002"
+    relationship: "background"
+    note: "Source of the hypotheses UniversalCover, VanKampen, SphereSimplyConnected and of the components of HomotopySphereRecognition."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved (Comparator-checked, standard axioms only) from explicit hypotheses: the 11 statements
+    listed under alignment. Not formalized: Theorems C and D, Sections 6-10 (three-page books,
+    polyhedra, boundary charts, the exchange graph, subcontinua of surfaces, ANR consequences),
+    Lemmas 4.5, 4.6 and 7.1, figures and remarks.
+  # 0 in the library and Solution.lean. Challenge.lean has one `sorry` per compared statement
+  # (11), which is the statement-file convention.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "SphereMidsets.Paper.theorem_A"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "CechCohomology"
+          source: "see the docstring of CechCohomology in Challenge.lean"
+        - statement: "JanosMartin"
+          source: "see the docstring of JanosMartin in Challenge.lean"
+        - statement: "DimManifold"
+          source: "see the docstring of DimManifold in Challenge.lean"
+    - declaration: "SphereMidsets.Paper.theorem_A_general"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "CechCohomology"
+          source: "see the docstring of CechCohomology in Challenge.lean"
+        - statement: "CechCohomology.ManifoldTop"
+          source: "see the docstring of CechCohomology.ManifoldTop in Challenge.lean"
+        - statement: "JanosMartin"
+          source: "see the docstring of JanosMartin in Challenge.lean"
+        - statement: "DimManifold"
+          source: "see the docstring of DimManifold in Challenge.lean"
+    - declaration: "SphereMidsets.Paper.theorem_B"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "CechCohomology"
+          source: "see the docstring of CechCohomology in Challenge.lean"
+        - statement: "JanosMartin"
+          source: "see the docstring of JanosMartin in Challenge.lean"
+        - statement: "DimManifold"
+          source: "see the docstring of DimManifold in Challenge.lean"
+        - statement: "CechCohomology.HomotopySphereRecognition (bundled)"
+          source: "see the docstring of CechCohomology.HomotopySphereRecognition in Challenge.lean"
+        - statement: "UniversalCover"
+          source: "see the docstring of UniversalCover in Challenge.lean"
+        - statement: "VanKampen"
+          source: "see the docstring of VanKampen in Challenge.lean"
+        - statement: "SphereSimplyConnected"
+          source: "see the docstring of SphereSimplyConnected in Challenge.lean"
+        - statement: "TopPoincare"
+          source: "see the docstring of TopPoincare in Challenge.lean"
+        - statement: "CechCohomology.ManifoldTop"
+          source: "see the docstring of CechCohomology.ManifoldTop in Challenge.lean"
+        - statement: "CechCohomology.SurfaceRecognition"
+          source: "see the docstring of CechCohomology.SurfaceRecognition in Challenge.lean"
+    - declaration: "SphereMidsets.Paper.lemma_5_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "UniversalCover"
+          source: "see the docstring of UniversalCover in Challenge.lean"
+        - statement: "VanKampen"
+          source: "see the docstring of VanKampen in Challenge.lean"
+        - statement: "SphereSimplyConnected"
+          source: "see the docstring of SphereSimplyConnected in Challenge.lean"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (Anthropic) agent session with file and shell tools"
+      tool_setup: >-
+        Lean code written in an agent session of 2026-11-28 and compiled with Lake in a Linux
+        cloud container (Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55).
+        Two fresh agents without access to the proofs reviewed the statements and hypotheses
+        against the paper (reports/reviews).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+  spend_usd: "not tracked"
+  notes: "TODO(Lucas): describe the roles of AI and of human review"
+
+fidelity:
+  divergences: >-
+    (1) Čech cohomology is an explicit structure CechCohomology X R L recording properties
+    (C1)-(C4) of the paper and normalizations for spheres; further facts true for Čech cohomology
+    (ManifoldTop, SurfaceRecognition, HomotopySphereRecognition) are separate hypotheses about
+    the same structure. (2) Covering dimension is defined in the project (CoveringDimLE,
+    coveringDim), Engelking 1.6.7. (3) Lemma 4.4(b,c) carry the extra hypothesis dim X ≤ n, which
+    Theorem A supplies. (4) Lemma 5.1 assumes local path connectedness (the paper derives it in
+    Section 2.3); in Theorem B it follows from the manifold structure. (5) theorem_A_general
+    assumes X connected (for spherical midsets this is Lemma 4.1). (6) Theorem B for n ≥ 3 uses
+    the bundled hypothesis HomotopySphereRecognition for Steps 2 (second half) to 4 of the proof
+    of Theorem 5.2; the paper's own steps (Lemma 5.1, Lemma 4.2, Theorem A) are proved. (7) The
+    proof of Theorem A, Step 3, uses Mayer-Vietoris on K ∪ K' and vanishing on the proper closed
+    set K ∩ K' instead of relative cohomology and the local fundamental class.
+
+review:
+  status: "AI review only; no human review of the Lean code"
+  reviewers:
+    - "none"
+  notes: "TODO(Lucas): describe the roles of AI and of human review"
+
+alignment:
+  namespace: "SphereMidsets.Paper"
+  statements:
+    - source: "Example 2.1"
+      lean: "SphereMidsets.Paper.example_2_1"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "The round sphere Sⁿ ⊂ ℝⁿ⁺¹ with the chordal metric has spherical midsets of dimension n − 1 (non-vacuity witness)."
+      hypotheses: []
+    - source: "Lemma 4.1"
+      lean: "SphereMidsets.Paper.lemma_4_1"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Connectedness of a nondegenerate compact metric space with spherical midsets, n ≥ 2."
+      hypotheses: []
+    - source: "Lemma 4.2"
+      lean: "SphereMidsets.Paper.lemma_4_2"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Ȟ^q(X; L) = 0 for 1 ≤ q ≤ n − 2, for every Čech cohomology structure."
+      hypotheses: ["CechCohomology"]
+    - source: "Lemma 4.4(b)"
+      lean: "SphereMidsets.Paper.lemma_4_4_b"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Carrier lemma: Ȟⁿ(X; F) ≠ 0 implies Ȟⁿ(X; F) ≅ F. Extra hypothesis dim X ≤ n (which Theorem A provides)."
+      hypotheses: ["CechCohomology"]
+    - source: "Lemma 4.4(c)"
+      lean: "SphereMidsets.Paper.lemma_4_4_c"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Carrier lemma: Ȟⁿ(X; F) ≠ 0 implies Ȟ^{n−1}(X; F) = 0. Extra hypothesis dim X ≤ n."
+      hypotheses: ["CechCohomology"]
+    - source: "Lemma 4.3 / Theorem A, general form"
+      lean: "SphereMidsets.Paper.theorem_A_general"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Closed connected k-manifold midsets, k ≥ 1, give covering dimension k + 1 (connectedness of X assumed)."
+      hypotheses: ["CechCohomology", "CechCohomology.ManifoldTop", "JanosMartin", "DimManifold"]
+    - source: "Theorem A"
+      lean: "SphereMidsets.Paper.theorem_A"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Spherical midsets of dimension n − 1, n ≥ 2: covering dimension n."
+      hypotheses: ["CechCohomology", "JanosMartin", "DimManifold"]
+    - source: "Lemma 5.1"
+      lean: "SphereMidsets.Paper.lemma_5_1"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "n ≥ 3, semilocally simply connected (and locally path connected, assumed here): simply connected."
+      hypotheses: ["UniversalCover", "VanKampen", "SphereSimplyConnected"]
+    - source: "Theorem 5.2 (Theorem B), n = 2"
+      lean: "SphereMidsets.Paper.theorem_B_two"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Closed manifold of unspecified dimension with circle midsets is homeomorphic to S²."
+      hypotheses: ["CechCohomology", "CechCohomology.ManifoldTop", "CechCohomology.SurfaceRecognition", "JanosMartin", "DimManifold"]
+    - source: "Theorem 5.2 (Theorem B), n ≥ 3"
+      lean: "SphereMidsets.Paper.theorem_B_ge_three"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "Closed manifold of unspecified dimension with (n − 1)-sphere midsets is homeomorphic to Sⁿ."
+      hypotheses: ["CechCohomology", "JanosMartin", "DimManifold", "CechCohomology.HomotopySphereRecognition (bundled)", "UniversalCover", "VanKampen", "SphereSimplyConnected", "TopPoincare"]
+    - source: "Theorem 5.2 (Theorem B)"
+      lean: "SphereMidsets.Paper.theorem_B"
+      module: "Solution"
+      status: "proved from explicit hypotheses"
+      note: "All n ≥ 2 (case split of the two previous statements)."
+      hypotheses: ["all of the above"]

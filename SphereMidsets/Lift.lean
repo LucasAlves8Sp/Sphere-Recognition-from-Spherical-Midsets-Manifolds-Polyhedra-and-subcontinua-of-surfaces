@@ -1,6 +1,7 @@
 module
 
 public import SphereMidsets.HypothesesPi1
+public import SphereMidsets.Pi1Basic
 public import Mathlib.Topology.Compactness.Compact
 
 /-!

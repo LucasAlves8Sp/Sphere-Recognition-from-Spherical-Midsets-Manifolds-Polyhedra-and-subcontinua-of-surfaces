@@ -13,6 +13,7 @@ public import SphereMidsets.Hypotheses
 public import SphereMidsets.TheoremA
 public import SphereMidsets.Carrier
 public import SphereMidsets.TheoremB2
+public import SphereMidsets.Pi1Defs
 public import SphereMidsets.Pi1Basic
 public import SphereMidsets.HypothesesPi1
 public import SphereMidsets.Lift

@@ -30,7 +30,7 @@ be a closed connected `n`-manifold which is simply connected and has `Ȟⁱ(X; L
 
 True when `Hfam L` is Čech cohomology with coefficients in `L`; this is Steps 2–4 of the proof of
 Theorem 5.2 in the paper: Čech and singular cohomology agree on manifolds (E. H. Spanier,
-*Algebraic Topology*, Corollary 6.9.5 and Theorem 6.9.1); taking `L = Hᵢ(X; ℤ)` (a countable
+*Algebraic Topology*, Ch. 6 §9); taking `L = Hᵢ(X; ℤ)` (a countable
 group, hence realised in every universe) the universal coefficient theorem (Hatcher, Theorem 3.2)
 gives `Hᵢ(X; ℤ) = 0` for `1 ≤ i ≤ n − 2`; `X` is orientable (Hatcher, Proposition 3.25), so
 Poincaré duality (Hatcher, Theorem 3.30, Proposition 3.29) gives `H_{n−1}(X; ℤ) = 0`,

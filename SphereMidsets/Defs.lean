@@ -62,7 +62,9 @@ def IsClosedManifold (K : Type*) [TopologicalSpace K] (k : ℕ) : Prop :=
 
 /-- **Lebesgue covering dimension at most `m`**: every finite open cover of `X` has a finite open
 refinement of order at most `m + 1`, i.e. each point lies in at most `m + 1` of its members
-(Engelking, *Dimension Theory*, 1.6.7 and 3.1.1; Hurewicz–Wallman, Ch. V). -/
+(Engelking, *Dimension Theory*, 1.6.7 and 3.1.1; Hurewicz–Wallman, Ch. V). This is the standard
+Lebesgue covering dimension for normal spaces, in particular for the compact metric spaces used
+here; the empty space gets dimension `0` rather than `−1`. -/
 def CoveringDimLE (X : Type*) [TopologicalSpace X] (m : ℕ) : Prop :=
   ∀ (N : ℕ) (U : Fin N → Set X), (∀ i, IsOpen (U i)) → (⋃ i, U i) = univ →
     ∃ (M : ℕ) (V : Fin M → Set X), (∀ j, IsOpen (V j)) ∧ (⋃ j, V j) = univ ∧

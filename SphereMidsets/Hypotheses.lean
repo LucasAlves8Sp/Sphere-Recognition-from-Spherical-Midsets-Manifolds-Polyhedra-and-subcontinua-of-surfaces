@@ -1,6 +1,7 @@
 module
 
 public import SphereMidsets.Cohomology
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.Bases
 
@@ -47,8 +48,8 @@ Lebesgue covering dimension exactly `k`.
 Source: W. Hurewicz and H. Wallman, *Dimension Theory*, Princeton 1941, Theorem IV.1 (`dim ℝᵏ = k`,
 `dim Iᵏ = k`), Theorem III.1 / V.8 (monotonicity and agreement of dimensions) and the sum theorem
 Theorem III.2 (a separable metric space that is a countable union of closed sets of dimension
-`≤ k` has dimension `≤ k`); see also R. Engelking, *Dimension Theory*, 1978, Theorems 1.8.2,
-1.5.3 and 3.1.8. -/
+`≤ k` has dimension `≤ k`); see also R. Engelking, *Dimension Theory*, 1978, Chapters 1 and 3 (citation at chapter
+level). -/
 def DimManifold : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] (k : ℕ), IsClosedManifold M k → coveringDim M = k
 
@@ -60,10 +61,12 @@ subset `E ⊊ K` has `Ȟᵏ(E; F₂) = 0`.
 
 True for Čech cohomology with `F₂` coefficients: a closed connected manifold is `F₂`-orientable
 with `Hᵏ(K; F₂) ≅ F₂` (Hatcher, *Algebraic Topology*, Theorem 3.26 and the universal coefficient
-theorem over a field), Čech and singular cohomology agree on manifolds (Spanier 6.9.5); and a
-proper closed `E` lies in the noncompact connected open manifold `K ∖ {p}`, whose open
-neighbourhoods of `E` have vanishing top cohomology over a field (Hatcher, Proposition 3.29), so
-`Ȟᵏ(E) = lim Ȟᵏ(U) = 0` by continuity (Spanier 6.6.2). -/
+theorem over a field), Čech and singular cohomology agree on manifolds (Spanier, Ch. 6 §9); and
+a proper closed `E` misses a point `p`, so it has a basis of open neighbourhoods `U ⊆ K ∖ {p}`;
+every component of such a `U` is a noncompact connected `k`-manifold, whose top cohomology over a
+field vanishes (Hatcher, Proposition 3.29), so `Ȟᵏ(E) = lim Ȟᵏ(U) = 0` by continuity (Spanier,
+Ch. 6 §6). The coefficients are `F₂` because over `ℤ` the first clause fails for non-orientable
+`K` (`Ȟ²(ℝP²; ℤ) = ℤ/2`). -/
 def CechCohomology.ManifoldTop (H : CechCohomology X (ZMod 2) (ZMod 2)) : Prop :=
   ∀ (k : ℕ) (K : Set X), 1 ≤ k → IsClosed K → IsClosedManifold K k →
     Nonempty (H.H k K ≃ₗ[ZMod 2] ZMod 2) ∧
@@ -76,8 +79,8 @@ True for Čech cohomology with `F₂` coefficients: by the classification of clo
 (e.g. W. S. Massey, *Algebraic Topology: An Introduction*, GTM 56, Chapter 1, Theorem 5.1) a
 closed connected surface is `S²`, a connected sum of tori, or a connected sum of projective
 planes, and the latter two have `H¹(·; F₂) ≠ 0` (Massey, Chapter 4, §5; Hatcher, Example 2.36
-and Corollary 3A.6 / the universal coefficient theorem); Čech and singular cohomology agree on
-manifolds (Spanier 6.9.5). -/
+and the universal coefficient theorem); Čech and singular cohomology agree on manifolds
+(Spanier, Ch. 6 §9). -/
 def CechCohomology.SurfaceRecognition (H : CechCohomology X (ZMod 2) (ZMod 2)) : Prop :=
   IsClosedManifold X 2 → (∀ u : H.H 1 univ, u = 0) →
     Nonempty (X ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
