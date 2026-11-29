@@ -1,0 +1,25 @@
+{
+  "challenge_module": "ChallengeExt",
+  "solution_module": "SolutionExt",
+  "theorem_names": [
+    "SphereMidsets.PaperExt.invarianceOfDomain_one",
+    "SphereMidsets.PaperExt.lemma_4_5",
+    "SphereMidsets.PaperExt.lemma_4_5_two",
+    "SphereMidsets.PaperExt.lemma_4_6",
+    "SphereMidsets.PaperExt.lemma_4_6_loveland",
+    "SphereMidsets.PaperExt.lemma_7_1",
+    "SphereMidsets.PaperExt.lemma_7_3",
+    "SphereMidsets.PaperExt.prop_10_1_a",
+    "SphereMidsets.PaperExt.prop_10_1_b",
+    "SphereMidsets.PaperExt.cor_10_5",
+    "SphereMidsets.PaperExt.cor_9_3",
+    "SphereMidsets.PaperExt.theorem_9_5"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,6 +1,6 @@
 module
 
-public import SphereMidsets.Ext.HypothesesPaper
+public import SphereMidsets.Ext.HypothesesSec10
 public import SphereMidsets.Ext.Lemma46
 public import SphereMidsets.TheoremB
 

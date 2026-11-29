@@ -1,6 +1,6 @@
 name = "SphereMidsets"
 version = "0.1.0"
-defaultTargets = ["SphereMidsets", "Solution"]
+defaultTargets = ["SphereMidsets", "Solution", "SolutionExt"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,10 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "ChallengeExt"
+roots = ["ChallengeExt"]
+
+[[lean_lib]]
+name = "SolutionExt"

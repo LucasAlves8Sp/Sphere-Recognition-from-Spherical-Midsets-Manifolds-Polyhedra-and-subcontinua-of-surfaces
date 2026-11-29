@@ -10,7 +10,8 @@ for m in re.finditer(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not dep
     axs = {a.strip() for a in (m.group(2) or "").split(",") if a.strip()}
     if not axs <= ALLOWED:
         bad.append((m.group(1), sorted(axs - ALLOWED)))
-expected = sum(1 for l in open("scripts/axioms.lean") if l.startswith("#print axioms"))
+import os
+expected = sum(1 for l in open(os.environ.get("AXIOMS_FILE", "scripts/axioms.lean")) if l.startswith("#print axioms"))
 print(f"declarations audited: {n} (expected {expected})")
 for d, a in bad:
     print(f"FORBIDDEN AXIOMS in {d}: {a}")
