@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import SphereMidsets.Defs
 
 /-!
 # External theorems used by the extension (Lemmas 4.5, 4.6, Sections 6–10)
@@ -23,5 +23,18 @@ Source: L. E. J. Brouwer, *Beweis der Invarianz des n-dimensionalen Gebietes*, M
 def InvarianceOfDomain (m : ℕ) : Prop :=
   ∀ (U : Set (EuclideanSpace ℝ (Fin m))) (f : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m)),
     IsOpen U → ContinuousOn f U → InjOn f U → IsOpen (f '' U)
+
+universe u
+
+/-- **Loveland's local connectedness theorem**, in the form used in §2.3 of the paper: a
+nondegenerate compact metric space whose midsets are all homeomorphic to `S^{n−1}`, `n ≥ 2`, is
+locally connected (hence a Peano continuum).
+
+Source: L. D. Loveland, *Metric spaces with connected midsets*, Houston J. Math. 3 (1977),
+495–501, Theorems 2.2–2.3, which the paper applies to midsets that are nondegenerate,
+path-connected, locally connected continua. Only the case of spherical midsets is stated here. -/
+def LovelandLocallyConnected : Prop :=
+  ∀ (Y : Type u) [MetricSpace Y] [CompactSpace Y] (n : ℕ), 2 ≤ n → Nontrivial Y →
+    HasSphericalMidsets Y n → LocallyConnectedSpace Y
 
 end SphereMidsets

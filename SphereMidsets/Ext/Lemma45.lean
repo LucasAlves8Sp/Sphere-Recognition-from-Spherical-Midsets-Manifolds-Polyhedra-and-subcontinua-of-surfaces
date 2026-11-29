@@ -63,31 +63,14 @@ theorem padEmb_injective {j m : ℕ} (hjm : j ≤ m) : Function.Injective (padEm
   have := congrArg (fun v : EuclideanSpace ℝ (Fin m) => v ⟨i, by omega⟩) h
   simpa [padEmb, i.2] using this
 
-/-- **Lemma 4.5.** Let `n ≥ 2` and let `X` have spherical midsets of dimension `n − 1`. No open
-subset of `X` is homeomorphic to `ℝʲ` with `1 ≤ j ≤ n − 1`.
-
-External hypothesis: invariance of domain in `ℝ^{n−1}` (proved here when `n = 2`). -/
-theorem lemma_4_5 [CompactSpace X] {n : ℕ} (hn : 2 ≤ n) (hX : HasSphericalMidsets X n)
-    (hIoD : InvarianceOfDomain (n - 1)) {j : ℕ} (hj1 : 1 ≤ j) (hj2 : j ≤ n - 1) {O : Set X}
-    (hO : IsOpen O) (ψ : O ≃ₜ EuclideanSpace ℝ (Fin j)) : False := by
+/-- **Core of Lemma 4.5.** A preconnected open subset of `X` with two points admits no continuous
+injective map into `ℝ^{n−1}`. -/
+theorem no_open_injective [CompactSpace X] {n : ℕ} (hn : 2 ≤ n) (hX : HasSphericalMidsets X n)
+    (hIoD : InvarianceOfDomain (n - 1)) {O : Set X} (hO : IsOpen O) (hOconn : IsPreconnected O)
+    {a b : X} (haO : a ∈ O) (hbO : b ∈ O) (hab : a ≠ b)
+    (g : O → EuclideanSpace ℝ (Fin (n - 1))) (hgc : Continuous g)
+    (hgi : Function.Injective g) : False := by
   classical
-  set m := n - 1
-  -- two distinct sites in `O`
-  set v : EuclideanSpace ℝ (Fin j) := EuclideanSpace.single ⟨0, hj1⟩ 1
-  have hv : v ≠ 0 := fun h => by
-    have := congrArg (fun w : EuclideanSpace ℝ (Fin j) => w ⟨0, hj1⟩) h
-    simp [v] at this
-  set a : X := (ψ.symm 0 : X)
-  set b : X := (ψ.symm v : X)
-  have hab : a ≠ b := fun h => hv (ψ.symm.injective (Subtype.ext h)).symm
-  have haO : a ∈ O := (ψ.symm 0).2
-  have hbO : b ∈ O := (ψ.symm v).2
-  have hOconn : IsPreconnected O := by
-    have := isPreconnected_range (continuous_subtype_val.comp ψ.symm.continuous)
-    convert this using 1
-    ext y; constructor
-    · intro hy; exact ⟨ψ ⟨y, hy⟩, by simp⟩
-    · rintro ⟨w, rfl⟩; exact (ψ.symm w).2
   obtain ⟨x, hxO, hx⟩ : ∃ x ∈ O, cmp a b x = 0 := by
     have := hOconn.intermediate_value haO hbO (continuous_cmp a b).continuousOn
     rw [cmp_left, cmp_right] at this
@@ -96,15 +79,11 @@ theorem lemma_4_5 [CompactSpace X] {n : ℕ} (hn : 2 ≤ n) (hX : HasSphericalMi
   have hxK : x ∈ K := mem_midset.2 hx
   obtain ⟨φ⟩ := hX a b hab
   obtain ⟨_, _, _, ⟨cK⟩⟩ := isClosedManifold_of_homeomorph_sphere hn (isClosed_midset a b) φ
-  -- `S = K ∩ O` is open in `O`
-  set g : O → EuclideanSpace ℝ (Fin m) := fun o => padEmb j m (ψ o)
-  have hgc : Continuous g := (continuous_padEmb j m).comp ψ.continuous
-  have hgi : Function.Injective g := (padEmb_injective hj2).comp ψ.injective
   set S : Set O := {o | (o : X) ∈ K}
   have hcore : ∀ o ∈ S, g o ∈ interior (g '' S) := by
     intro o ho
     set ko : K := ⟨o, ho⟩
-    set e := chartAt (EuclideanSpace ℝ (Fin m)) ko
+    set e := chartAt (EuclideanSpace ℝ (Fin (n - 1))) ko
     set W : Set K := e.source ∩ {k | (k : X) ∈ O}
     have hWo : IsOpen W := e.open_source.inter (hO.preimage continuous_subtype_val)
     set U := e '' W
@@ -112,7 +91,7 @@ theorem lemma_4_5 [CompactSpace X] {n : ℕ} (hn : 2 ≤ n) (hX : HasSphericalMi
     have hUt : ∀ y ∈ U, y ∈ e.target ∧ ((e.symm y : K) : X) ∈ O := by
       rintro _ ⟨k, hk, rfl⟩
       exact ⟨e.map_source hk.1, by rw [e.left_inv hk.1]; exact hk.2⟩
-    let F : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m) := fun y =>
+    let F : EuclideanSpace ℝ (Fin (n - 1)) → EuclideanSpace ℝ (Fin (n - 1)) := fun y =>
       if h : ((e.symm y : K) : X) ∈ O then g ⟨_, h⟩ else 0
     have hF : ∀ y (h : ((e.symm y : K) : X) ∈ O), F y = g ⟨_, h⟩ := fun y h => dif_pos h
     have hFc : ContinuousOn F U := by
@@ -152,6 +131,30 @@ theorem lemma_4_5 [CompactSpace X] {n : ℕ} (hn : 2 ≤ n) (hX : HasSphericalMi
   have hSu := (isClopen_iff.1 ⟨hSc, hSo⟩).resolve_left hSne.ne_empty
   have : (⟨a, haO⟩ : O) ∈ S := hSu ▸ mem_univ _
   exact left_notMem_midset hab this
+
+
+/-- **Lemma 4.5.** Let `n ≥ 2` and let `X` have spherical midsets of dimension `n − 1`. No open
+subset of `X` is homeomorphic to `ℝʲ` with `1 ≤ j ≤ n − 1`.
+
+External hypothesis: invariance of domain in `ℝ^{n−1}` (proved here when `n = 2`). -/
+theorem lemma_4_5 [CompactSpace X] {n : ℕ} (hn : 2 ≤ n) (hX : HasSphericalMidsets X n)
+    (hIoD : InvarianceOfDomain (n - 1)) {j : ℕ} (hj1 : 1 ≤ j) (hj2 : j ≤ n - 1) {O : Set X}
+    (hO : IsOpen O) (ψ : O ≃ₜ EuclideanSpace ℝ (Fin j)) : False := by
+  set v : EuclideanSpace ℝ (Fin j) := EuclideanSpace.single ⟨0, hj1⟩ 1
+  have hv : v ≠ 0 := fun h => by
+    have := congrArg (fun w : EuclideanSpace ℝ (Fin j) => w ⟨0, hj1⟩) h
+    simp [v] at this
+  have hab : (ψ.symm 0 : X) ≠ (ψ.symm v : X) := fun h =>
+    hv (ψ.symm.injective (Subtype.ext h)).symm
+  have hOconn : IsPreconnected O := by
+    have := isPreconnected_range (continuous_subtype_val.comp ψ.symm.continuous)
+    convert this using 1
+    ext y; constructor
+    · intro hy; exact ⟨ψ ⟨y, hy⟩, by simp⟩
+    · rintro ⟨w, rfl⟩; exact (ψ.symm w).2
+  exact no_open_injective hn hX hIoD hO hOconn (ψ.symm 0).2 (ψ.symm v).2 hab
+    (fun o => padEmb j (n - 1) (ψ o)) ((continuous_padEmb j _).comp ψ.continuous)
+    ((padEmb_injective hj2).comp ψ.injective)
 
 /-- **Lemma 4.5 for circle midsets**, with no external hypothesis: no open subset of `X` is
 homeomorphic to `ℝ` (no free arcs). -/
