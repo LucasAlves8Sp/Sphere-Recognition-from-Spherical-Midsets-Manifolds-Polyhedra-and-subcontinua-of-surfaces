@@ -34,7 +34,9 @@ locally connected (hence a Peano continuum).
 
 Source: L. D. Loveland, *Metric spaces with connected midsets*, Houston J. Math. 3 (1977),
 495–501, Theorems 2.2–2.3, which the paper applies to midsets that are nondegenerate,
-path-connected, locally connected continua. Only the case of spherical midsets is stated here. -/
+path-connected, locally connected continua. Only the case of spherical midsets is stated here.
+**Citation not verified against the original** (neither reviewer could obtain [20]); the statement
+is taken from §2.3 of the paper. -/
 def LovelandLocallyConnected : Prop :=
   ∀ (Y : Type u) [MetricSpace Y] [CompactSpace Y] (n : ℕ), 2 ≤ n → Nontrivial Y →
     HasSphericalMidsets Y n → LocallyConnectedSpace Y

@@ -107,7 +107,7 @@ theorem cor_10_5 {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {n
 
 /-- **Corollary 9.3.** Circle midsets: `dim_F Ȟ¹(X; F) ≤ 1`. Assembled from the **unformalized**
 paper results Theorem 8.1 and Proposition 9.1. -/
-theorem cor_9_3 {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {F : Type} [Field F]
+theorem cor_9_3 {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] [LocallyConnectedSpace X] {F : Type} [Field F]
     (H : CechCohomology.{u, 0, 0, w} X F F) (hX : HasSphericalMidsets X 2)
     (h81 : H.PaperTheorem_8_1) (h91 : PaperProposition_9_1.{u}) :
     Module.rank F (H.H 1 univ) ≤ 1 :=

@@ -24,7 +24,7 @@ variable {X : Type u} [MetricSpace X] [CompactSpace X]
 
 /-- **Corollary 9.3.** For circle midsets, `dim_F Ȟ¹(X; F) ≤ 1` for every field `F`.
 Assembled from the unformalized Theorem 8.1 and Proposition 9.1. -/
-theorem cor_9_3 [Nontrivial X] {F : Type} [Field F] (H : CechCohomology.{u, 0, 0, w} X F F)
+theorem cor_9_3 [Nontrivial X] [LocallyConnectedSpace X] {F : Type} [Field F] (H : CechCohomology.{u, 0, 0, w} X F F)
     (hX : HasSphericalMidsets X 2) (h81 : H.PaperTheorem_8_1) (h91 : PaperProposition_9_1.{u}) :
     Module.rank F (H.H 1 univ) ≤ 1 := by
   by_contra h
@@ -33,7 +33,7 @@ theorem cor_9_3 [Nontrivial X] {F : Type} [Field F] (H : CechCohomology.{u, 0, 0
     have h1 : Order.succ (1 : Cardinal) = 2 := by
       have := Cardinal.succ_natCast 1; norm_num at this; exact this
     rwa [h1] at this
-  obtain ⟨φ⟩ := h91 X inferInstance hX (h81 hX h2)
+  obtain ⟨φ⟩ := h91 X inferInstance inferInstance hX (h81 inferInstance inferInstance hX h2)
   have hv : ∀ v : H.H 1 univ, v = 0 := H.sphere_vanish 3 univ 1 (by norm_num) isClosed_univ
     ⟨(Homeomorph.Set.univ X).trans φ⟩ one_pos (by norm_num)
   have : Subsingleton (H.H 1 univ) := ⟨fun a b => (hv a).trans (hv b).symm⟩
@@ -69,6 +69,6 @@ theorem theorem_9_5 [Nontrivial X] (hX : HasSphericalMidsets X 2) {M : Type u}
   · rcases h94 inferInstance inferInstance inferInstance hcut hrank M ⟨‹_›, hT2, ‹_›, ⟨cM⟩⟩ e he hs
       with ⟨O, hO, ⟨ψ⟩⟩ | ⟨O, hO⟩
     · exact (lemma_4_5_two hX hO ψ).elim
-    · exact (h75 X inferInstance hX O hO).elim
+    · exact (h75 X inferInstance inferInstance hX O hO).elim
 
 end SphereMidsets

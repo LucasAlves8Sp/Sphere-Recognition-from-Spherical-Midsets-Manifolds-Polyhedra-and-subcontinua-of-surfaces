@@ -471,7 +471,9 @@ locally connected (hence a Peano continuum).
 
 Source: L. D. Loveland, *Metric spaces with connected midsets*, Houston J. Math. 3 (1977),
 495–501, Theorems 2.2–2.3, which the paper applies to midsets that are nondegenerate,
-path-connected, locally connected continua. Only the case of spherical midsets is stated here. -/
+path-connected, locally connected continua. Only the case of spherical midsets is stated here.
+**Citation not verified against the original** (neither reviewer could obtain [20]); the statement
+is taken from §2.3 of the paper. -/
 def LovelandLocallyConnected : Prop :=
   ∀ (Y : Type u) [MetricSpace Y] [CompactSpace Y] (n : ℕ), 2 ≤ n → Nontrivial Y →
     HasSphericalMidsets Y n → LocallyConnectedSpace Y
@@ -507,7 +509,7 @@ ANR's*, Ann. of Math. 106 (1977) (a compact ANR has the homotopy type of a finit
 its integral homology is finitely generated); Čech = singular cohomology on compact ANRs
 (Spanier, Ch. 6 §9); the universal coefficient theorem (Hatcher, Theorem 3.2) gives
 `H_{n−1} = 0`, `Hₙ ≅ ℤ`, `H_q = 0` for `q > n` and (with the first hypothesis) `Hᵢ = 0` for
-`1 ≤ i ≤ n − 2`; Hurewicz (Hatcher, Theorem 4.32) and Whitehead (Hatcher, Theorem 4.5). -/
+`1 ≤ i ≤ n − 2`; Hurewicz (Hatcher, Theorem 4.32) and Whitehead (Hatcher, Theorem 4.5 and Corollary 4.33). -/
 def CechCohomology.ANRHomotopySphereRecognition {X : Type u} [MetricSpace X] [CompactSpace X]
     (Hfam : ∀ (L : Type u) [AddCommGroup L], CechCohomology.{u, 0, u, w} X ℤ L)
     (HQ : CechCohomology.{u, 0, 0, w} X ℚ ℚ)
@@ -546,25 +548,25 @@ four results themselves.
 -/
 
 
-/-- **[Paper, Theorem 7.5 — not formalized]** For circle midsets, `X` contains no boundary chart.
-(The paper proves it for a continuum with circle midsets; it uses local connectedness from §2.3.)
--/
+/-- **[Paper, Theorem 7.5 — not formalized]** For a (locally connected, as in §2.3 of the paper)
+nondegenerate compact metric space with circle midsets, `X` contains no boundary chart. -/
 def PaperTheorem_7_5 : Prop :=
-  ∀ (X : Type u) [MetricSpace X] [CompactSpace X], Nontrivial X → HasSphericalMidsets X 2 →
-    ∀ O : Set X, ¬ IsBoundaryChart O
+  ∀ (X : Type u) [MetricSpace X] [CompactSpace X], Nontrivial X → LocallyConnectedSpace X →
+    HasSphericalMidsets X 2 → ∀ O : Set X, ¬ IsBoundaryChart O
 
 /-- **[Paper, Theorem 8.1 — not formalized]**, for a given Čech structure `H` with field
 coefficients: if `dim_F Ȟ¹(X; F) ≥ 2`, then `X` embeds in `S²`. -/
 def CechCohomology.PaperTheorem_8_1 {X : Type u} [MetricSpace X] [CompactSpace X] {F : Type}
     [Field F] (H : CechCohomology.{u, 0, 0, w} X F F) : Prop :=
-  HasSphericalMidsets X 2 → 2 ≤ Module.rank F (H.H 1 univ) →
+  Nontrivial X → LocallyConnectedSpace X → HasSphericalMidsets X 2 →
+    2 ≤ Module.rank F (H.H 1 univ) →
     ∃ e : X → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, Topology.IsEmbedding e
 
 /-- **[Paper, Proposition 9.1 — not formalized]** For circle midsets, if `X` embeds in `S²` then
 `X ≅ S²`. -/
 def PaperProposition_9_1 : Prop :=
-  ∀ (X : Type u) [MetricSpace X] [CompactSpace X], Nontrivial X → HasSphericalMidsets X 2 →
-    (∃ e : X → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, Topology.IsEmbedding e) →
+  ∀ (X : Type u) [MetricSpace X] [CompactSpace X], Nontrivial X → LocallyConnectedSpace X →
+    HasSphericalMidsets X 2 → (∃ e : X → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, Topology.IsEmbedding e) →
     Nonempty (X ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
 
 /-- **[Paper, Lemma 9.4 — not formalized]**, for a given Čech structure `H` with `F₂`
@@ -675,7 +677,7 @@ theorem cor_10_5 {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {n
 
 /-- **Corollary 9.3.** Circle midsets: `dim_F Ȟ¹(X; F) ≤ 1`. Assembled from the **unformalized**
 paper results Theorem 8.1 and Proposition 9.1. -/
-theorem cor_9_3 {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {F : Type} [Field F]
+theorem cor_9_3 {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] [LocallyConnectedSpace X] {F : Type} [Field F]
     (H : CechCohomology.{u, 0, 0, w} X F F) (hX : HasSphericalMidsets X 2)
     (h81 : H.PaperTheorem_8_1) (h91 : PaperProposition_9_1.{u}) :
     Module.rank F (H.H 1 univ) ≤ 1 := by

@@ -78,7 +78,7 @@ THMS = [
  "  _root_.SphereMidsets.cor_10_5 hn2 hn4 hX hG hBM H₂ hMT hSR hJM hDM Hfam hHSR hUC hVK hSSC hTP"),
 ("cor_9_3",
  "**Corollary 9.3.** Circle midsets: `dim_F Ȟ¹(X; F) ≤ 1`. Assembled from the **unformalized**\npaper results Theorem 8.1 and Proposition 9.1.",
- C + " [Nontrivial X] {F : Type} [Field F]\n    (H : CechCohomology.{u, 0, 0, w} X F F) (hX : HasSphericalMidsets X 2)\n    (h81 : H.PaperTheorem_8_1) (h91 : PaperProposition_9_1.{u}) :\n    Module.rank F (H.H 1 univ) ≤ 1",
+ C + " [Nontrivial X] [LocallyConnectedSpace X] {F : Type} [Field F]\n    (H : CechCohomology.{u, 0, 0, w} X F F) (hX : HasSphericalMidsets X 2)\n    (h81 : H.PaperTheorem_8_1) (h91 : PaperProposition_9_1.{u}) :\n    Module.rank F (H.H 1 univ) ≤ 1",
  "  _root_.SphereMidsets.cor_9_3 H hX h81 h91"),
 ("theorem_9_5",
  "**Theorem 9.5 (Theorem C, surface case).** Circle midsets and an embedding in a closed connected\nsurface give `X ≅ S²`. Assembled from the **unformalized** paper results Theorem 7.5, Theorem 8.1,\nProposition 9.1, Lemma 9.4, plus Loveland's theorem and the hypotheses of Theorem B (`n = 2`).",

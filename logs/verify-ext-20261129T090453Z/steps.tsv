@@ -1,0 +1,10 @@
+00-sources	0	0	python3 scripts/check_sources.py /home/claude/sphere/lean
+01-build	0	2	lake build
+01-build-challenge-ext	0	2	lake build ChallengeExt
+02-axioms-ext	0	3	lake env lean scripts/axioms_ext.lean
+02-axioms-ext-check	0	0	sh -c AXIOMS_FILE=scripts/axioms_ext.lean python3 scripts/check_axioms.py < '/home/claude/sphere/lean/logs/verify-ext-20261129T090453Z/02-axioms-ext.log'
+03-comparator-main	0	119	lake comparator --config comparator.json --inadvisably-no-sandbox
+03-comparator-ext	0	123	lake comparator --config comparator-ext.json --inadvisably-no-sandbox
+06-comparator-ext-paranoid	0	379	lake comparator --config comparator-ext.json --paranoid --inadvisably-no-sandbox
+08-negative-sorry-ext	1	51	negative control (must fail)
+09-negative-definition-ext	1	50	negative control (must fail)
