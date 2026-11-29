@@ -1,5 +1,26 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
 warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
-⚠ [1737/1953] Replayed SphereMidsets.Classical.ArcMinimal
+Resolving dependencies
+Building ChallengeExt
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [2574/2575] Built ChallengeExt (4.6s)
+warning: ChallengeExt.lean:594:8: declaration uses `sorry`
+warning: ChallengeExt.lean:599:8: declaration uses `sorry`
+warning: ChallengeExt.lean:605:8: declaration uses `sorry`
+warning: ChallengeExt.lean:612:8: declaration uses `sorry`
+warning: ChallengeExt.lean:618:8: declaration uses `sorry`
+warning: ChallengeExt.lean:626:8: declaration uses `sorry`
+warning: ChallengeExt.lean:634:8: declaration uses `sorry`
+warning: ChallengeExt.lean:642:8: declaration uses `sorry`
+warning: ChallengeExt.lean:653:8: declaration uses `sorry`
+warning: ChallengeExt.lean:667:8: declaration uses `sorry`
+warning: ChallengeExt.lean:680:8: declaration uses `sorry`
+warning: ChallengeExt.lean:689:8: declaration uses `sorry`
+Build completed successfully (2575 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SphereMidsets.PaperExt.invarianceOfDomain_one, SphereMidsets.PaperExt.lemma_4_5, SphereMidsets.PaperExt.lemma_4_5_two, SphereMidsets.PaperExt.lemma_4_6, SphereMidsets.PaperExt.lemma_4_6_loveland, SphereMidsets.PaperExt.lemma_7_1, SphereMidsets.PaperExt.lemma_7_3, SphereMidsets.PaperExt.prop_10_1_a, SphereMidsets.PaperExt.prop_10_1_b, SphereMidsets.PaperExt.cor_10_5, SphereMidsets.PaperExt.cor_9_3, SphereMidsets.PaperExt.theorem_9_5, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ChallengeExt
+Building SolutionExt
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [1737/1914] Replayed SphereMidsets.Classical.ArcMinimal
 warning: SphereMidsets/Classical/ArcMinimal.lean:33:0: automatically included section variable(s) unused in theorem `SphereMidsets.Arc.adm_Icc`:
   [TopologicalSpace X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -28,7 +49,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [TopologicalSpace X] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1744/1953] Replayed SphereMidsets.Classical.ArcParam
+⚠ [1744/1914] Replayed SphereMidsets.Classical.ArcParam
 warning: SphereMidsets/Classical/ArcParam.lean:65:0: automatically included section variable(s) unused in theorem `SphereMidsets.Arc.not_Rt_of_Lt`:
   [TopologicalSpace X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -97,7 +118,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [T2Space X] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [2443/2671] Replayed SphereMidsets.Basic
+⚠ [2443/2495] Replayed SphereMidsets.Basic
 warning: SphereMidsets/Basic.lean:49:68: This simp argument is unused:
   dist_comm
 
@@ -113,7 +134,7 @@ warning: SphereMidsets/Basic.lean:219:68: `Set.mem_diff` has been deprecated: Us
 
 Hint: Replace the deprecated name:
   mem_s̲diff
-⚠ [2472/2671] Replayed SphereMidsets.Connected
+⚠ [2472/2495] Replayed SphereMidsets.Connected
 warning: SphereMidsets/Connected.lean:189:55: Unused tactic linter: `norm_num` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -132,7 +153,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [2473/2671] Replayed SphereMidsets.RoundSphere
+⚠ [2473/2495] Replayed SphereMidsets.RoundSphere
 warning: SphereMidsets/RoundSphere.lean:46:2: Try this: 
   haveI̵
 
@@ -175,7 +196,7 @@ Hint: Use `simp` instead of `simpa`:
   [apply] simp
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [2476/2671] Replayed SphereMidsets.Dimension
+⚠ [2476/2495] Replayed SphereMidsets.Dimension
 warning: SphereMidsets/Dimension.lean:88:2: Try this: 
   haveI̵
 
@@ -192,7 +213,7 @@ warning: SphereMidsets/Dimension.lean:157:28: `Set.mem_setOf_eq` has been deprec
 
 Hint: Replace the deprecated name:
   m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
-⚠ [2478/2671] Replayed SphereMidsets.Exchange
+⚠ [2478/2495] Replayed SphereMidsets.Exchange
 warning: SphereMidsets/Exchange.lean:38:2: Try this: 
   haveI̵
 
@@ -207,7 +228,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [CompactSpace X] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [2629/2671] Replayed SphereMidsets.TheoremA
+⚠ [2629/2742] Replayed SphereMidsets.TheoremA
 warning: SphereMidsets/TheoremA.lean:138:33: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
 
 Hint: Replace the deprecated name:
@@ -228,7 +249,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [2630/2671] Replayed SphereMidsets.Carrier
+⚠ [2630/2742] Replayed SphereMidsets.Carrier
 warning: SphereMidsets/Carrier.lean:68:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -244,7 +265,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [2631/2671] Replayed SphereMidsets.TheoremB2
+⚠ [2631/2742] Replayed SphereMidsets.TheoremB2
 warning: SphereMidsets/TheoremB2.lean:27:2: Try this: 
   letI̵
 
@@ -259,7 +280,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [CompactSpace X] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [2773/2788] Replayed SphereMidsets.Ext.CircleTop
+⚠ [2773/2785] Replayed SphereMidsets.Ext.CircleTop
 warning: SphereMidsets/Ext/CircleTop.lean:156:26: This simp argument is unused:
   AddCircle.coe_add_period
 
@@ -267,9 +288,12 @@ Hint: Omit it from the simp argument list.
   [apply] simp
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [2777/2788] Replayed SphereMidsets.Ext.Lemma45
+⚠ [2777/2785] Replayed SphereMidsets.Ext.Lemma45
 warning: SphereMidsets/Ext/Lemma45.lean:96:79: `dif_pos` has been deprecated: Use `dite_eq_left` instead
 
 Hint: Replace the deprecated name:
   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-Build completed successfully (2788 jobs).
+✔ [2784/2785] Built SolutionExt (2.5s)
+Build completed successfully (2785 jobs).
+error: Const does not match between challenge and target 'SphereMidsets.LovelandLocallyConnected'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SphereMidsets.PaperExt.invarianceOfDomain_one, SphereMidsets.PaperExt.lemma_4_5, SphereMidsets.PaperExt.lemma_4_5_two, SphereMidsets.PaperExt.lemma_4_6, SphereMidsets.PaperExt.lemma_4_6_loveland, SphereMidsets.PaperExt.lemma_7_1, SphereMidsets.PaperExt.lemma_7_3, SphereMidsets.PaperExt.prop_10_1_a, SphereMidsets.PaperExt.prop_10_1_b, SphereMidsets.PaperExt.cor_10_5, SphereMidsets.PaperExt.cor_9_3, SphereMidsets.PaperExt.theorem_9_5, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SolutionExt
