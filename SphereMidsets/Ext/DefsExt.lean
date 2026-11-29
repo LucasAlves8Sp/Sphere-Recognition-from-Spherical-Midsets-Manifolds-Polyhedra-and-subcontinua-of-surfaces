@@ -38,4 +38,18 @@ def IsBusemannGSpace (X : Type u) [MetricSpace X] : Prop :=
   (∀ x z y₁ y₂ : X, x ≠ z → dist x z + dist z y₁ = dist x y₁ → dist x z + dist z y₂ = dist x y₂ →
     dist z y₁ = dist z y₂ → y₁ = y₂)
 
+/-- A **boundary chart** of a space `X` (paper, §7): an open subset of `X` homeomorphic to a
+relatively open subset of the closed half-plane `{y | 0 ≤ y₁}` that contains a point of the edge
+`{y | y₁ = 0}`. -/
+def IsBoundaryChart {X : Type*} [TopologicalSpace X] (O : Set X) : Prop :=
+  IsOpen O ∧ ∃ U : Set (EuclideanSpace ℝ (Fin 2)), IsOpen U ∧ (∃ y ∈ U, y 1 = 0) ∧
+    Nonempty (O ≃ₜ (U ∩ {y | 0 ≤ y 1} : Set (EuclideanSpace ℝ (Fin 2))))
+
+/-- `X` contains an **open arc** (free arc): an open subset homeomorphic to `ℝ`. -/
+def HasOpenArc (X : Type*) [TopologicalSpace X] : Prop :=
+  ∃ O : Set X, IsOpen O ∧ Nonempty (O ≃ₜ EuclideanSpace ℝ (Fin 1))
+
+/-- A **closed connected surface**: compact, Hausdorff, connected, locally homeomorphic to `ℝ²`. -/
+def IsClosedSurface (M : Type*) [TopologicalSpace M] : Prop := IsClosedManifold M 2
+
 end SphereMidsets
