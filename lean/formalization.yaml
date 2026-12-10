@@ -5,7 +5,9 @@ version: "v0.4"
 project:
   name: "Sphere recognition from spherical midsets (Theorems A and B)"
   description: >-
-    Lean 4 / Mathlib formalization of Theorem A and Theorem B of the paper "Sphere recognition
+    Lean 4 / Mathlib formalization of Theorems A and B (and, in the extension, Lemmas 4.5, 4.6,
+    7.1, 7.3, Proposition 10.1, Corollary 10.5 and an assembly of Theorem C for surfaces) of the
+    paper "Sphere recognition
     from spherical midsets: closed manifolds, finite polyhedra, and subcontinua of surfaces"
     (Lucas Alves de Almeida). Theorem A: a nondegenerate compact metric space whose midsets are
     (n − 1)-spheres, n ≥ 2, has covering dimension n (also the general form for closed
@@ -60,10 +62,13 @@ related_formalizations: []
 
 status:
   scope: >-
-    Proved (Comparator-checked, standard axioms only) from explicit hypotheses: the 11 statements
-    listed under alignment. Not formalized: Theorems C and D, Sections 6-10 (three-page books,
-    polyhedra, boundary charts, the exchange graph, subcontinua of surfaces, ANR consequences),
-    Lemmas 4.5, 4.6 and 7.1, figures and remarks.
+    Comparator-checked, standard axioms only: the 11 statements of Challenge.lean and the 12 of
+    ChallengeExt.lean listed under alignment, each from the explicit hypotheses named in its
+    status. Corollary 9.3 and Theorem 9.5 (Theorem C, surface case) are only assembled from four
+    UNFORMALIZED results of the paper itself (Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4),
+    stated as labelled hypotheses. Not formalized: Lemma 6.1, Corollaries 6.2, 7.6, 7.7 (Theorem C
+    for polyhedra), Lemmas 7.2, 7.4, 9.2, Corollaries 10.2-10.4, figures and remarks.
+    Conjecture 1.1 (open) is neither assumed nor claimed.
   # 0 in the library and Solution.lean. Challenge.lean has one `sorry` per compared statement
   # (11), which is the statement-file convention.
   sorry_count: 0
@@ -242,3 +247,71 @@ alignment:
       status: "proved from explicit hypotheses"
       note: "All n ≥ 2 (case split of the two previous statements)."
       hypotheses: ["all of the above"]
+    - source: "Invariance of domain, dimension 1 (used for Lemma 4.5, n = 2)"
+      lean: "SphereMidsets.PaperExt.invarianceOfDomain_one"
+      module: "SolutionExt"
+      status: "proved, no hypothesis"
+    - source: "Lemma 4.5"
+      lean: "SphereMidsets.PaperExt.lemma_4_5"
+      module: "SolutionExt"
+      status: "proved from InvarianceOfDomain (n - 1)"
+    - source: "Lemma 4.5, n = 2"
+      lean: "SphereMidsets.PaperExt.lemma_4_5_two"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis"
+    - source: "Lemma 4.6"
+      lean: "SphereMidsets.PaperExt.lemma_4_6"
+      module: "SolutionExt"
+      status: "proved; local connectedness of X assumed"
+    - source: "Lemma 4.6"
+      lean: "SphereMidsets.PaperExt.lemma_4_6_loveland"
+      module: "SolutionExt"
+      status: "proved from LovelandLocallyConnected"
+    - source: "Lemma 7.1"
+      lean: "SphereMidsets.PaperExt.lemma_7_1"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis"
+    - source: "Lemma 7.3"
+      lean: "SphereMidsets.PaperExt.lemma_7_3"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis"
+    - source: "Proposition 10.1(a)"
+      lean: "SphereMidsets.PaperExt.prop_10_1_a"
+      module: "SolutionExt"
+      status: "proved from ANRLocallyNice, UniversalCover, VanKampen, SphereSimplyConnected; cohomology part for Čech cohomology"
+    - source: "Proposition 10.1(b)"
+      lean: "SphereMidsets.PaperExt.prop_10_1_b"
+      module: "SolutionExt"
+      status: "proved from explicit hypotheses incl. bundled ANRHomotopySphereRecognition"
+    - source: "Corollary 10.5"
+      lean: "SphereMidsets.PaperExt.cor_10_5"
+      module: "SolutionExt"
+      status: "proved from BusemannManifold and the hypotheses of Theorem B"
+    - source: "Corollary 9.3"
+      lean: "SphereMidsets.PaperExt.cor_9_3"
+      module: "SolutionExt"
+      status: "assembled from the UNFORMALIZED paper results Theorem 8.1 and Proposition 9.1"
+    - source: "Theorem 9.5 (Theorem C, surface case)"
+      lean: "SphereMidsets.PaperExt.theorem_9_5"
+      module: "SolutionExt"
+      status: "assembled from the UNFORMALIZED paper results Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4"
+    - source: "Proposition 2.4 (Subsection 2.5)"
+      lean: "SphereMidsets.PaperExt.prop_2_4"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis; NOT YET BUILT (written 2026-12-10 without a Lean toolchain)"
+    - source: "Proposition 2.4, spherical case"
+      lean: "SphereMidsets.PaperExt.prop_2_4_spherical"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis; NOT YET BUILT"
+    - source: "Section 2.3 (former hypothesis LovelandLocallyConnected)"
+      lean: "SphereMidsets.PaperExt.lovelandLocallyConnected_holds"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis; NOT YET BUILT"
+    - source: "Lemma 4.6"
+      lean: "SphereMidsets.PaperExt.lemma_4_6_unconditional"
+      module: "SolutionExt"
+      status: "proved, no external hypothesis; NOT YET BUILT"
+    - source: "Theorem 9.5 (Theorem C, surface case), without the Loveland hypothesis"
+      lean: "SphereMidsets.PaperExt.theorem_9_5_unconditional"
+      module: "SolutionExt"
+      status: "assembled from the UNFORMALIZED paper results Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4; Loveland supplied by Proposition 2.4; NOT YET BUILT"

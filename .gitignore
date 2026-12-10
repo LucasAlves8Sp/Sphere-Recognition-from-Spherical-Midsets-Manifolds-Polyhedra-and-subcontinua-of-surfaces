@@ -1,4 +1,5 @@
-/.cache/
-/.lake/
-/docbuild/.lake/
-
+# Lean build output
+lean/.lake/
+lean/.cache/
+lean/docbuild/.lake/
+__pycache__/

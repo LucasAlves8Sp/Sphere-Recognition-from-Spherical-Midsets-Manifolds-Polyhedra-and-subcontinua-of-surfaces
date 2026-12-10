@@ -1,0 +1,3 @@
+date_utc=2026-11-29T09:28:14Z
+git_head=21f287e9cabf5b87ca986174d7fa157b854d5cb6
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)

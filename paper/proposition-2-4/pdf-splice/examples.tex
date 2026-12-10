@@ -1,0 +1,52 @@
+\subsection{Examples}
+
+\begin{example}[the round sphere]\label{ex:round}
+For distinct unit vectors $a,b\in S^n\subset\R^{n+1}$ and the chordal metric
+$d(x,y)=|x-y|$, the condition $|x-a|^2=|x-b|^2$ is equivalent to
+$x\cdot(a-b)=0$. So $M(a,b)$ is the great sphere $S^n\cap(a-b)^\perp\cong S^{n-1}$.
+Transporting this metric by any homeomorphism $h:Y\to S^n$ shows that every
+space homeomorphic to $S^n$ carries a compatible metric with spherical midsets.
+See \lk{figure.2}{Fig.~2}, left.
+\end{example}
+
+\begin{example}[convex surfaces]
+Let $Q\subset\R^3$ be a compact convex set with nonempty interior and let
+$X=\partial Q$ carry the chordal metric. Every midset is a circle.
+\end{example}
+
+\begin{iproof}
+For distinct $a,b\in X$ let $P$ be the perpendicular bisector plane, so that
+$M(a,b)=X\cap P$, and $a,b$ lie strictly on opposite sides of $P$. Choose
+$o\in\intr Q$. For small $\varepsilon>0$ the points $(1-\varepsilon)a+\varepsilon o$
+and $(1-\varepsilon)b+\varepsilon o$ lie in $\intr Q$ and still on opposite sides
+of $P$, so the segment between them crosses $P$ inside $\intr Q$. Hence $P\cap Q$
+is a compact convex planar set with nonempty relative interior, and its relative
+boundary is a circle (by radial projection from a relative interior point). It
+remains to see that this relative boundary equals $P\cap\partial Q$. If
+$p\in P\cap\partial Q$ were a relative interior point of $P\cap Q$, a supporting
+plane $S$ of $Q$ at $p$ would contain a disc of $P$ around $p$ lying on one side
+of $S$, hence $S=P$; but then $Q$ lies on one side of $P$, contradicting
+$P\cap\intr Q\neq\varnothing$. Conversely a relative boundary point of $P\cap Q$
+cannot lie in $\intr Q$.
+\end{iproof}
+
+This family contains the boundaries of polytopes (for instance a regular
+tetrahedron, \lk{figure.2}{Fig.~2}, centre) and of cones, so a metric with circle
+midsets on $S^2$ can have vertices, edges and points at which no tangent plane
+exists. The theorems of this paper allow such metrics.
+
+\begin{example}[a test case where the hypothesis fails]
+On the real projective plane, with\linebreak \mbox{$d([x],[y])=\min\{|x-y|,|x+y|\}$} for unit
+vectors $x,y\in\R^3$, the condition \mbox{$d([x],[a])=d([x],[b])$} is $|x\cdot a|=|x\cdot b|$
+(because $\min\{|x-a|,|x+a|\}^2=2-2|x\cdot a|$), that is $x\cdot(a-b)=0$ or\linebreak
+$x\cdot(a+b)=0$. The vectors $a-b$ and $a+b$ are nonzero (as $[a]\neq[b]$) and
+orthogonal, so every midset is the union of two distinct projective lines meeting
+in exactly one point: a wedge of two\linebreak circles, not a circle (\lk{figure.2}{Fig.~2},
+right). The example shows where the exchange arguments use the\linebreak hypothesis. Here
+$\Ch^1(K_t;\F_2)\cong\F_2^2$, whereas the side-labelling argument of
+\lk{theorem.8.1}{Theorem~8.1} uses $\dim_F\Ch^1(K_t;F)\le1$. Since $K_t$ is
+connected, the closed Mayer--Vietoris sequence still shows that restriction of
+$\Ch^1(X;\F_2)$ to the two closed sides is injective, with image the pairs of
+classes that agree on $K_t$; it is the bound on $\Ch^1(K_t)$ that fails. By
+\lk{theorem.5.2}{Theorem~5.2}, no compatible metric on\linebreak $\R P^2$ has circle midsets.
+\end{example}

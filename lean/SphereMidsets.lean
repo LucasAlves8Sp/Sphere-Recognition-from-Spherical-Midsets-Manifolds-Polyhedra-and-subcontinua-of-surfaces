@@ -20,3 +20,14 @@ public import SphereMidsets.Lift
 public import SphereMidsets.Lemma51
 public import SphereMidsets.HypothesesB
 public import SphereMidsets.TheoremB
+public import SphereMidsets.Ext.CircleTop
+public import SphereMidsets.Ext.CircleSphere
+public import SphereMidsets.Ext.HypothesesExt
+public import SphereMidsets.Ext.DefsExt
+public import SphereMidsets.Ext.Lemma45
+public import SphereMidsets.Ext.Lemma46
+public import SphereMidsets.Ext.Lemma71
+public import SphereMidsets.Ext.HypothesesSec10
+public import SphereMidsets.Ext.Section10
+public import SphereMidsets.Ext.Section9
+public import SphereMidsets.Ext.LocallyConnected

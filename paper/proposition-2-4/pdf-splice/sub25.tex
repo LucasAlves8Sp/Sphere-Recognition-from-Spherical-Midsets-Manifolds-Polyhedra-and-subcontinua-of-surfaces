@@ -1,0 +1,133 @@
+\subsection{Local connectedness from the midsets}
+
+\emph{Role.} Every argument in \lk{theorem.4.6}{Lemma~4.6},
+\lk{theorem.5.1}{Lemma~5.1} and \lk{section.8}{Sections~8} and~\lk{section.9}{9}
+that moves inside $X$ along a path, an arc or a small connected neighbourhood needs
+$X$ to be a Peano continuum: the arcs of \lk{theorem.4.6}{Lemma~4.6}, the
+admissible neighbourhoods of \lk{theorem.5.1}{Lemma~5.1}, Claytor's theorem in
+\lk{theorem.8.1}{Theorem~8.1} and \lk{theorem.9.1}{Proposition~9.1}, and the
+hypothesis of \lk{theorem.9.4}{Lemma~9.4} as it is applied in
+\lk{theorem.9.5}{Theorem~9.5}. For a closed manifold or a finite polyhedron this is
+automatic. For an abstract continuum with spherical midsets, in particular for the
+surface case of Theorem~C and for \lk{theorem.9.3}{Corollary~9.3}, it is not, and
+\lk{theorem.2.4}{Proposition~2.4} below is the only source. For midsets that are
+nondegenerate, connected and locally connected, which covers spherical midsets, the
+result is due to Loveland [\lk{cite.Loveland}{20}, Theorems 2.2--2.3]. We include a
+short self-contained proof, so that no result of this paper depends on
+reading~[\lk{cite.Loveland}{20}]. Besides the connectedness of $X$, the proof uses
+nothing about the midsets except that they are locally connected: neither their
+connectedness nor their dimension nor their topological type plays a role.
+Connectedness of $X$ cannot be dropped: in $\{0\}\cup\{1/k:k\ge1\}\subset\R$ every
+midset has at most one point, yet the space is not locally connected.
+
+\emph{Idea.} A continuum that is not locally connected looks, near a bad point $p$,
+like a comb: thin pieces of a small ball accumulate at $p$ without being joined to
+it inside the ball. Choose a second site $y$ at a fixed distance from $p$ that the
+pieces reach. The comparison function $f_{(p,y)}$ is negative near $p$ and
+positive near $y$, so the midset $M(p,y)$ crosses every piece (figure below, left).
+The crossing points accumulate at a point $m$ of $M(p,y)$, and a small connected
+neighbourhood of $m$ in the midset would tie infinitely many pieces into one
+component of the ball, together with $p$. So the midset inherits the comb and
+cannot be locally connected at $m$. \lk{theorem.2.5}{Example~2.5} shows this in the
+topologist's sine curve (figure below, right).
+
+\begin{center}
+\input{figure25.tex}
+\end{center}
+\vspace{-2pt}
+\begin{center}
+\parbox{\captionwidth}{\textsc{Figure for Proposition 2.4.} Left: the argument of
+\lk{theorem.2.4}{Proposition~2.4}. Points $x_k\to p$ lie in components $K_k$ of the
+ball $N_{\varepsilon/2}(p)$ that miss the component of $p$ in $N_\varepsilon(p)$
+(thick). Each $K_k$ reaches the sphere $d(p,\cdot)=\varepsilon/2$ at $y_k$, near
+$y$, so it crosses the midset $M(p,y)$ at $m_k$; the $m_k$ converge to $m$, and a
+connected neighbourhood $V$ of $m$ in the midset would join $x_k$ to $p$. Right:
+\lk{theorem.2.5}{Example~2.5}, the topologist's sine curve with
+$a=(0,\frac12)$, $b=(0,-\frac12)$; the midset (red) is a convergent sequence with
+its limit. The sides $U^\pm$ are shaded as in \lk{figure.2}{Fig.~2}.}
+\end{center}
+
+\begin{proposition}[local connectedness; cf.\ Loveland {[\lk{cite.Loveland}{20}]}]\label{prop:lc}
+Let $(X,d)$ be a continuum in which the midset $M(a,b)$ of every two distinct points
+is locally connected. Then $X$ is locally connected. In particular, a nondegenerate
+compact metric space with spherical midsets of dimension $n-1\ge1$ is a Peano
+continuum, every point has arbitrarily small connected open neighbourhoods, and
+connected open subsets of $X$ are arcwise connected.
+\end{proposition}
+
+\begin{iproof}
+For $p\in X$ and $r>0$ write $N_r(p)=\{x\in X:d(p,x)\le r\}$. We use three standard
+facts. (i) A space that is connected im kleinen at every point is locally connected
+[\lk{cite.Nadler}{30}, Exercise~5.22]; since the sets $N_r(p)$, $r>0$, form a
+neighbourhood base at $p$, $X$ is connected im kleinen at $p$ as soon as, for every
+$r>0$, the component of $p$ in $N_r(p)$ is a neighbourhood of $p$. (ii)
+\emph{Boundary bumping}: if $E$ is a nonempty proper closed subset of a continuum
+$X$, every component of $E$ meets the boundary of $E$ [\lk{cite.Nadler}{30},
+Theorem~5.6]; the boundary of $N_r(p)$ lies in the sphere $\{x:d(p,x)=r\}$.
+(iii) Components of a closed set are closed. We may assume that $X$ has at least two
+points. Each passage to a subsequence below re-indexes all the sequences $x_k$,
+$K_k$, $y_k$, $m_k$ together.
+
+\emph{Step 1: a bad point.} Suppose $X$ is not locally connected. By (i) there are
+$p\in X$ and $\varepsilon_0>0$ such that the component of $p$ in
+$N_{\varepsilon_0}(p)$ is not a neighbourhood of $p$. For
+$0<\varepsilon\le\varepsilon_0$ the component of $p$ in $N_\varepsilon(p)$ is
+contained in that one, so it is not a neighbourhood of $p$ either. Fix such an
+$\varepsilon$ with $X\not\subset N_{\varepsilon/2}(p)$. For $x\in N_\varepsilon(p)$
+let $E(x)$ denote the component of $x$ in $N_\varepsilon(p)$; it is closed by (iii).
+Since $E(p)$ is not a neighbourhood of $p$, there are points $x_k\to p$ with
+$x_k\notin E(p)$, and we may assume $d(p,x_k)<\varepsilon/2$ for all $k$.
+
+\emph{Step 2: the pieces reach a fixed sphere.} Let $K_k$ be the component of $x_k$
+in $N_{\varepsilon/2}(p)$; it is connected, contains $x_k$ and lies in
+$N_\varepsilon(p)$. As $N_{\varepsilon/2}(p)$ is a nonempty proper closed subset of
+$X$, boundary bumping (ii) gives a point $y_k\in K_k$ with
+$d(p,y_k)=\varepsilon/2$. Passing to a subsequence, $y_k\to y$ with
+$d(p,y)=\varepsilon/2$; in particular $y\neq p$.
+
+\emph{Step 3: the midset $M(p,y)$ crosses every piece.} Let $f=f_{(p,y)}$, that is,
+$f(x)=d(x,p)-d(x,y)$, so that $M(p,y)=f^{-1}(0)$. Then $f(x_k)\to f(p)=-\varepsilon/2$
+and $f(y_k)=\varepsilon/2-d(y_k,y)\to\varepsilon/2$, so for large $k$ the function
+$f$ is negative at $x_k$ and positive at $y_k$. As $K_k$ is connected, it contains a
+point $m_k$ with $f(m_k)=0$, that is, $m_k\in K_k\cap M(p,y)$. Passing to a further
+subsequence, $m_k\to m$. Then $m\in M(p,y)$, because the midset is closed, and
+$d(p,m)\le\varepsilon/2$.
+
+\emph{Step 4: a connected neighbourhood of $m$ in the midset.} Since $M(p,y)$ is
+locally connected and $d(p,m)<\varepsilon$, the point $m$ has a connected
+neighbourhood $V$ in $M(p,y)$ with $V\subset\{x:d(p,x)<\varepsilon\}$. Then $V$ is a
+connected subset of $N_\varepsilon(p)$ containing $m$, so $V\subset E(m)$. For large
+$k$ we have $m_k\in V\subset E(m)$. The set $K_k$ is connected, lies in
+$N_\varepsilon(p)$ and contains both $m_k$ and $x_k$, so $x_k\in E(m)$ for all large
+$k$. Since $E(m)$ is closed and $x_k\to p$, also $p\in E(m)$, hence $E(m)=E(p)$ and
+$x_k\in E(p)$ for large $k$. This contradicts the choice of the $x_k$. Hence $X$ is
+locally connected.
+
+\emph{The spherical case.} A nondegenerate compact metric space with spherical
+midsets of dimension $n-1\ge1$ is connected by \lk{theorem.4.1}{Lemma~4.1}, whose
+proof does not use this subsection, and its midsets are spheres of positive
+dimension, which are locally connected. So $X$ is a locally connected continuum,
+that is, a Peano continuum. Every point of a locally connected space has
+arbitrarily small connected open neighbourhoods (its components in small open
+balls), and connected open subsets of a Peano continuum are arcwise connected
+[\lk{cite.Nadler}{30}, Theorem~8.26].
+\end{iproof}
+
+Only one midset is used, $M(p,y)$, and only its local connectedness at one
+point~$m$. The proof can therefore be read as a test: if $X$ fails to be connected
+im kleinen at $p$, then some midset with one site at $p$ fails to be locally
+connected (indeed, connected im kleinen) at some point.
+
+\begin{example}[the comb in a midset]
+Let $X\subset\R^2$ be the closure of the graph of $\sin(1/x)$, $0<x\le1$, with the
+Euclidean metric; it is the union of that graph and the segment
+$\{0\}\times[-1,1]$, and it is a continuum that is not locally connected at the
+points of the segment. For $a=(0,\frac12)$ and $b=(0,-\frac12)$ the midset is
+$X\cap(\R\times\{0\})=\{(0,0)\}\cup\{(1/(k\pi),0):k\ge1\}$, a convergent sequence
+together with its limit, which is not locally connected at $(0,0)$ (figure above,
+right). The points $(1/(k\pi),0)$, one on each oscillation of the graph, play the
+role of the crossing points $m_k$ of the proof, and $(0,0)$ plays the role of~$m$.
+(The pair in the proof itself has one site at the bad point $p$ and the other at
+distance $\varepsilon/2$ from it; for instance $p=(0,0)$ and $y=(0,\frac12)$ give
+the midset $X\cap(\R\times\{\frac14\})$, which has the same structure.)
+\end{example}

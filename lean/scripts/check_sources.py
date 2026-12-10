@@ -56,14 +56,14 @@ for p in sorted(files):
     code = strip_comments(text)
     if p.name != "lakefile.lean" and not re.match(r"\s*module\b", code):
         errors.append(f"{rel}: no `module` header")
-    if rel == "Challenge.lean":
+    if rel in ("Challenge.lean", "ChallengeExt.lean"):
         if nlines > 1000 or len(raw) > 100 * 1024:
             errors.append(f"{rel}: {nlines} lines, {len(raw)} bytes (limits 1,000 / 100 KiB)")
         elif nlines > 300 or len(raw) > 32 * 1024:
             warnings.append(f"{rel}: {nlines} lines, {len(raw)} bytes (review preference 300 / 32 KiB)")
     for tok in FORBIDDEN:
         for m in re.finditer(r"(?<![A-Za-z0-9_.'])" + re.escape(tok) + r"(?![A-Za-z0-9_'])", code):
-            if tok == "sorry" and rel == "Challenge.lean":
+            if tok == "sorry" and rel in ("Challenge.lean", "ChallengeExt.lean"):
                 continue
             line = code.count("\n", 0, m.start()) + 1
             errors.append(f"{rel}:{line}: forbidden token `{tok}`")
@@ -77,7 +77,8 @@ for need in ("lean-toolchain", "lake-manifest.json"):
 
 for w in warnings: print("warning:", w)
 for e in errors: print("error:", e)
-if (root / "Challenge.lean").exists():
-    check_challenge_imports(root / "Challenge.lean")
+for ch in ("Challenge.lean", "ChallengeExt.lean"):
+    if (root / ch).exists():
+        check_challenge_imports(root / ch)
 print(f"checked {len(files)} Lean files: {len(errors)} error(s), {len(warnings)} warning(s)")
 sys.exit(1 if errors else 0)
