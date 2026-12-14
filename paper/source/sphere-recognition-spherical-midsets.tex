@@ -4,6 +4,7 @@
 \usepackage{amssymb}
 \usepackage[letterpaper,hmargin=1.05in,top=1in,bottom=1in]{geometry}
 \usepackage{graphicx}
+\graphicspath{{figures/}{./}}
 \usepackage[hidelinks]{hyperref}
 
 \theoremstyle{plain}
@@ -254,7 +255,7 @@ Figure~\ref{fig:dependencies} shows the logical dependencies.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig01.pdf}
+\includegraphics{fig01.pdf}
 \caption{The main logical dependencies (Lemma~\ref{lem:stability} and Lemma~\ref{lem:patches}
 are also used in several places not drawn). Blue: valid for spherical midsets in every dimension.
 Green: closed manifolds, and (for Lemma~\ref{lem:pi1}) semilocally simply connected spaces.
@@ -377,7 +378,7 @@ circle midsets.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig02.pdf}
+\includegraphics{fig02.pdf}
 \caption{Examples. Left: on the round sphere the midset of $a,b$ is a great circle and the two
 sides are open hemispheres. Centre: on the boundary of a convex body (here a tetrahedron) midsets
 are plane sections, which may pass through edges and vertices. Right: in the disc model of
@@ -416,7 +417,7 @@ connected at $m$. Example~\ref{ex:sine} shows this in the topologist's sine curv
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig-prop24.pdf}
+\includegraphics{fig-prop24.pdf}
 \caption{Left: the argument of Proposition~\ref{prop:lc}. Points $x_k\to p$ lie in components
 $K_k$ of the ball $N_{\varepsilon/2}(p)$ that miss the component of $p$ in $N_\varepsilon(p)$
 (thick). Each $K_k$ reaches the sphere $d(p,\cdot)=\varepsilon/2$ at $y_k$, near $y$, so it
@@ -544,7 +545,7 @@ of the starting point.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig03.pdf}
+\includegraphics{fig03.pdf}
 \caption{The exchange of sites. A path of pairs from $t=(a,b)$ to $\tau t=(b,a)$ ends with the
 same midset and the two closed sides interchanged. A cohomology class $v$ that splits as
 $v_t^-+v_t^+$, with $v_t^\mp$ vanishing on the opposite closed side, carries its two summands
@@ -700,7 +701,7 @@ somewhere in $A$, i.e.\ $M(a,a')=K$ meets $A$. This contradiction shows $\dim X=
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig04.pdf}
+\includegraphics{fig04.pdf}
 \caption{The proof of Theorem~A. Left: Baire category in the space of pairs produces an open
 rectangle $U\times U'$ on which one class $\alpha$ evaluates to $1$ on every midset, so that each
 fixed class has locally constant evaluation there. Right: for a subcontinuum $A\subset U$ (blue)
@@ -771,7 +772,7 @@ a field and that $\Ch^n(X;F)\ne 0$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig05.pdf}
+\includegraphics{fig05.pdf}
 \caption{The carrier lemma. A minimal support $Y$ of a top class, an observer $z\notin Y$, and two
 points $a,b\in Y$ equidistant from $z$. The midset $K_t$ cuts $Y$ along $Y\cap K_t$ (red), which
 misses $z$; the Mayer--Vietoris sequence then kills the class on $Y$.}\label{fig:carrier}
@@ -833,7 +834,7 @@ a contradiction.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig06.pdf}
+\includegraphics{fig06.pdf}
 \caption{Left: an open patch of dimension $n-1$ would be swallowed by a midset. Right: if two
 points $p,q$ separated $X$, a midset through an observer $z\in B$ would contain arcs from $p$ to
 $q$ in both parts, and then the connected midset $M(p,q)$ would be forced into both parts without
@@ -919,7 +920,7 @@ $G^+_t=1$ and $G=1$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig07.pdf}
+\includegraphics{fig07.pdf}
 \caption{The fundamental group argument. A neighbourhood $N$ of a simply connected midset all of
 whose loops die in $X$ splits $\pi_1(X)$ as a free product of the images of the two sides;
 exchanging the sites shows the factors are conjugate.}\label{fig:pi1}
@@ -1065,7 +1066,7 @@ only if no identification occurs.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig08.pdf}
+\includegraphics{fig08.pdf}
 \caption{Left: a three-page book with a zero component $I$ of the comparison function on the spine
 $\sigma$. Right: the disc observation. If the midset (purple) left the disc $D$ near $I$ through an
 arc $\overline V$ (red), Alexander duality in the capped sphere would allow the two sides to be
@@ -1113,7 +1114,7 @@ with $\chi=2$, so $X\cong S^2$.\qedhere
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig09.pdf}
+\includegraphics{fig09.pdf}
 \caption{Resolving a singular vertex of a pseudo-surface. Each vertex whose link has $c_v$ circles
 is replaced by $c_v$ vertices; the Euler characteristic increases by $c_v-1$.}\label{fig:resolve}
 \end{figure}
@@ -1148,7 +1149,7 @@ within $X\setminus C$, and $V$ itself is path connected.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig10.pdf}
+\includegraphics{fig10.pdf}
 \caption{The shared-arc lemma. If an arc $C$ lies in every midset of sites from $V$, then every
 observer $z$ lies on such a midset, which joins $z$ to $V$ along the open arc
 $M(v,w)\setminus C$.}\label{fig:shared}
@@ -1295,7 +1296,7 @@ contradiction; the case $y\in K_t\setminus K_s$ is the same.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig11.pdf}
+\includegraphics{fig11.pdf}
 \caption{Local rigidity. Left: at a sign-changing strand the two local sides have opposite signs.
 Centre: at a same-sign strand both sides have the same sign; such strands do not move under small
 motions of generic sites. Right: the grid lemma. The pairs $(u,v)$ at which a generic observer lies
@@ -1435,7 +1436,7 @@ off a pocket), and such arcs are then excluded by the shared-arc lemma. See \fig
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig12.pdf}
+\includegraphics{fig12.pdf}
 \caption{The boundary argument. A half-disc $H$ on the free edge $B$, the base points $l,p,r$ and
 a site $a$ near $p$. For suitable second sites $b_l$ and $b_r$, same-sign arcs run from $(l,p)$
 and from $(p,r)$ to the artificial semicircle $S$. Both meet the level $h_a=\delta/2$ (red points),
@@ -1470,7 +1471,7 @@ apply Corollary~\ref{cor:polyhedra}.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig13.pdf}
+\includegraphics{fig13.pdf}
 \caption{Why pockets are needed. Left: an arc whose two endpoints lie on the free edge cuts off a
 pocket and separates. Right: in general a crosscut need not separate a planar
 domain.}\label{fig:pockets}
@@ -1478,7 +1479,7 @@ domain.}\label{fig:pockets}
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig14.pdf}
+\includegraphics{fig14.pdf}
 \caption{The parity count of Step~7. The path $\gamma$ from $l$ to $p$ in the thin strip $\Omega$
 (upper half of the dotted rectangle), closed by a return arc (dashed) in the mirror strip of a
 fictitious lower half-plane, crosses the circle $K$ an even number of times (red points). Since
@@ -1577,7 +1578,7 @@ cut points that contains neither $K_5$ nor $K_{3,3}$ embeds in $S^2$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig15.pdf}
+\includegraphics{fig15.pdf}
 \caption{The exchange graph $\Gamma$. Vertices are labels (rank one or two), edges join a rank-one
 label to a rank-two label extending it, and the swap acts freely. Partner vertices go to antipodal
 points of the circle, and partner edges to antipodal arcs.}\label{fig:graph}
@@ -1703,7 +1704,7 @@ properties.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig16.pdf}
+\includegraphics{fig16.pdf}
 \caption{The planar case. Peripheral circles $\partial U$ and $\partial V$ carry points $p,q$ near
 which infinitely many small holes accumulate (green). Classes $v_1,v_2$ detect pairs of small holes
 inside the discs $N_p,N_q$. The abstract edge $e$ joins points on distinct peripheral circles, so
@@ -1788,7 +1789,7 @@ the Schoenflies theorem gives a boundary chart of $Z$.
 
 \begin{figure}[ht]
 \centering
-\includegraphics{figures/fig17.pdf}
+\includegraphics{fig17.pdf}
 \caption{Capping. A disc $D$ centred on the frontier of $Z$ is capped by an external disc (drawn as
 the orange ring around $D$, glued along $\partial D$). The resulting planar continuum $Z'$ has only
 finitely many holes meeting the smaller disc $D'$; a boundary point of one of them gives either an
