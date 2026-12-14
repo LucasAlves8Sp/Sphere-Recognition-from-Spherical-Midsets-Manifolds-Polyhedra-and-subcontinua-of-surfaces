@@ -12,6 +12,7 @@ The **paper** is [`paper/sphere-recognition-spherical-midsets.pdf`](paper/sphere
 
 * **Zenodo** (release v1.0.0: paper, LaTeX source and Lean formalization): DOI [10.5281/zenodo.25200290](https://doi.org/10.5281/zenodo.25200290).
   All versions: DOI [10.5281/zenodo.25200289](https://doi.org/10.5281/zenodo.25200289).
+* **Hexagon** (hexagonmath.org): identifier **hexagon:2612.02141**, submitted 14 December 2026. The record becomes public after compilation and moderator approval.
 
 ## The paper
 

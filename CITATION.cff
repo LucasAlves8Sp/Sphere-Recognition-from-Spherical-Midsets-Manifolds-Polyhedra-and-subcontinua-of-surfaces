@@ -18,6 +18,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25200289"
     description: "Zenodo concept DOI (all versions)"
+  - type: other
+    value: "hexagon:2612.02141"
+    description: "Hexagon (hexagonmath.org) identifier; submitted 2026-12-14, awaiting moderation"
 repository-code: "https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces"
 keywords:
   - midset
