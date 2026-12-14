@@ -4,6 +4,8 @@ import SolutionExt
 
 /-! Axiom audit for the extension. -/
 
+#print axioms SphereMidsets.PaperExt.lemma_4_4_b
+#print axioms SphereMidsets.PaperExt.lemma_4_4_c
 #print axioms SphereMidsets.PaperExt.invarianceOfDomain_one
 #print axioms SphereMidsets.PaperExt.lemma_4_5
 #print axioms SphereMidsets.PaperExt.lemma_4_5_two
@@ -35,3 +37,5 @@ import SolutionExt
 #print axioms SphereMidsets.sphereTwoHomeomorph
 #print axioms SphereMidsets.prop_10_1_b
 #print axioms SphereMidsets.theorem_9_5
+#print axioms SphereMidsets.carrier_top_equiv'
+#print axioms SphereMidsets.carrier_vanish_below'

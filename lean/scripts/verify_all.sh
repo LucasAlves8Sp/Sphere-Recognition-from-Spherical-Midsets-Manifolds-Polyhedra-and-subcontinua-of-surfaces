@@ -73,7 +73,7 @@ run 01-build-challenge lake build Challenge
 
 # 2. declaration-level axiom audit
 run 02-axioms-print lake env lean scripts/axioms.lean
-run 02-axioms-check sh -c "python3 scripts/check_axioms.py < '$out/02-axioms-print.log'"
+run 02-axioms-check sh -c "python3 scripts/check_axioms.py scripts/axioms.lean < '$out/02-axioms-print.log'"
 
 palomar_cfg() {  # write a Comparator config as Palomar's template script does
   python3 - comparator.json "$1" "$prefix" <<'PY'
@@ -90,6 +90,7 @@ PY
 negative_controls() {  # negative_controls <extra comparator flags...>
   local sfx=$1; shift
   cp Solution.lean "$out/Solution.lean.orig"; cp Challenge.lean "$out/Challenge.lean.orig"
+  trap 'cp "$out/Solution.lean.orig" Solution.lean; cp "$out/Challenge.lean.orig" Challenge.lean' EXIT INT TERM
   python3 - <<'PY'
 p = "Solution.lean"; s = open(p, encoding="utf-8").read()
 old = "  _root_.SphereMidsets.roundSphere_hasSphericalMidsets n\n"
@@ -108,6 +109,7 @@ PY
   cp "$out/Challenge.lean.orig" Challenge.lean
   cmp -s Solution.lean "$out/Solution.lean.orig" && cmp -s Challenge.lean "$out/Challenge.lean.orig" \
     || echo "ERROR: sources not restored after negative controls" | tee -a "$out/restore-error.txt"
+  trap - EXIT INT TERM
   [ -f "$out/restore-error.txt" ] || rm -f "$out/Solution.lean.orig" "$out/Challenge.lean.orig"
 }
 
@@ -130,7 +132,11 @@ else
   if [ "${ALLOW_NO_SANDBOX:-0}" = 1 ]; then
     run 03-comparator-NOSANDBOX lake comparator --config comparator.json --inadvisably-no-sandbox
     run 04-check-NOSANDBOX lake check --inadvisably-no-sandbox
-    run 05-check-paranoid-NOSANDBOX lake check --paranoid --inadvisably-no-sandbox
+    if [ "${SKIP_FULL_EXPORT_PARANOID:-0}" = 1 ]; then
+      skip 05-check-paranoid-NOSANDBOX "SKIP_FULL_EXPORT_PARANOID=1: the paranoid replay of the whole export (Mathlib included) needs more memory than the machine has"
+    else
+      run 05-check-paranoid-NOSANDBOX lake check --paranoid --inadvisably-no-sandbox
+    fi
     run 06-comparator-paranoid-NOSANDBOX lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox
     run 07-palomar-local-NOSANDBOX lake comparator --config "$cfg" --inadvisably-no-sandbox
     negative_controls "-NOSANDBOX" --config comparator.json --inadvisably-no-sandbox
@@ -157,6 +163,8 @@ status=0
 awk -F'\t' '$1 !~ /^0[89]-/ && $2 != "0" && $2 != "not-run"' "$steps" | grep -q . && status=1
 for f in "$out"/08-negative-sorry*.log; do [ -f "$f" ] && ! grep -qF "Illegal axiom detected: 'sorryAx'" "$f" && status=1; done
 for f in "$out"/09-negative-definition*.log; do [ -f "$f" ] && ! grep -qF "Const does not match between challenge and target 'SphereMidsets.HasSphericalMidsets'" "$f" && status=1; done
+# a negative control must both fail (nonzero exit) and fail for the expected reason
+awk -F'\t' '$1 ~ /^0[89]-/ && ($2 == "0" || $2 == "not-run")' "$steps" | grep -q . && status=1
 [ -f "$out/restore-error.txt" ] && status=1
 [ "$status" = 0 ] && grep -qP '\tnot-run\t' "$steps" && status=2
 echo "exit status: $status (0 = all steps ran and passed; 2 = some steps not run; 1 = failure)"

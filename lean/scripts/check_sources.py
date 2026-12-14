@@ -38,10 +38,15 @@ def strip_comments(text: str) -> str:
 
 def check_challenge_imports(path):
     """Challenge.lean may import only Mathlib modules."""
-    for line in path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\s*(?:public\s+)?import\s+(\S+)", line)
-        if m and not (m.group(1) == "Mathlib" or m.group(1).startswith("Mathlib.")):
-            errors.append(f"Challenge.lean imports a non-Mathlib module: {m.group(1)}")
+    code = strip_comments(path.read_text(encoding="utf-8"))
+    for k, line in enumerate(code.splitlines(), 1):
+        if not re.search(r"\bimport\b", line):
+            continue
+        # restricted grammar: one module per line, nothing else on the line
+        m = re.fullmatch(r"\s*(?:public\s+)?(?:meta\s+)?import\s+(Mathlib(?:\.[A-Za-z0-9_]+)*)\s*", line)
+        if not m:
+            errors.append(f"{path.name}:{k}: import line outside the allowed form "
+                          f"`[public] import Mathlib.X.Y`: {line.strip()}")
 
 files = [p for p in root.rglob("*.lean") if ".lake" not in p.parts and ".git" not in p.parts]
 for p in sorted(files):
@@ -75,10 +80,10 @@ for need in ("lean-toolchain", "lake-manifest.json"):
     if not (root / need).exists():
         errors.append(f"missing {need}")
 
-for w in warnings: print("warning:", w)
-for e in errors: print("error:", e)
 for ch in ("Challenge.lean", "ChallengeExt.lean"):
     if (root / ch).exists():
         check_challenge_imports(root / ch)
+for w in warnings: print("warning:", w)
+for e in errors: print("error:", e)
 print(f"checked {len(files)} Lean files: {len(errors)} error(s), {len(warnings)} warning(s)")
 sys.exit(1 if errors else 0)

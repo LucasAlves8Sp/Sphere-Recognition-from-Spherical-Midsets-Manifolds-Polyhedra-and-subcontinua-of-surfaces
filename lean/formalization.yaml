@@ -62,9 +62,10 @@ related_formalizations: []
 
 status:
   scope: >-
-    Comparator-checked, standard axioms only: the 11 statements of Challenge.lean and the 12 of
-    ChallengeExt.lean listed under alignment, each from the explicit hypotheses named in its
-    status. Corollary 9.3 and Theorem 9.5 (Theorem C, surface case) are only assembled from four
+    Comparator-checked, standard axioms only: the 11 statements of Challenge.lean and 12 of the 19
+    of ChallengeExt.lean listed under alignment, each from the explicit hypotheses named in its
+    status; the 7 part-2 statements marked NOT YET BUILT (Proposition 2.4 and its consequences,
+    paper-form Lemma 4.4) have not been compiled in this snapshot. Corollary 9.3 and Theorem 9.5 (Theorem C, surface case) are only assembled from four
     UNFORMALIZED results of the paper itself (Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4),
     stated as labelled hypotheses. Not formalized: Lemma 6.1, Corollaries 6.2, 7.6, 7.7 (Theorem C
     for polyhedra), Lemmas 7.2, 7.4, 9.2, Corollaries 10.2-10.4, figures and remarks.
@@ -155,7 +156,10 @@ automation:
         spend_usd: "not tracked"
         hardware: "cloud container"
   spend_usd: "not tracked"
-  notes: "TODO(Lucas): describe the roles of AI and of human review"
+  notes: >-
+    The Lean code (statements, hypotheses and proofs) was written by Claude Opus 5.5. Claude Opus
+    5.5 and ChatGPT Astra were also used for proofreading, proof writing, audits, checks, editing
+    and discussing ideas.
 
 fidelity:
   divergences: >-
@@ -163,8 +167,8 @@ fidelity:
     (C1)-(C4) of the paper and normalizations for spheres; further facts true for Čech cohomology
     (ManifoldTop, SurfaceRecognition, HomotopySphereRecognition) are separate hypotheses about
     the same structure. (2) Covering dimension is defined in the project (CoveringDimLE,
-    coveringDim), Engelking 1.6.7. (3) Lemma 4.4(b,c) carry the extra hypothesis dim X ≤ n, which
-    Theorem A supplies. (4) Lemma 5.1 assumes local path connectedness (the paper derives it in
+    coveringDim), Engelking 1.6.7. (3) Lemma 4.4(b,c) in Challenge.lean carry the extra hypothesis dim X ≤ n,
+    which Theorem A supplies; the paper-form versions in ChallengeExt.lean derive it. (4) Lemma 5.1 assumes local path connectedness (the paper derives it in
     Section 2.3); in Theorem B it follows from the manifold structure. (5) theorem_A_general
     assumes X connected (for spherical midsets this is Lemma 4.1). (6) Theorem B for n ≥ 3 uses
     the bundled hypothesis HomotopySphereRecognition for Steps 2 (second half) to 4 of the proof
@@ -173,10 +177,14 @@ fidelity:
     set K ∩ K' instead of relative cohomology and the local fundamental class.
 
 review:
-  status: "AI review only; no human review of the Lean code"
+  status: "AI reviews and an AI audit, checked by the author; no independent human review"
   reviewers:
-    - "none"
-  notes: "TODO(Lucas): describe the roles of AI and of human review"
+    - "Lucas Alves de Almeida (author)"
+  notes: >-
+    The statements and hypotheses were reviewed by separate Claude Opus 5.5 agents and audited by
+    ChatGPT Astra and Claude Opus 5.5 together with the author, who checked the audits and the
+    code (reports/reviews, reports/audits). No independent human expert has reviewed the Lean
+    code or the paper.
 
 alignment:
   namespace: "SphereMidsets.Paper"
@@ -315,3 +323,11 @@ alignment:
       lean: "SphereMidsets.PaperExt.theorem_9_5_unconditional"
       module: "SolutionExt"
       status: "assembled from the UNFORMALIZED paper results Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4; Loveland supplied by Proposition 2.4; NOT YET BUILT"
+    - source: "Lemma 4.4(b), paper form"
+      lean: "SphereMidsets.PaperExt.lemma_4_4_b"
+      module: "SolutionExt"
+      status: "proved from the Čech structure and the hypotheses of Theorem A (dim X ≤ n derived); NOT YET BUILT in this snapshot"
+    - source: "Lemma 4.4(c), paper form"
+      lean: "SphereMidsets.PaperExt.lemma_4_4_c"
+      module: "SolutionExt"
+      status: "proved from the Čech structure and the hypotheses of Theorem A (dim X ≤ n derived); NOT YET BUILT in this snapshot"

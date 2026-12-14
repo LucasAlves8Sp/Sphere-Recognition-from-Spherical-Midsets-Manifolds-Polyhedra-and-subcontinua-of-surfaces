@@ -1,22 +1,31 @@
-# Push instructions (merge committed; nothing pushed or submitted)
+# Push instructions
 
-The repository is local only: no remote, nothing pushed, nothing submitted anywhere.
+Branch `main` was pushed on 14 December 2026 to
+https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces
+(the repository was empty before). Nothing has been submitted anywhere (no Palomar submission,
+no arXiv, no Zenodo release).
 
 ## State of the repository
 
 * Branch `main` (renamed from `master`). The merge of branch `extension` is **committed**,
   together with the reorganisation into `paper/` and `lean/`, Proposition 2.4 (revised paper
   PDF, paste-in LaTeX, Lean module `lean/SphereMidsets/Ext/LocallyConnected.lean`) and the
-  updated documentation. The working tree is clean (`git status`).
+  updated documentation.
+* **Committed on top of it (14 December 2026, together with the referee audit of 13 December):** the audit fixes re-applied (they had been lost:
+  v4 was built from the version before the audit), paper-form Lemma 4.4(b,c), the completed AI
+  disclosure (`AI_DISCLOSURE.md`, `paper/ai-disclosure-section.tex`, `lean/formalization.yaml`),
+  the rewritten `README.md` and the audit report with its response (`lean/reports/audits/`).
 * Branch `extension` still exists and is fully merged (`git branch -d extension` removes it).
 
 ## Before or right after pushing
 
-1. Fill the placeholders `TODO(Lucas): describe the roles of AI and of human review` in
-   `AI_DISCLOSURE.md` and in `lean/formalization.yaml` (`automation.notes`, `review.notes`).
+1. Insert `paper/ai-disclosure-section.tex` into the paper's LaTeX source (after the build of
+   step 3 has passed; see the comment at its top) and rebuild the PDF.
 2. Add the paper's public location (arXiv, Zenodo DOI, …) to `lean/formalization.yaml`
    (`sources[0].location`), `CITATION.cff` and `README.md` once it exists.
-3. **Build and verify Proposition 2.4 first** (`lean/SphereMidsets/Ext/LocallyConnected.lean`,
+3. **Build and verify first** (in a chat or machine where `lakecache.blob.core.windows.net` is
+   reachable, so `lake exe cache get` works): Proposition 2.4 and paper-form Lemma 4.4 (Parts 3
+   and 4 of `lean/VERIFICATION.md`). For Proposition 2.4 (`lean/SphereMidsets/Ext/LocallyConnected.lean`,
    written 2026-12-10 without a Lean toolchain): run `lake build` and
    `ALLOW_NO_SANDBOX=1 bash scripts/verify_ext.sh` in `lean/` (or let CI run it), fix any compile
    errors, then record the run in `lean/VERIFICATION.md`, Part 3. Until then do not describe
@@ -34,22 +43,20 @@ The repository is local only: no remote, nothing pushed, nothing submitted anywh
 
 ## Push
 
+Done on 14 December 2026:
+
 ```
-gh repo create LucasAlves8Sp/sphere-recognition-spherical-midsets --public \
-  --description "Sphere recognition from spherical midsets: paper and Lean 4 formalization"
-git remote add origin https://github.com/LucasAlves8Sp/sphere-recognition-spherical-midsets.git
+git remote add origin https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces.git
 git push -u origin main
-git branch -d extension   # optional: it is fully merged
 ```
 
-To have the commits under your own name instead of the identity configured in this repository
-(`Claude <noreply@anthropic.com>`), set `git config user.name` / `user.email` and run
-`git commit --amend --reset-author --no-edit` before pushing (this changes only the last commit).
+Only `main` was pushed. Branch `extension` is fully merged and stays local
+(`git branch -d extension` removes it). The commits carry the identity configured in this repository
+(`Claude <noreply@anthropic.com>`).
 
-The CI workflow (`.github/workflows/ci.yml`) is adapted from the author's previous repository and
-has **not been run**; the first push will be its first run. It builds the whole Lean project,
-including the new, not yet compiled module `LocallyConnected.lean`: if that module needs small
-fixes, the first CI run will fail and show the errors.
+The CI workflow (`.github/workflows/ci.yml`) runs on every push. The first push is its first run.
+It builds the whole Lean project, including the module `LocallyConnected.lean`, which has not yet
+been compiled. If that module needs small fixes, the run fails and shows the errors.
 
 ## Palomar
 

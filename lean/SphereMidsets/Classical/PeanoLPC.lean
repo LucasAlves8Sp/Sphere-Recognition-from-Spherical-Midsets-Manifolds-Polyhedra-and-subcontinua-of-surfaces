@@ -8,8 +8,8 @@ public import Mathlib.Topology.Metrizable.Basic
 # Peano continua are locally path connected, part 3
 
 A compact, locally connected metrizable space is locally path connected
-(`locallyPathConnectedSpace_of_compact`). Consequently every quasi-Peano subspace is locally
-path connected (`IsQuasiPeano.locallyPathConnectedSpace`), and so is every Peano continuum.
+(`locallyPathConnectedSpace_of_compact`, and its metric form
+`locallyPathConnectedSpace_of_compact_metric`); in particular every Peano continuum is.
 
 This is the classical theorem that Peano continua are locally path connected (in the article it
 is used through the Hahn–Mazurkiewicz theorem); Hahn–Mazurkiewicz itself is not needed.

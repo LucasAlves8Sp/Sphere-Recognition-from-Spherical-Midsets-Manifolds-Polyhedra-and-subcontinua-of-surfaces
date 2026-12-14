@@ -127,3 +127,36 @@ fixes to the surrounding text, applied); see `paper/proposition-2-4/REVIEW.md`.
 (or the sandboxed CI), and record the results here. Expect possibly small fixes to Mathlib lemma
 names or elaboration details; the proof structure is in the module docstring.
 
+
+## Part 4 (audit fixes, re-applied 2026-12-12): NOT YET BUILT
+
+The adversarial AI audit of 29 November 2026 (`reports/audits/AUDIT-2026-11-29.md`) found no
+proof defect but four defects in the verification scripts and several documentation
+inaccuracies. The fixes (`reports/audits/RESPONSE.md`) were made and verified on 29 November in a
+version of this repository that was later lost; the v4 snapshot was built from the earlier,
+unfixed version, so they were re-applied on 2026-12-12 on top of v4:
+
+* hardened `scripts/check_axioms.py`, `check_sources.py`, `verify_all.sh`, `verify_ext.sh`; the CI
+  now supplies `SCHEMA_DIR`; the Mathlib `inputRev` in `lake-manifest.json` is the pinned commit;
+* paper-form Lemma 4.4(b,c) (`SphereMidsets/Ext/CarrierFaithful.lean`; compared statements
+  `PaperExt.lemma_4_4_b`, `PaperExt.lemma_4_4_c`; part 2 now has 19 statements);
+* documentation corrections.
+
+**What was verified on 29 November (lost version, same code for these items):** the full
+`verify_all.sh` (schema check, clean build, axiom audit of 26 declarations each exactly once,
+Comparator, `lake check`, Comparator `--paranoid` through six kernels, Palomar template
+configuration, both negative controls rejected for the expected reason) and `verify_ext.sh` with
+the 14 part-2 statements of that version (all passed, both negative controls rejected for the
+expected reason). Those logs are not in this repository.
+
+**What has been checked in this snapshot (2026-12-12, no Lean toolchain with Mathlib available):**
+`check_sources.py` (0 errors); the generators reproduce `Challenge.lean` (header changed only),
+`Solution.lean` and `comparator.json` (unchanged) and the part-2 files; the hardened scripts
+reject the audit's attack fixtures (duplicate axiom lines; an extra token on an import line; a
+negative control failing for an unrelated reason or exiting 0); `formalization.yaml` passes the
+schema check.
+
+**To do before claiming Parts 3 and 4:**
+`lake exe cache get && lake build`, then
+`ALLOW_NO_SANDBOX=1 SKIP_FULL_EXPORT_PARANOID=1 SCHEMA_DIR=<schema dir> bash scripts/verify_all.sh`
+and `ALLOW_NO_SANDBOX=1 bash scripts/verify_ext.sh` (or the sandboxed CI); record the results here.

@@ -3,7 +3,7 @@
 Lean 4 / Mathlib formalization of Theorems A and B, and of further results, of the paper
 
 > Lucas Alves de Almeida, *Sphere recognition from spherical midsets: closed manifolds, finite
-> polyhedra, and subcontinua of surfaces* (preprint, 32 pp.).
+> polyhedra, and subcontinua of surfaces* (preprint, 34 pp.).
 
 * **Theorem A.** Let `n ≥ 2`. A nondegenerate compact metric space all of whose midsets
   `M(a, b) = {x | d(x, a) = d(x, b)}` (for `a ≠ b`) are homeomorphic to `S^{n−1}` has covering
@@ -13,7 +13,7 @@ Lean 4 / Mathlib formalization of Theorems A and B, and of further results, of t
   `S^{n−1}`, is homeomorphic to `Sⁿ`.
 
 Also formalized: Example 2.1 (the round sphere has spherical midsets, so the hypotheses are
-satisfiable), Lemmas 4.1, 4.2, 4.4(b,c), 5.1 (`Challenge.lean`, part 1), and Lemmas 4.5, 4.6,
+satisfiable), Lemmas 4.1, 4.2, 4.4(b,c), 5.1 (`Challenge.lean`, part 1), and Lemma 4.4(b,c) in paper form, Lemmas 4.5, 4.6,
 7.1, 7.3, Proposition 10.1, Corollary 10.5, Corollary 9.3 and Theorem 9.5 = Theorem C for
 subcontinua of surfaces (`ChallengeExt.lean`, part 2; see "Part 2" below — Theorem C is only
 *assembled* there from four results of the paper that are not formalized).
@@ -32,8 +32,7 @@ covers, the van Kampen theorem, `π₁(Sⁿ) = 0`, Poincaré duality, Hurewicz/W
 Poincaré conjecture. These published results enter every theorem that uses them as **explicit
 hypotheses** (arguments of the theorem). They are not Lean axioms, but Lean does not check that
 they are true. The theorems are therefore of the form "if these published results hold, then the
-paper's result holds". This does not meet Palomar's rule against material hypotheses; it was
-done deliberately, at the author's request, for publication elsewhere.
+paper's result holds". This does not meet Palomar's rule against material hypotheses.
 
 ## The hypotheses
 
@@ -53,7 +52,7 @@ done deliberately, at the author's request, for publication elsewhere.
 Hypotheses about `H` are claimed true when `H` is the actual Čech cohomology of the space. The
 precise Lean statements and citations are in the docstrings in `Challenge.lean`.
 
-The paper's own arguments are proved in Lean, not assumed: the exchange-of-sites argument
+For Theorems A and B, the following arguments of the paper are proved in Lean, not assumed: the exchange-of-sites argument
 (Lemmas 3.2, 4.2), the Baire argument for Theorem A, the carrier lemma, and the fundamental-group
 exchange argument of Lemma 5.1 (admissible neighbourhoods via the universal cover, the free-product
 retractions, local constancy, conjugate factors are trivial).
@@ -73,6 +72,7 @@ retractions, local constancy, conjugate factors are trivial).
 
 | Paper result | Lean (`SphereMidsets.PaperExt.…`) | Status |
 |---|---|---|
+| Lemma 4.4(b,c), paper form | `lemma_4_4_b`, `lemma_4_4_c` | proved from the Čech structure and Theorem A's hypotheses (no added `dim X ≤ n`); **not yet built** in this snapshot (the same code was built and checked on 29 November in a version that was lost; see `VERIFICATION.md`, Part 4) |
 | Invariance of domain, dim 1 | `invarianceOfDomain_one` | **proved, no hypothesis** |
 | Lemma 4.5 | `lemma_4_5` | proved from `InvarianceOfDomain (n − 1)` |
 | Lemma 4.5, `n = 2` | `lemma_4_5_two` | **proved, no hypothesis** |
@@ -83,7 +83,7 @@ retractions, local constancy, conjugate factors are trivial).
 | (former hypothesis) | `lovelandLocallyConnected_holds` | `LovelandLocallyConnected` is a theorem; **not yet built** (written 2026-12-10 without a Lean toolchain; see `VERIFICATION.md`, Part 3) |
 | Lemma 7.1 (shared arcs) | `lemma_7_1` | **proved, no hypothesis** (compactness not needed) |
 | Lemma 7.3 (grid lemma) | `lemma_7_3` | **proved, no hypothesis** (closedness not needed) |
-| Proposition 10.1(a) | `prop_10_1_a` | proved from `ANRLocallyNice`, `UniversalCover`, `VanKampen`, `SphereSimplyConnected`; cohomology part stated for Čech cohomology, not singular homology |
+| Proposition 10.1(a) | `prop_10_1_a` | proved from `ANRLocallyNice`, `UniversalCover`, `VanKampen`, `SphereSimplyConnected`; **only the Čech-cohomological precursor of the paper's integral-homology conclusion** |
 | Proposition 10.1(b) | `prop_10_1_b` | proved from the above, Theorem A's hypotheses and the **bundled** `ANRHomotopySphereRecognition` |
 | Corollary 10.5 | `cor_10_5` | proved from `BusemannManifold` and Theorem B's hypotheses |
 | Corollary 9.3 | `cor_9_3` | **assembled from unformalized paper results** 8.1 and 9.1 |
@@ -127,9 +127,13 @@ The hypotheses of the main project (`CechCohomology`, `JanosMartin`, `DimManifol
   takes `[LocallyConnectedSpace X]`.
 * Universes: coefficient rings/fields in `prop_10_1_a`, `PaperTheorem_8_1`, `cor_9_3` are in
   `Type` (the paper says "every abelian group / field"); `Hfam` has a free universe `w` (genuine
-  Čech families exist for `w = u`); the surface `M` in `theorem_9_5` is in the universe of `X`.
-* The second clause of `prop_10_1_a` is Lemma 4.2; the paper's claim `Hᵢ(X; ℤ) = 0` appears only
-  inside the bundled `ANRHomotopySphereRecognition`.
+  Čech families exist for `w = u`); the surface `M` in `theorem_9_5` is in the universe of `X`; the paper-form `lemma_4_4_b`,
+  `lemma_4_4_c` take the field `F : Type` and require the two cohomology structures `H`, `H₂` to
+  share a universe (found in the referee audit of 2026-12-13).
+* The integral singular-homology conclusion of Proposition 10.1(a) is not formalized; the
+  current theorem proves the Čech-cohomological precursor (its second clause is Lemma 4.2). The
+  classical homology argument is cited only in the justification of the bundled recognition
+  hypothesis `ANRHomotopySphereRecognition`, whose Lean statement mentions no homology group.
 
 ## Not formalized
 
@@ -139,8 +143,9 @@ The hypotheses of the main project (`CechCohomology`, `JanosMartin`, `DimManifol
   is in Mathlib; assuming Corollary 7.6 would assume the polyhedral case of Theorem C itself.
 * **Lemmas 7.2, 7.4** and the proofs of **Theorems 7.5, 8.1, Proposition 9.1, Lemmas 9.2, 9.4**
   (assumed as labelled hypotheses in part 2).
-* **Corollaries 10.2–10.4**: Mathlib cannot define ANR homology manifolds, Bredon cohomology
-  manifolds or resolvability.
+* **Corollaries 10.2–10.4**: ANR homology manifolds, Bredon cohomology manifolds and resolvability
+  are not developed here (nor available in Mathlib in the required form), nor is the theory the
+  corollaries need.
 * Theorem D is covered only by Proposition 10.1 and Corollary 10.5.
 * The external results `UniversalCover`, `VanKampen`, `SphereSimplyConnected` are assumed, not
   proved.
@@ -150,15 +155,16 @@ The hypotheses of the main project (`CechCohomology`, `JanosMartin`, `DimManifol
 
 * `Challenge.lean` / `Solution.lean` / `comparator.json` — part 1: 11 statements (Theorems A, B
   and their lemmas), closed by `sorry` in the challenge and proved in the solution.
-* `ChallengeExt.lean` / `SolutionExt.lean` / `comparator-ext.json` — part 2: 12 statements.
-* `SphereMidsets/` — the library (about 5,000 lines); `SphereMidsets/Ext/` holds part 2.
+* `ChallengeExt.lean` / `SolutionExt.lean` / `comparator-ext.json` — part 2: 19 statements.
+* `SphereMidsets/` — the library (about 5,400 lines); `SphereMidsets/Ext/` holds part 2.
   Statement layer copied verbatim into the challenges: `Defs`, `Cohomology`, `Hypotheses`,
   `Pi1Defs`, `HypothesesPi1`, `HypothesesB`, `Ext/DefsExt`, `Ext/HypothesesExt`,
   `Ext/HypothesesSec10`.
 * `scripts/` — `make_challenge.py`, `make_challenge_ext.py` (regenerate the challenge and solution
   files), `verify_all.sh` (part 1), `verify_ext.sh` (part 2), `check_sources.py`,
   `check_axioms.py`, `axioms.lean`, `axioms_ext.lean`, `check_yaml.py`.
-* `reports/reviews/` — the four independent statement reviews (two per part).
+* `reports/reviews/` — the four statement reviews (two per part, separate AI agents).
+* `reports/audits/` — the external AI audit of 29 November 2026 and the response to it.
 * `logs/` — the verification logs; `VERIFICATION.md` summarizes them.
 
 ## Building

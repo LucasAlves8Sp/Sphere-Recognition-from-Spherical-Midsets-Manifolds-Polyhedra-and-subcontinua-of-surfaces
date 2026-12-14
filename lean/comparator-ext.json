@@ -2,6 +2,8 @@
   "challenge_module": "ChallengeExt",
   "solution_module": "SolutionExt",
   "theorem_names": [
+    "SphereMidsets.PaperExt.lemma_4_4_b",
+    "SphereMidsets.PaperExt.lemma_4_4_c",
     "SphereMidsets.PaperExt.invarianceOfDomain_one",
     "SphereMidsets.PaperExt.lemma_4_5",
     "SphereMidsets.PaperExt.lemma_4_5_two",

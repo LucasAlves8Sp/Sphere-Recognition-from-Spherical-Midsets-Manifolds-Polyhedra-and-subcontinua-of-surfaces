@@ -37,6 +37,14 @@ def mathlib_imports():
 
 C = "{X : Type u} [MetricSpace X] [CompactSpace X]"
 THMS = [
+("lemma_4_4_b",
+ "**Lemma 4.4(b)**, paper-faithful (no dimension hypothesis; `dim X ≤ n` is derived from\nTheorem A, whose external hypotheses and `F₂` structure `H₂` are therefore needed).",
+ "{X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {F : Type} [Field F]\n    (H : CechCohomology.{u, 0, 0, w} X F F) {k : ℕ} (hk : 1 ≤ k)\n    (hX : HasSphericalMidsets X (k + 1)) (H₂ : CechCohomology.{u, 0, 0, w} X (ZMod 2) (ZMod 2))\n    (hJM : JanosMartin.{u}) (hDM : DimManifold.{u}) (hne : ∃ c : H.H (k + 1) univ, c ≠ 0) :\n    Nonempty (H.H (k + 1) univ ≃ₗ[F] F)",
+ "  _root_.SphereMidsets.carrier_top_equiv' H hk hX H₂ hJM hDM hne"),
+("lemma_4_4_c",
+ "**Lemma 4.4(c)**, paper-faithful (no dimension hypothesis).",
+ "{X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {F : Type} [Field F]\n    (H : CechCohomology.{u, 0, 0, w} X F F) {k : ℕ} (hk : 1 ≤ k)\n    (hX : HasSphericalMidsets X (k + 1)) (H₂ : CechCohomology.{u, 0, 0, w} X (ZMod 2) (ZMod 2))\n    (hJM : JanosMartin.{u}) (hDM : DimManifold.{u}) (hne : ∃ c : H.H (k + 1) univ, c ≠ 0)\n    (v : H.H k univ) : v = 0",
+ "  _root_.SphereMidsets.carrier_vanish_below' H hk hX H₂ hJM hDM hne v"),
 ("invarianceOfDomain_one",
  "Invariance of domain in dimension one (proved, no hypothesis).",
  ": InvarianceOfDomain 1", "  _root_.SphereMidsets.invarianceOfDomain_one"),
@@ -113,8 +121,8 @@ HEADER = '''module
 /-!
 # Sphere recognition from spherical midsets — extension statement surface
 
-Statements of the parts of the paper added by the extension: Proposition 2.4, Lemmas 4.5, 4.6,
-7.1, 7.3, Proposition 10.1, Corollary 10.5, Corollary 9.3 and Theorem 9.5 (Theorem C, surface
+Statements of the parts of the paper added by the extension: Proposition 2.4, Lemma 4.4(b,c)
+without the added dimension hypothesis, Lemmas 4.5, 4.6, 7.1, 7.3, Proposition 10.1, Corollary 10.5, Corollary 9.3 and Theorem 9.5 (Theorem C, surface
 case). Each
 theorem is closed by `sorry` **in this file only** and proved, with the same name and statement,
 in `SolutionExt.lean`. Definitions are copied verbatim from the library.
@@ -125,8 +133,10 @@ enter Corollary 9.3 and Theorem 9.5 as explicitly labelled hypotheses** (`PaperT
 those two theorems only check that the paper's argument assembles from them.
 
 Not formalized at all: Lemma 6.1, Corollaries 6.2, 7.6, 7.7 and hence Theorem C for polyhedra;
-Lemmas 7.2, 7.4; Corollaries 10.2–10.4 (Mathlib cannot define homology manifolds, Bredon
-cohomology manifolds or resolvability). Conjecture 1.1 (open) appears nowhere.
+Lemmas 7.2, 7.4; Corollaries 10.2–10.4 (homology manifolds, Bredon cohomology manifolds and
+resolvability are not developed here, and neither is the theory those corollaries need). The
+integral singular-homology conclusion of Proposition 10.1(a) is not formalized either.
+Conjecture 1.1 (open) appears nowhere.
 -/
 
 @[expose] public section

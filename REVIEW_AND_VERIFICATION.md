@@ -2,17 +2,19 @@
 
 The paper is `paper/sphere-recognition-spherical-midsets.pdf`. The Lean project is `lean/`; its
 full verification record is [`lean/VERIFICATION.md`](lean/VERIFICATION.md), with logs in
-`lean/logs/` and the statement reviews in `lean/reports/reviews/`.
+`lean/logs/`, the statement reviews in `lean/reports/reviews/` and the audit in `lean/reports/audits/`.
 
 ## 1. Outcome
 
-* 23 statements (11 in `lean/Challenge.lean`, 12 in `lean/ChallengeExt.lean`) are proved in
-  `lean/Solution.lean` and `lean/SolutionExt.lean`, with no `sorry` outside the two challenge
+* 30 statements (11 in `lean/Challenge.lean`, 19 in `lean/ChallengeExt.lean`) are proved in
+  `lean/Solution.lean` and `lean/SolutionExt.lean`; **7 of them** (Proposition 2.4 and its
+  consequences, paper-form Lemma 4.4) **have not been compiled yet** — the other 23 were compiled
+  and Comparator-checked on 28–29 November, with no `sorry` outside the two challenge
   files and only Lean's standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 * Most are proved **from explicit hypotheses** standing for published results that Mathlib lacks;
   four are hypotheses stating **unformalized results of the paper itself**. See §2 and
   `lean/README.md`.
-* Library: about 5,100 lines in `lean/SphereMidsets/`.
+* Library: about 5,400 lines in `lean/SphereMidsets/`.
 * **What one must trust:** the Lean kernel; Mathlib's definitions; the definitions at the top of
   the two challenge files; and the truth of every explicit hypothesis (checked so far only by AI
   reviewers).
@@ -27,7 +29,7 @@ Names in `SphereMidsets.Paper` (part 1) and `SphereMidsets.PaperExt` (part 2).
 | Lemma 4.1 | `Paper.lemma_4_1` | proved, no hypothesis (sphere form) |
 | Lemma 4.2 | `Paper.lemma_4_2` | from the Čech structure |
 | Lemma 4.3 / Theorem A | `Paper.theorem_A_general`, `Paper.theorem_A` | from Čech, Janos–Martin, dimension of manifolds (+ `ManifoldTop` for the general form) |
-| Lemma 4.4(b,c) | `Paper.lemma_4_4_b`, `Paper.lemma_4_4_c` | from Čech; added hypothesis `dim X ≤ n` |
+| Lemma 4.4(b,c) | `Paper.lemma_4_4_b`, `Paper.lemma_4_4_c`; `PaperExt.lemma_4_4_b`, `PaperExt.lemma_4_4_c` | from Čech; part 1 with added hypothesis `dim X ≤ n`, part 2 in paper form (bound derived from Theorem A; not yet built) |
 | Lemma 4.5 | `PaperExt.lemma_4_5`; `PaperExt.lemma_4_5_two` | from invariance of domain; **no hypothesis for n = 2** |
 | Proposition 2.4 (new, Subsection 2.5) | `PaperExt.prop_2_4`, `PaperExt.prop_2_4_spherical`, `PaperExt.lovelandLocallyConnected_holds` | **proved, no hypothesis — not yet built** (see `lean/VERIFICATION.md`, Part 3) |
 | Lemma 4.6 | `PaperExt.lemma_4_6`, `PaperExt.lemma_4_6_loveland`, `PaperExt.lemma_4_6_unconditional` | assuming local connectedness / Loveland / nothing (the last not yet built) |
@@ -40,14 +42,14 @@ Names in `SphereMidsets.Paper` (part 1) and `SphereMidsets.PaperExt` (part 2).
 | Theorem 7.5, Theorem 8.1, Proposition 9.1, Lemma 9.4 | `PaperTheorem_7_5`, `PaperTheorem_8_1`, `PaperProposition_9_1`, `PaperLemma_9_4` | **assumed (unformalized results of the paper)** |
 | Corollary 9.3 | `PaperExt.cor_9_3` | assembled from 8.1, 9.1 |
 | Theorem 9.5 / Theorem C (surfaces) | `PaperExt.theorem_9_5`, `PaperExt.theorem_9_5_unconditional` | assembled from 7.5, 8.1, 9.1, 9.4 + Loveland (first) or Proposition 2.4 (second, not yet built) + Theorem B |
-| Proposition 10.1 | `PaperExt.prop_10_1_a`, `PaperExt.prop_10_1_b` | from ANR facts and a bundled ANR recognition hypothesis |
-| Corollaries 10.2–10.4 | — | not formalized (classes not definable in Mathlib) |
+| Proposition 10.1 | `PaperExt.prop_10_1_a`, `PaperExt.prop_10_1_b` | from ANR facts and a bundled ANR recognition hypothesis; for (a) only the Čech-cohomological precursor — the integral singular-homology conclusion is not formalized |
+| Corollaries 10.2–10.4 | — | not formalized (the classes involved and their theory are not developed here) |
 | Corollary 10.5 | `PaperExt.cor_10_5` | from Busemann G-space theory and Theorem B |
 | Conjecture 1.1 | — | open; appears nowhere |
 
-## 3. Reviews
+## 3. Reviews and audit
 
-Four fresh AI agents, given only a challenge file and the paper, reviewed the statements and were
+Four separate AI agents (not independent human reviewers), given only a challenge file and the paper, reviewed the statements and were
 told explicitly about every hypothesis and asked to check that each is valid. No blocking
 finding. Should-fix findings were fixed: the added hypothesis of Lemma 4.4 is labelled; the
 unformalized paper results now assume local connectedness, as the paper's proofs do. The former
@@ -55,6 +57,20 @@ caveat, that the Loveland citation (`LovelandLocallyConnected`) could not be che
 original paper, is resolved mathematically by Proposition 2.4 (added 2026-12-10, with one further
 independent AI review of its proof: correct, minor fixes applied); its Lean proof is written but
 not yet built. Details: `lean/VERIFICATION.md`.
+
+An external adversarial AI audit (29 November 2026, `lean/reports/audits/`) found no hidden axiom,
+admitted proof, definition substitution or assumption of Conjecture 1.1, and gave Theorems A and B
+a conditional pass relative to the declared interfaces and Theorem C (surfaces) an assembly-only
+verdict. It reported four defects in the verification scripts (F1–F4) and several documentation
+inaccuracies; all were fixed (`lean/reports/audits/RESPONSE.md`; re-applied on 12 December on this
+snapshot, not yet rebuilt).
+
+A referee audit of the paper and the Lean code (13 December 2026, four further AI agents: two
+adversarial proof auditors, one exposition referee, one Lean referee; static review only, nothing
+was compiled because the Mathlib cache was unreachable) found no fatal error and no serious gap;
+every result was vouched for, some with minor gaps that have written fixes. It found one real
+tooling bug (the CI axiom check of part 2 always failed; fixed). Reports, a synthesis and the list
+of corrections still to be made in the paper's main LaTeX source: `paper/referee-audit-2026-12-13/`.
 
 ## 4. Checks run (28–29 November 2026, unsandboxed: bubblewrap was unavailable)
 

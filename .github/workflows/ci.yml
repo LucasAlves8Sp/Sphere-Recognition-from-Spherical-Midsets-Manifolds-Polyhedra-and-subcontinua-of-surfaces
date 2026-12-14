@@ -34,9 +34,9 @@ jobs:
       - name: Axiom audit
         run: |
           lake env lean scripts/axioms.lean > axioms.log 2>&1
-          python3 scripts/check_axioms.py < axioms.log
+          python3 scripts/check_axioms.py scripts/axioms.lean < axioms.log
           lake env lean scripts/axioms_ext.lean > axioms_ext.log 2>&1
-          AXIOMS_FILE=scripts/axioms_ext.lean python3 scripts/check_axioms.py < axioms_ext.log
+          python3 scripts/check_axioms.py scripts/axioms_ext.lean < axioms_ext.log
   comparator:
     name: Comparator (sandboxed), paranoid kernel replay
     runs-on: ubuntu-latest
@@ -56,6 +56,15 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Put the toolchain's own bin/ on PATH (comparator looks up nanoda_bin there)
         run: echo "$(lean --print-prefix)/bin" >> "$GITHUB_PATH"
+      - name: Fetch the formalization.yaml schema (pinned)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mathlib-initiative/formalization.yaml
+          ref: 99c678e569c7c4c0772db297c5ddd5e4c9b6322e
+          path: schema-repo
+          persist-credentials: false
+      - name: Install the schema checker's Python dependencies
+        run: python3 -m pip install --quiet jsonschema referencing pyyaml
       - name: Run every verification step (sandboxed)
         # The paranoid replay of the whole export (step 05, ~361,000 declarations including
         # Mathlib) runs nanoda out of memory on a standard runner, so it is skipped here and
@@ -64,6 +73,7 @@ jobs:
         # sole step not run.
         env:
           SKIP_FULL_EXPORT_PARANOID: "1"
+          SCHEMA_DIR: ${{ github.workspace }}/schema-repo/schema
         run: |
           set +e
           bash scripts/verify_all.sh

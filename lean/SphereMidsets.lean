@@ -31,3 +31,4 @@ public import SphereMidsets.Ext.HypothesesSec10
 public import SphereMidsets.Ext.Section10
 public import SphereMidsets.Ext.Section9
 public import SphereMidsets.Ext.LocallyConnected
+public import SphereMidsets.Ext.CarrierFaithful

@@ -136,8 +136,9 @@ conjecture. They enter as:
 Each is a published theorem (true for actual Čech cohomology when it is about `H`); the docstrings
 give sources. Lean does not check these facts.
 
-`LoopsTrivial` is copied with its file but used in no statement. Not formalized: Theorem C, Theorem D, Sections 6–10 (books, polyhedra, surfaces, ANRs) and
-Lemmas 4.5, 4.6 and 7.1.
+`LoopsTrivial` is copied with its file but used in no statement. Not formalized **in this file
+(part 1)**: Theorem C, Theorem D, Sections 6–10, Lemmas 4.5, 4.6, 7.1. Part of that material is
+in `ChallengeExt.lean` (part 2); see `README.md` for what remains unformalized.
 -/
 
 @[expose] public section

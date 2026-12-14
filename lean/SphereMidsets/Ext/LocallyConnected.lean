@@ -160,7 +160,7 @@ theorem locallyConnectedSpace_of_midsets [CompactSpace X] [ConnectedSpace X]
       m n ∈ connectedComponentIn (closure (ball p r)) (x (φ n)) ∧ m n ∈ midset p y₀ := by
     filter_upwards [Metric.tendsto_nhds.1 hyt r hr] with n hn
     have h := hex n hn
-    have hmn : m n = h.choose := dif_pos h
+    have hmn : m n = h.choose := dite_eq_left h
     rw [hmn]
     exact h.choose_spec
   obtain ⟨m₀, -, ψ, hψ, hmt⟩ := isCompact_univ.tendsto_subseq (fun n => mem_univ (m n))

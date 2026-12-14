@@ -20,6 +20,23 @@ open ContinuousMap
 
 namespace PaperExt
 
+/-- **Lemma 4.4(b)**, paper-faithful (no dimension hypothesis; `dim X ≤ n` is derived from
+Theorem A, whose external hypotheses and `F₂` structure `H₂` are therefore needed). -/
+theorem lemma_4_4_b {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {F : Type} [Field F]
+    (H : CechCohomology.{u, 0, 0, w} X F F) {k : ℕ} (hk : 1 ≤ k)
+    (hX : HasSphericalMidsets X (k + 1)) (H₂ : CechCohomology.{u, 0, 0, w} X (ZMod 2) (ZMod 2))
+    (hJM : JanosMartin.{u}) (hDM : DimManifold.{u}) (hne : ∃ c : H.H (k + 1) univ, c ≠ 0) :
+    Nonempty (H.H (k + 1) univ ≃ₗ[F] F) :=
+  _root_.SphereMidsets.carrier_top_equiv' H hk hX H₂ hJM hDM hne
+
+/-- **Lemma 4.4(c)**, paper-faithful (no dimension hypothesis). -/
+theorem lemma_4_4_c {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] {F : Type} [Field F]
+    (H : CechCohomology.{u, 0, 0, w} X F F) {k : ℕ} (hk : 1 ≤ k)
+    (hX : HasSphericalMidsets X (k + 1)) (H₂ : CechCohomology.{u, 0, 0, w} X (ZMod 2) (ZMod 2))
+    (hJM : JanosMartin.{u}) (hDM : DimManifold.{u}) (hne : ∃ c : H.H (k + 1) univ, c ≠ 0)
+    (v : H.H k univ) : v = 0 :=
+  _root_.SphereMidsets.carrier_vanish_below' H hk hX H₂ hJM hDM hne v
+
 /-- Invariance of domain in dimension one (proved, no hypothesis). -/
 theorem invarianceOfDomain_one : InvarianceOfDomain 1 :=
   _root_.SphereMidsets.invarianceOfDomain_one
