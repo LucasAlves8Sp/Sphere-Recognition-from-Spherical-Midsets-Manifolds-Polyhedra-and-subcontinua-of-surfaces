@@ -72,15 +72,15 @@ retractions, local constancy, conjugate factors are trivial).
 
 | Paper result | Lean (`SphereMidsets.PaperExt.…`) | Status |
 |---|---|---|
-| Lemma 4.4(b,c), paper form | `lemma_4_4_b`, `lemma_4_4_c` | proved from the Čech structure and Theorem A's hypotheses (no added `dim X ≤ n`); **not yet built** in this snapshot (the same code was built and checked on 29 November in a version that was lost; see `VERIFICATION.md`, Part 4) |
+| Lemma 4.4(b,c), paper form | `lemma_4_4_b`, `lemma_4_4_c` | proved from the Čech structure and Theorem A's hypotheses (no added `dim X ≤ n`) |
 | Invariance of domain, dim 1 | `invarianceOfDomain_one` | **proved, no hypothesis** |
 | Lemma 4.5 | `lemma_4_5` | proved from `InvarianceOfDomain (n − 1)` |
 | Lemma 4.5, `n = 2` | `lemma_4_5_two` | **proved, no hypothesis** |
 | Lemma 4.6 | `lemma_4_6` | proved, assuming `X` locally connected |
 | Lemma 4.6 | `lemma_4_6_loveland` | proved from `LovelandLocallyConnected` |
-| Lemma 4.6 | `lemma_4_6_unconditional` | proved, no hypothesis beyond circle midsets (Proposition 2.4); **not yet built** (written 2026-12-10 without a Lean toolchain; see `VERIFICATION.md`, Part 3) |
-| Proposition 2.4 (local connectedness from the midsets) | `prop_2_4`, `prop_2_4_spherical` | proved, **no hypothesis**; **not yet built** (written 2026-12-10 without a Lean toolchain; see `VERIFICATION.md`, Part 3) |
-| (former hypothesis) | `lovelandLocallyConnected_holds` | `LovelandLocallyConnected` is a theorem; **not yet built** (written 2026-12-10 without a Lean toolchain; see `VERIFICATION.md`, Part 3) |
+| Lemma 4.6 | `lemma_4_6_unconditional` | proved, no hypothesis beyond circle midsets (Proposition 2.4) |
+| Proposition 2.4 (local connectedness from the midsets) | `prop_2_4`, `prop_2_4_spherical` | proved, **no hypothesis** |
+| (former hypothesis) | `lovelandLocallyConnected_holds` | `LovelandLocallyConnected` is a theorem |
 | Lemma 7.1 (shared arcs) | `lemma_7_1` | **proved, no hypothesis** (compactness not needed) |
 | Lemma 7.3 (grid lemma) | `lemma_7_3` | **proved, no hypothesis** (closedness not needed) |
 | Proposition 10.1(a) | `prop_10_1_a` | proved from `ANRLocallyNice`, `UniversalCover`, `VanKampen`, `SphereSimplyConnected`; **only the Čech-cohomological precursor of the paper's integral-homology conclusion** |
@@ -88,7 +88,7 @@ retractions, local constancy, conjugate factors are trivial).
 | Corollary 10.5 | `cor_10_5` | proved from `BusemannManifold` and Theorem B's hypotheses |
 | Corollary 9.3 | `cor_9_3` | **assembled from unformalized paper results** 8.1 and 9.1 |
 | Theorem 9.5 = Theorem C (surface case) | `theorem_9_5` | **assembled from unformalized paper results** 7.5, 8.1, 9.1, 9.4, plus Loveland and Theorem B (`n = 2`) |
-| Theorem 9.5, without Loveland | `theorem_9_5_unconditional` | as `theorem_9_5`, with Loveland supplied by Proposition 2.4; **not yet built** (written 2026-12-10 without a Lean toolchain; see `VERIFICATION.md`, Part 3) |
+| Theorem 9.5, without Loveland | `theorem_9_5_unconditional` | as `theorem_9_5`, with Loveland supplied by Proposition 2.4 |
 
 ### Results of the paper that are assumed, not proved
 
@@ -115,25 +115,20 @@ The hypotheses of the main project (`CechCohomology`, `JanosMartin`, `DimManifol
 `ManifoldTop`, `SurfaceRecognition`, `UniversalCover`, `VanKampen`, `SphereSimplyConnected`,
 `HomotopySphereRecognition`, `TopPoincare`) are reused where the paper uses them.
 
-### Caveats found in review
+### Further divergences
 
-* `LovelandLocallyConnected`: neither reviewer could obtain Loveland's 1977 paper. It no longer
-  matters for correctness: the paper now proves it (Proposition 2.4, Subsection 2.5), and
-  `SphereMidsets/Ext/LocallyConnected.lean` proves it in Lean with no hypothesis (the proof uses
-  only boundary bumping, sequential compactness and closedness of components). That module is
-  **not yet built** (written 2026-12-10 without a Lean toolchain; see `VERIFICATION.md`, Part 3).
-* After review, `PaperTheorem_7_5`, `PaperTheorem_8_1`, `PaperProposition_9_1` assume `X` locally
-  connected (as the paper's proofs do via §2.3), so they are no stronger than the paper; `cor_9_3`
-  takes `[LocallyConnectedSpace X]`.
-* Universes: coefficient rings/fields in `prop_10_1_a`, `PaperTheorem_8_1`, `cor_9_3` are in
-  `Type` (the paper says "every abelian group / field"); `Hfam` has a free universe `w` (genuine
-  Čech families exist for `w = u`); the surface `M` in `theorem_9_5` is in the universe of `X`; the paper-form `lemma_4_4_b`,
-  `lemma_4_4_c` take the field `F : Type` and require the two cohomology structures `H`, `H₂` to
-  share a universe (found in the referee audit of 2026-12-13).
-* The integral singular-homology conclusion of Proposition 10.1(a) is not formalized; the
-  current theorem proves the Čech-cohomological precursor (its second clause is Lemma 4.2). The
-  classical homology argument is cited only in the justification of the bundled recognition
-  hypothesis `ANRHomotopySphereRecognition`, whose Lean statement mentions no homology group.
+* `PaperTheorem_7_5`, `PaperTheorem_8_1` and `PaperProposition_9_1` assume `X` locally connected,
+  which the paper proves (Proposition 2.4), so they are no stronger than the paper.
+* `LovelandLocallyConnected` (Loveland, Houston J. Math. 3 (1977)) is no longer needed: it is
+  proved as `lovelandLocallyConnected_holds`, using boundary bumping, sequential compactness and
+  closedness of components.
+* Universes: the coefficient rings and fields in `prop_10_1_a`, `PaperTheorem_8_1`, `cor_9_3`,
+  `lemma_4_4_b`, `lemma_4_4_c` are in `Type` (the paper says "every abelian group / field").
+  `Hfam` has a free universe `w` (genuine Čech families exist for `w = u`). The surface `M` in
+  `theorem_9_5` is in the universe of `X`. `lemma_4_4_b`, `lemma_4_4_c` require their two
+  cohomology structures to share a universe.
+* The integral singular-homology conclusion of Proposition 10.1(a) is not formalized; the theorem
+  proves its Čech-cohomological precursor.
 
 ## Not formalized
 
@@ -163,9 +158,6 @@ The hypotheses of the main project (`CechCohomology`, `JanosMartin`, `DimManifol
 * `scripts/` — `make_challenge.py`, `make_challenge_ext.py` (regenerate the challenge and solution
   files), `verify_all.sh` (part 1), `verify_ext.sh` (part 2), `check_sources.py`,
   `check_axioms.py`, `axioms.lean`, `axioms_ext.lean`, `check_yaml.py`.
-* `reports/reviews/` — the four statement reviews (two per part, separate AI agents).
-* `reports/audits/` — the external AI audit of 29 November 2026 and the response to it.
-* `logs/` — the verification logs; `VERIFICATION.md` summarizes them.
 
 ## Building
 
@@ -177,6 +169,11 @@ lake build
 lake env lean scripts/axioms.lean
 lake env lean scripts/axioms_ext.lean
 ```
+
+The full check (source checks, axiom audit, Comparator, Comparator `--paranoid`, negative
+controls) is `scripts/verify_all.sh` for part 1 and `scripts/verify_ext.sh` for part 2. The CI
+(`.github/workflows/ci.yml`) runs all of it on every push; it writes its logs to `logs/` and keeps
+them as a build artifact.
 
 ## Licence
 

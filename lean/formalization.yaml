@@ -33,7 +33,7 @@ sources:
     authors:
       - "Lucas Alves de Almeida"
     type: "paper"
-    location: "Preprint (version sphere_recognition_2.pdf, 32 pp.); not yet publicly posted at the time of formalization"
+    location: "Preprint, 34 pp., paper/sphere-recognition-spherical-midsets.pdf in https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces"
     relationship: "formalizes"
     note: "Not peer reviewed. Section and statement numbers are those of this version."
     license: "unknown"
@@ -62,10 +62,9 @@ related_formalizations: []
 
 status:
   scope: >-
-    Comparator-checked, standard axioms only: the 11 statements of Challenge.lean and 12 of the 19
-    of ChallengeExt.lean listed under alignment, each from the explicit hypotheses named in its
-    status; the 7 part-2 statements marked NOT YET BUILT (Proposition 2.4 and its consequences,
-    paper-form Lemma 4.4) have not been compiled in this snapshot. Corollary 9.3 and Theorem 9.5 (Theorem C, surface case) are only assembled from four
+    Comparator-checked, standard axioms only: the 11 statements of Challenge.lean and the 19 of
+    ChallengeExt.lean listed under alignment, each from the explicit hypotheses named in its
+    status, including Proposition 2.4 and its consequences and paper-form Lemma 4.4. Corollary 9.3 and Theorem 9.5 (Theorem C, surface case) are only assembled from four
     UNFORMALIZED results of the paper itself (Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4),
     stated as labelled hypotheses. Not formalized: Lemma 6.1, Corollaries 6.2, 7.6, 7.7 (Theorem C
     for polyhedra), Lemmas 7.2, 7.4, 9.2, Corollaries 10.2-10.4, figures and remarks.
@@ -149,8 +148,8 @@ automation:
       tool_setup: >-
         Lean code written in an agent session of 2026-11-28 and compiled with Lake in a Linux
         cloud container (Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55).
-        Two fresh agents without access to the proofs reviewed the statements and hypotheses
-        against the paper (reports/reviews).
+        Fresh agents without access to the proofs reviewed the statements and hypotheses against
+        the paper.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -183,7 +182,7 @@ review:
   notes: >-
     The statements and hypotheses were reviewed by separate Claude Opus 5.5 agents and audited by
     ChatGPT Astra and Claude Opus 5.5 together with the author, who checked the audits and the
-    code (reports/reviews, reports/audits). No independent human expert has reviewed the Lean
+    code. No independent human expert has reviewed the Lean
     code or the paper.
 
 alignment:
@@ -306,28 +305,28 @@ alignment:
     - source: "Proposition 2.4 (Subsection 2.5)"
       lean: "SphereMidsets.PaperExt.prop_2_4"
       module: "SolutionExt"
-      status: "proved, no external hypothesis; NOT YET BUILT (written 2026-12-10 without a Lean toolchain)"
+      status: "proved, no external hypothesis"
     - source: "Proposition 2.4, spherical case"
       lean: "SphereMidsets.PaperExt.prop_2_4_spherical"
       module: "SolutionExt"
-      status: "proved, no external hypothesis; NOT YET BUILT"
+      status: "proved, no external hypothesis"
     - source: "Section 2.3 (former hypothesis LovelandLocallyConnected)"
       lean: "SphereMidsets.PaperExt.lovelandLocallyConnected_holds"
       module: "SolutionExt"
-      status: "proved, no external hypothesis; NOT YET BUILT"
+      status: "proved, no external hypothesis"
     - source: "Lemma 4.6"
       lean: "SphereMidsets.PaperExt.lemma_4_6_unconditional"
       module: "SolutionExt"
-      status: "proved, no external hypothesis; NOT YET BUILT"
+      status: "proved, no external hypothesis"
     - source: "Theorem 9.5 (Theorem C, surface case), without the Loveland hypothesis"
       lean: "SphereMidsets.PaperExt.theorem_9_5_unconditional"
       module: "SolutionExt"
-      status: "assembled from the UNFORMALIZED paper results Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4; Loveland supplied by Proposition 2.4; NOT YET BUILT"
+      status: "assembled from the UNFORMALIZED paper results Theorems 7.5, 8.1, Proposition 9.1, Lemma 9.4; Loveland supplied by Proposition 2.4"
     - source: "Lemma 4.4(b), paper form"
       lean: "SphereMidsets.PaperExt.lemma_4_4_b"
       module: "SolutionExt"
-      status: "proved from the Čech structure and the hypotheses of Theorem A (dim X ≤ n derived); NOT YET BUILT in this snapshot"
+      status: "proved from the Čech structure and the hypotheses of Theorem A (dim X ≤ n derived)"
     - source: "Lemma 4.4(c), paper form"
       lean: "SphereMidsets.PaperExt.lemma_4_4_c"
       module: "SolutionExt"
-      status: "proved from the Čech structure and the hypotheses of Theorem A (dim X ≤ n derived); NOT YET BUILT in this snapshot"
+      status: "proved from the Čech structure and the hypotheses of Theorem A (dim X ≤ n derived)"
