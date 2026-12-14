@@ -55,7 +55,7 @@ theorem exists_preconnected_relNhds {S : Set X} [LocallyConnectedSpace S] {m : X
     isPreconnected_connectedComponentIn.image _ continuous_subtype_val.continuousOn,
     ⟨⟨m, hm⟩, hmW, rfl⟩, ?_, O', hO', ?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
-    exact connectedComponentIn_subset _ _ hz
+    exact connectedComponentIn_subset ((Subtype.val : S → X) ⁻¹' O) ⟨m, hm⟩ hz
   · have h : (⟨m, hm⟩ : S) ∈ (Subtype.val : S → X) ⁻¹' O' := by rw [hO'W]; exact hmW
     exact h
   · rintro z ⟨hzO', hzS⟩
