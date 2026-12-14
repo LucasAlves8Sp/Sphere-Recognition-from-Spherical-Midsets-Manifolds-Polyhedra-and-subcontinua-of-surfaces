@@ -33,7 +33,7 @@ sources:
     authors:
       - "Lucas Alves de Almeida"
     type: "paper"
-    location: "Preprint, 34 pp., paper/sphere-recognition-spherical-midsets.pdf in https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces"
+    location: "Preprint, 34 pp., https://doi.org/10.5281/zenodo.25200290 (Zenodo); paper/sphere-recognition-spherical-midsets.pdf in https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces"
     relationship: "formalizes"
     note: "Not peer reviewed. Section and statement numbers are those of this version."
     license: "unknown"

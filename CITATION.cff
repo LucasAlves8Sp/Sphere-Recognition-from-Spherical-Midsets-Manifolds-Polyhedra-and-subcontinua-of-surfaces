@@ -7,8 +7,17 @@ authors:
     given-names: "Lucas"
     affiliation: "Independent researcher"
     orcid: "https://orcid.org/0009-0009-5606-7291"
-version: v1
+version: v1.0.0
+doi: "10.5281/zenodo.25200290"
+date-released: "2026-12-14"
 license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25200290"
+    description: "Zenodo archive of release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25200289"
+    description: "Zenodo concept DOI (all versions)"
 repository-code: "https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces"
 keywords:
   - midset

@@ -3,9 +3,15 @@
 **Lucas Alves de Almeida** (independent researcher, ORCID [0009-0009-5606-7291](https://orcid.org/0009-0009-5606-7291))
 
 [![CI](https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200290.svg)](https://doi.org/10.5281/zenodo.25200290)
 
 The **paper** is [`paper/sphere-recognition-spherical-midsets.pdf`](paper/sphere-recognition-spherical-midsets.pdf)
 (34 pages, preprint, not peer reviewed). The **Lean 4 formalization** is in [`lean/`](lean/).
+
+## Identifiers
+
+* **Zenodo** (release v1.0.0: paper, LaTeX source and Lean formalization): DOI [10.5281/zenodo.25200290](https://doi.org/10.5281/zenodo.25200290).
+  All versions: DOI [10.5281/zenodo.25200289](https://doi.org/10.5281/zenodo.25200289).
 
 ## The paper
 
