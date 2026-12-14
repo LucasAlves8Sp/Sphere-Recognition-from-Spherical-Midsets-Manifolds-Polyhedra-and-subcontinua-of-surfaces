@@ -1,0 +1,2095 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[letterpaper,hmargin=1.05in,top=1in,bottom=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\renewcommand{\labelenumi}{\arabic{enumi}.}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Ch}{\check{H}}
+\DeclareMathOperator{\intr}{int}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+
+\begin{document}
+
+\title[Sphere recognition from spherical midsets]{Sphere recognition from spherical midsets:
+closed manifolds, finite polyhedra, and subcontinua of surfaces}
+\author{Lucas Alves de Almeida}
+\email{lucasderiva8x@gmail.com}
+
+\subjclass[2020]{Primary 54E35, 57N65; Secondary 54F15, 55M10}
+\keywords{midset, equidistant set, sphere recognition, metric continuum, Peano continuum, van
+Kampen obstruction}
+
+\begin{abstract}
+The midset of two points of a metric space is the set of points equidistant from them.
+Loveland asked whether a continuum all of whose midsets are circles must be a $2$-sphere; the
+analogous question for $(n-1)$-sphere midsets is open in every dimension $n\ge 2$. Allowing
+arbitrary compatible metrics, we prove that such a continuum has covering dimension $n$; that a
+closed topological manifold with $(n-1)$-sphere midsets is homeomorphic to $S^n$; and that a
+continuum with circle midsets is homeomorphic to $S^2$ whenever it is a finite polyhedron or
+embeds in a closed surface. Consequences include homotopy-sphere conclusions for ANR homology
+manifolds. The methods are stability of strict distance comparisons, Baire category on pairs of
+sites, and cohomology classes followed as two sites exchange places.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{ss:problem}
+For distinct points $a,b$ of a metric space $(X,d)$, the \emph{midset} of $a$ and $b$ is
+\[
+M(a,b)=\{x\in X:\ d(x,a)=d(x,b)\}.
+\]
+We call $a,b$ the \emph{sites} and a point $x$ at which distances are compared an
+\emph{observer}. In Euclidean space $M(a,b)$ is the perpendicular bisector hyperplane; on the
+round sphere with the chordal metric it is a great sphere. The question behind this paper asks
+how far the topology of midsets determines the topology of the space, when the metric is an
+arbitrary metric compatible with the topology.
+
+The one-dimensional prototype is the \emph{double midset property}: every midset has exactly
+two points, a $0$-sphere. Loveland and Wayment \cite{LW} studied curves with this property and
+conjectured that a nondegenerate metric continuum with the double midset property is a simple
+closed curve. For complete convex metrics the conjecture was settled by Loveland and Valentine
+\cite{LV75}; the author's preprint \cite{Almeida} gives a proof for arbitrary metric continua,
+which is the case $n=1$ of Conjecture~\ref{conj:main} below. Replacing the $0$-sphere by a
+circle leads to the question raised by Loveland in \cite[p.~495]{Loveland77}, whether a continuum
+all of whose midsets are simple closed curves must be a $2$-sphere. Hattori's survey records the
+compact-space formulation \cite[Section~2]{Hattori}. We use the continuum formulation of
+\cite[Conjecture~13.2]{Almeida}.
+
+\begin{conjecture}[the $(n-1)$-sphere midset conjecture]\label{conj:main}
+Let $n\ge 1$ and let $(X,d)$ be a metric continuum (a nondegenerate compact connected metric
+space) in which every midset of two distinct points is homeomorphic to $S^{n-1}$. Then $X$ is
+homeomorphic to $S^n$.
+\end{conjecture}
+
+For $n=1$ connectedness cannot be dropped: in the four-point space in which all nonzero distances
+equal one, the midset of any two points consists of the other two \cite[Section~13]{Almeida}.
+For $n\ge 2$, connectedness follows from the midset hypothesis (Lemma~\ref{lem:connected}; see
+also \cite[Theorem~2.1]{Loveland77}). The higher-dimensional formulation also appears in Loveland
+and Loveland \cite[p.~489]{LL97}. Two kinds of earlier results bear on it. First, metric rigidity
+under convexity: Loveland and Valentine showed that a nondegenerate compact space whose midsets
+are convex $1$-spheres satisfying a segment condition is isometric to a round $2$-sphere
+\cite{LV73}, and D\k{e}bski, Kawamura and Yamada proved that a nondegenerate compact subset of
+$\R^n$, $n\ge 3$, whose Euclidean midsets are boundaries of convex $(n-1)$-cells is itself the
+boundary of a convex $n$-cell \cite{DKY}; see also \cite[Theorem~8(c)]{Hattori}. Second,
+topological recognition in dimension two: Loveland proved that a space with circle midsets is a
+$2$-sphere if it contains an embedded $2$-sphere, or if it is a nondegenerate compact space in
+which every simple closed curve separates \cite[Theorems~3.1 and~3.2]{Loveland77}; see also
+\cite[Theorem~8(a),(b)]{Hattori}.
+
+In the present paper the metric is arbitrary. It need not be a length metric, it need not be
+smooth, and a midset need not be convex in any sense. The compatible metrics with spherical
+midsets on $S^2$ already form a large class (Section~\ref{ss:examples}), including chordal
+metrics on boundaries of convex bodies with vertices and edges.
+
+\subsection{Main results}\label{ss:main}
+Throughout, a \emph{continuum} is a nondegenerate compact connected metric space. We say that
+$(X,d)$ has \emph{spherical midsets of dimension} $n-1$ if every midset $M(a,b)$, $a\ne b$, is
+homeomorphic to $S^{n-1}$; for $n=2$ we say \emph{circle midsets}.
+
+\begin{theoremA}[Dimension; Lemma~\ref{lem:dim}]
+Let $n\ge 2$. A continuum with spherical midsets of dimension $n-1$ has covering dimension exactly
+$n$. More generally, if all midsets are connected closed $k$-manifolds, $k\ge 1$, possibly of
+varying homeomorphism types, then $\dim X=k+1$.
+\end{theoremA}
+
+\begin{theoremB}[Closed manifolds; Theorem~\ref{thm:manifolds}]
+Let $n\ge 2$. A nondegenerate closed topological manifold, equipped with any compatible metric
+whose midsets are homeomorphic to $S^{n-1}$, is homeomorphic to $S^n$.
+\end{theoremB}
+
+\begin{theoremC}[Polyhedra and surfaces; Corollary~\ref{cor:polyhedra} and
+Theorem~\ref{thm:surfaces}]
+Let $X$ be a continuum with circle midsets. If $X$ is homeomorphic to a finite polyhedron, or if
+$X$ embeds in a closed connected surface, then $X$ is homeomorphic to $S^2$.
+\end{theoremC}
+
+In Theorem~B the dimension of the manifold is not assumed in advance; it is forced by Theorem~A.
+In Theorem~C the polyhedron may a priori have singular vertices and edges with several incident
+triangles, and a subcontinuum of a surface may a priori have infinitely many complementary
+domains. In the conclusions of Theorems~B and~C the round chordal metric realizes the sphere, and
+a homeomorphism transports this metric to any copy of $S^n$ (Example~\ref{ex:round}).
+
+Two further results are used in the proofs and have independent interest. For circle midsets,
+the first \v{C}ech cohomology over any field has dimension at most one
+(Corollary~\ref{cor:rank}), and no compact subset is a three-page book (Lemma~\ref{lem:book}). In
+every dimension, the cohomology in degrees $1,\dots,n-2$ vanishes (Lemma~\ref{lem:vanishing}), and
+if there is a nonzero top class over a field then the top cohomology is one-dimensional and the
+cohomology in degree $n-1$ vanishes (Lemma~\ref{lem:carrier}). Combining these with classical
+recognition theorems gives conclusions under further hypotheses on the underlying space
+(Section~\ref{sec:further}).
+
+\begin{theoremD}[Proposition~\ref{prop:anr} and Corollaries~\ref{cor:anrhm}
+to~\ref{cor:gspace}]
+Let $X$ be a continuum with spherical midsets of dimension $n-1$.
+\begin{enumerate}
+\item[(i)] If $n\ge 3$ and $X$ is an ANR, then $X$ is simply connected and $H_i(X;\Z)=0$ for
+$1\le i\le n-2$. If moreover $\Ch^n(X;F)\ne 0$ for $F=\Q$ and every $F=\F_p$, then $X$ is
+homotopy equivalent to $S^n$.
+\item[(ii)] If $n\ge 3$ and $X$ is an ANR homology $n$-manifold, then $X$ is homotopy equivalent
+to $S^n$; if moreover $n\ge 5$ and $X$ is resolvable and has the disjoint disks property, then
+$X\cong S^n$.
+\item[(iii)] If $n=2$ and $X$ is a cohomology $2$-manifold over $\Z$ (in the sense of Bredon),
+then $X\cong S^2$; if $2\le n\le 4$ and $X$ is a Busemann $G$-space, then $X\cong S^n$.
+\end{enumerate}
+\end{theoremD}
+
+We stress what is \emph{not} proved. Conjecture~\ref{conj:main} remains open for every $n\ge 2$,
+including $n=2$. The results above recognize the sphere inside specified classes of spaces, or
+prove partial structure (dimension, vanishing of cohomology, exclusion of local models) for all
+spaces with the midset property.
+
+\subsection{Status of Question 13.3 of \texorpdfstring{\cite{Almeida}}{[1]}}\label{ss:status}
+The preprint \cite[Section~13]{Almeida} ends with three questions about the $(n-1)$-sphere midset
+property, $n\ge 2$: (a) is Conjecture~\ref{conj:main} true for $n=2$; (b) is a continuum with the
+property locally connected, and is its dimension exactly $n$; (c) is a nondegenerate compact
+metric space with the property necessarily connected? Parts (b) and (c) are now settled.
+\begin{itemize}
+\item The dimension clause of (b) is Theorem~A of this paper.
+\item Part (c) has an affirmative answer. Loveland's Theorem~2.1 gives it whenever every midset
+is nondegenerate and connected \cite{Loveland77}; Lemma~\ref{lem:connected} gives a short
+self-contained proof when every midset is connected and contains a circle.
+\item Local connectedness in (b) is also due to Loveland. Spheres of positive dimension are
+nondegenerate, path connected and locally connected, so his Theorems~2.2 and~2.3 give path
+connectedness and local connectedness, respectively \cite{Loveland77}. These results predate
+\cite{Almeida}.
+\item Part (a) remains open. Theorems~B and~C answer it affirmatively inside the classes of
+closed surfaces, finite polyhedra and subcontinua of closed surfaces.
+\end{itemize}
+
+\subsection{The main ideas and their origin}\label{ss:ideas}
+Fix a pair $t=(a,b)$ of distinct sites and the \emph{comparison function}
+$f_t(x)=d(x,a)-d(x,b)$. Its zero set is the midset $K_t$, and it divides $X$ into the two open
+sides $U_t^-\ni a$ and $U_t^+\ni b$. Five mechanisms recur.
+
+\emph{(1) Strict comparisons persist.} The triangle inequality gives
+$\|f_t-f_s\|_\infty\le d(a,a')+d(b,b')$ for $s=(a',b')$. Hence a strict inequality between two
+distances is preserved under small motions of the sites, and the midset and the two closed sides
+vary upper semicontinuously with the sites (Lemma~\ref{lem:stability}).
+
+\emph{(2) Exchanging the sites.} Moving the sites continuously until they have changed places
+interchanges the two sides (\figref{fig:exchange}). Any invariant that is locally constant in $t$
+and labels the two sides therefore equals its own relabelling. When the invariant is a splitting
+of a fixed cohomology group into ``classes living on the $a$-side'' and ``classes living on the
+$b$-side'', the two summands must be equal, hence zero. This proves the vanishing of cohomology
+in middle degrees and the triviality of the fundamental group of closed manifolds of dimension
+$\ge 3$; combined with a top class (the carrier lemma, Lemma~\ref{lem:carrier}) it also kills
+cohomology in degree $n-1$, which for closed surfaces gives the vanishing of the first
+cohomology.
+
+\emph{(3) Baire category on pairs of sites.} The space of pairs $X^2\setminus\Delta$ is a Baire
+space. A countable family of closed conditions covering it must have one member with interior,
+which contains a product of two disjoint open sets. In Theorem~A this selects one cohomology class
+that detects every midset on a rectangle of pairs. Each other class then has locally constant
+evaluation there, and connectedness makes the whole restriction functional constant on the slice
+used in the proof. The resulting common midset $K$ is then the midset of two sites of the slice,
+so it must meet the slice, although the slice consists of sites of pairs with midset $K$.
+
+\emph{(4) Local rigidity of a touching strand.} If a strand of a midset in a plane chart has the
+same sign on both of its local sides, then (for generic pairs) the strand does not move when the
+sites move (Lemma~\ref{lem:rigidity}). Observers on such a strand therefore have constant distance
+to all nearby sites, which is very restrictive. This is the key to excluding boundary charts
+(Theorem~\ref{thm:boundary}).
+
+\emph{(5) Equivariant maps to the circle.} The splitting of first cohomology in (2) defines a
+labelling of pairs of sites that is compatible with the exchange of sites. It produces an
+equivariant map from the deleted product of $X$ to the circle, which is forbidden on $K_5$ and
+$K_{3,3}$ by the van Kampen obstruction (Theorem~\ref{thm:exchange-graph}). This gives
+planarity, and with an additional edge it excludes proper planar subcontinua.
+
+\emph{What carries over from two-point midsets.} The argument of \cite{Almeida} for the double
+midset conjecture for metric continua combines perturbation, counting and category arguments.
+Three of its ideas are used again here, and a fourth reappears in a modified form: the persistence
+of strict comparisons under perturbation of sites (``protected signs''); Baire category on pairs
+of sites, with the conclusion that a property holds on an open rectangle of pairs; and the grid
+lemma \cite[Lemma~2.9]{Almeida}: removing from a product of two connected spaces the product of
+two closed nowhere dense subsets leaves a connected set. We reprove the grid lemma where it is
+used (Lemma~\ref{lem:grid}). The fourth is the notion of a zero at which the comparison function
+does not change sign (a ``touch'' in \cite[Definition~5.3]{Almeida}) reappears as a same-sign
+strand in Lemma~\ref{lem:rigidity}.
+
+What does not carry over is the counting of individual zeros and the reduction to finite trees,
+which depend on the cardinality two of a $0$-sphere. In dimension two, zeros of a comparison
+function are not isolated, and the analogue of ``a third zero'' is not available. The arguments
+below replace counting by the topology of a circle and the \v{C}ech cohomology of its closed
+subsets: a proper compact subset of $S^{n-1}$ has vanishing $(n-1)$-dimensional cohomology, while
+$S^{n-1}$ itself does not.
+
+\emph{Organization.} Section~\ref{sec:conventions} fixes conventions and gives examples.
+Section~\ref{sec:every} proves the results valid for all spaces with spherical midsets
+(connectedness, vanishing, dimension, the carrier lemma for a top class, no low-dimensional open
+patches, and, for circle midsets, no separation by two points). Section~\ref{sec:manifolds} proves
+Theorem~B. Section~\ref{sec:books} excludes three-page books and treats polyhedra with a top
+class. Section~\ref{sec:boundary} excludes boundary charts and completes the polyhedral case.
+Section~\ref{sec:graph} constructs the exchange graph, and Section~\ref{sec:surfaces} treats the
+planar case, proves the rank bound and completes Theorem~C. Section~\ref{sec:further} derives
+Theorem~D and other consequences. Section~\ref{sec:scope} records what the methods do not give.
+Figure~\ref{fig:dependencies} shows the logical dependencies.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig01.pdf}
+\caption{The main logical dependencies (Lemma~\ref{lem:stability} and Lemma~\ref{lem:patches}
+are also used in several places not drawn). Blue: valid for spherical midsets in every dimension.
+Green: closed manifolds, and (for Lemma~\ref{lem:pi1}) semilocally simply connected spaces.
+Orange: circle midsets ($n=2$). Purple: consequences under further hypotheses on the underlying
+space.}\label{fig:dependencies}
+\end{figure}
+
+\section{Conventions, tools and examples}\label{sec:conventions}
+
+\subsection{Notation}\label{ss:notation}
+Let $(X,d)$ be a nondegenerate compact metric space with spherical midsets of dimension $n-1$,
+$n\ge 2$. By Lemma~\ref{lem:connected} below, $X$ is a continuum. Put $T=X^2\setminus\Delta$,
+where $\Delta$ is the diagonal; this is the space of \emph{pairs of sites}. For $t=(a,b)\in T$ let
+$\tau t=(b,a)$ be the \emph{swap} and define
+\[
+f_t(x)=d(x,a)-d(x,b),\qquad K_t=f_t^{-1}(0)=M(a,b),
+\]
+\[
+U_t^\pm=\{x:\ \pm f_t(x)>0\},\qquad D_t^\pm=\{x:\ \pm f_t(x)\ge 0\}.
+\]
+Thus $a\in U_t^-$, $b\in U_t^+$, the two \emph{closed sides} $D_t^\pm$ cover $X$ and meet exactly
+in $K_t$, and $D_{\tau t}^\pm=D_t^\mp$. A site never lies on its own midset.
+
+\subsection{Cohomology}\label{ss:cohomology}
+We use \v{C}ech cohomology $\Ch^*$ of compact metric spaces and pairs, with coefficients in an
+abelian group or field. On paracompact Hausdorff spaces it agrees with Alexander--Spanier
+cohomology, and on compact manifolds, polyhedra and compact ANRs (which are locally contractible)
+it agrees with singular cohomology \cite[Chapter~6, Sections~8--9]{Spanier}. We use four standard
+properties, proved for Alexander--Spanier cohomology in \cite[Chapter~6, Sections~1, 4--6]{Spanier}
+except where another source is given:
+\begin{itemize}
+\item[(C1)] \emph{Closed Mayer--Vietoris.} For compact $X=A\cup B$ with $A,B$ closed there is an
+exact sequence
+$\cdots\to\Ch^{q-1}(A\cap B)\xrightarrow{\delta}\Ch^q(X)\to\Ch^q(A)\oplus\Ch^q(B)\to\Ch^q(A\cap
+B)\to\cdots$.
+\item[(C2)] \emph{Tautness and continuity.} If $C\subset X$ is compact and $u\in\Ch^q(X)$
+restricts to zero on $C$, then $u$ restricts to zero on some closed neighbourhood of $C$. If
+$Y_1\supset Y_2\supset\cdots$ (or any chain) are compact, then
+$\Ch^q(\bigcap Y_i)=\varinjlim\Ch^q(Y_i)$.
+\item[(C3)] \emph{Dimension.} If $\dim X\le m$, then $\Ch^q(X,C)=0$ for every closed $C$ and
+$q>m$. (Open covers of order at most $m+1$ are cofinal, their nerves have dimension at most $m$,
+and so the relative cochains vanish above degree $m$; see \cite[Chapter~VIII]{HurewiczWallman}.)
+Consequently restriction $\Ch^m(X)\to\Ch^m(C)$ is surjective, by the exact sequence of the pair.
+\item[(C4)] \emph{Alexander duality in a sphere.} For $m\ge 1$, a proper compact subset $E$ of
+$S^m$ has $\Ch^m(E;L)=0$ for every coefficient group $L$, and for compact $E\subset S^2$ there is
+an isomorphism $\tilde H_0(S^2\setminus E;\F_2)\cong\Ch^1(E;\F_2)$, natural with respect to
+inclusions $E'\subset E$ (restriction $\Ch^1(E)\to\Ch^1(E')$ corresponds to the map induced by
+$S^2\setminus E\subset S^2\setminus E'$) \cite[Chapter~6, Section~2]{Spanier}.
+\end{itemize}
+The ``degree'' of a map $q:C\to S^1$ from a space $C$ homeomorphic to a circle is used only
+mod~$2$; it is well defined without choosing a parametrization, as the induced map on
+$\Ch^1(\cdot\,;\F_2)$.
+
+\subsection{Local connectedness}\label{ss:lc}
+Since $S^{n-1}$ is locally connected for $n\ge 2$, \emph{$X$ is a Peano continuum}: it is
+connected by Lemma~\ref{lem:connected} and locally connected by Proposition~\ref{prop:lc} in
+Subsection~\ref{ss:lcproof}, a result due to Loveland \cite[Theorems~2.2--2.3]{Loveland77} of
+which we include a short self-contained proof. In particular every point has arbitrarily small
+connected open neighbourhoods, and connected open subsets of $X$ are arcwise connected
+\cite[Theorem~8.26]{Nadler}. This is used in Lemma~\ref{lem:twopoint}, in Lemma~\ref{lem:pi1}
+and in the results of Sections~\ref{sec:graph} and~\ref{sec:surfaces}
+(Section~\ref{sec:boundary} uses it only in Lemma~\ref{lem:rigidity}, for small connected
+neighbourhoods of the two sites; in its application in Theorem~\ref{thm:boundary} both sites lie
+in a plane chart, where this is automatic); the proofs of Lemmas~\ref{lem:connected}
+to~\ref{lem:patches} and~\ref{lem:book}, and of the case $n=2$ of Theorem~\ref{thm:manifolds}, do
+not use it. Lemma~\ref{lem:connected} is proved without this subsection, so citing it here is not
+circular. For closed manifolds and finite polyhedra local connectedness is automatic, so
+Theorem~B and the polyhedral case of Theorem~C do not need Proposition~\ref{prop:lc} at all.
+
+\subsection{Examples}\label{ss:examples}
+
+\begin{example}[the round sphere]\label{ex:round}
+For distinct unit vectors $a,b\in S^n\subset\R^{n+1}$ and the chordal metric $d(x,y)=|x-y|$,
+the condition $|x-a|^2=|x-b|^2$ is equivalent to $x\cdot(a-b)=0$. So $M(a,b)$ is the great
+sphere $S^n\cap(a-b)^\perp\cong S^{n-1}$. Transporting this metric by any homeomorphism
+$h:Y\to S^n$ shows that every space homeomorphic to $S^n$ carries a compatible metric with
+spherical midsets. See \figref{fig:examples}, left.
+\end{example}
+
+\begin{example}[convex surfaces]\label{ex:convex}
+Let $Q\subset\R^3$ be a compact convex set with nonempty interior and let $X=\partial Q$ carry the
+chordal metric. Every midset is a circle.
+\end{example}
+
+\begin{proof}
+For distinct $a,b\in X$ let $P$ be the perpendicular bisector plane, so that $M(a,b)=X\cap P$,
+and $a,b$ lie strictly on opposite sides of $P$. Choose $o\in\intr Q$. For small $\varepsilon>0$
+the points $(1-\varepsilon)a+\varepsilon o$ and $(1-\varepsilon)b+\varepsilon o$ lie in $\intr Q$
+and still on opposite sides of $P$, so the segment between them crosses $P$ inside $\intr Q$.
+Hence $P\cap Q$ is a compact convex planar set with nonempty relative interior, and its relative
+boundary is a circle (by radial projection from a relative interior point). It remains to see
+that this relative boundary equals $P\cap\partial Q$. If $p\in P\cap\partial Q$ were a relative
+interior point of $P\cap Q$, a supporting plane $S$ of $Q$ at $p$ would contain a disc of $P$
+around $p$ lying on one side of $S$, hence $S=P$; but then $Q$ lies on one side of $P$,
+contradicting $P\cap\intr Q\neq\varnothing$. Conversely a relative boundary point of $P\cap Q$
+cannot lie in $\intr Q$.
+\end{proof}
+
+This family contains the boundaries of polytopes (for instance a regular tetrahedron,
+\figref{fig:examples}, centre) and of cones, so a metric with circle midsets on $S^2$ can have
+vertices, edges and points at which no tangent plane exists. The theorems of this paper allow
+such metrics.
+
+\begin{example}[a test case where the hypothesis fails]\label{ex:rp2}
+\begin{sloppypar}
+On the real projective plane, with $d([x],[y])=\min\{|x-y|,|x+y|\}$ for unit vectors
+$x,y\in\R^3$, the condition $d([x],[a])=d([x],[b])$ is $|x\cdot a|=|x\cdot b|$ (because
+$\min\{|x-a|,|x+a|\}^2=2-2|x\cdot a|$), that is $x\cdot(a-b)=0$ or $x\cdot(a+b)=0$. The vectors
+$a-b$ and $a+b$ are nonzero (as $[a]\neq[b]$) and orthogonal, so every midset is the union of two
+distinct projective lines meeting in exactly one point: a wedge of two circles, not a circle
+(\figref{fig:examples}, right). The example shows where the exchange arguments use the
+hypothesis. Here $\Ch^1(K_t;\F_2)\cong\F_2^2$, whereas the side-labelling argument of
+Theorem~\ref{thm:exchange-graph} uses $\dim_F\Ch^1(K_t;F)\le 1$. Since $K_t$ is connected, the
+closed Mayer--Vietoris sequence still shows that restriction of $\Ch^1(X;\F_2)$ to the two closed
+sides is injective, with image the pairs of classes that agree on $K_t$; it is the bound on
+$\Ch^1(K_t)$ that fails. By Theorem~\ref{thm:manifolds}, no compatible metric on $\R P^2$ has
+circle midsets.
+\end{sloppypar}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig02.pdf}
+\caption{Examples. Left: on the round sphere the midset of $a,b$ is a great circle and the two
+sides are open hemispheres. Centre: on the boundary of a convex body (here a tetrahedron) midsets
+are plane sections, which may pass through edges and vertices. Right: in the disc model of
+$\R P^2$ (antipodal boundary points identified) a midset is the union of two projective lines
+meeting at one point; the midset hypothesis fails.}\label{fig:examples}
+\end{figure}
+
+\subsection{Local connectedness from the midsets}\label{ss:lcproof}
+
+\emph{Role.} Every argument in Lemma~\ref{lem:twopoint}, Lemma~\ref{lem:pi1} and
+Sections~\ref{sec:graph} and~\ref{sec:surfaces} that moves inside $X$ along a path, an arc or a
+small connected neighbourhood needs $X$ to be a Peano continuum: the arcs of
+Lemma~\ref{lem:twopoint}, the admissible neighbourhoods of Lemma~\ref{lem:pi1}, Claytor's theorem
+in Theorem~\ref{thm:exchange-graph} and Proposition~\ref{prop:planar}, and the hypothesis of
+Lemma~\ref{lem:capping} as it is applied in Theorem~\ref{thm:surfaces}. For a closed manifold or a
+finite polyhedron this is automatic. For an abstract continuum with spherical midsets, in
+particular for the surface case of Theorem~C and for Corollary~\ref{cor:rank}, it is not, and
+within this paper Proposition~\ref{prop:lc} below is its only source. For midsets that are
+nondegenerate, connected and locally connected, which covers spherical midsets, the result is due
+to Loveland \cite[Theorems~2.2--2.3]{Loveland77}. We include a short self-contained proof, so that
+no result of this paper depends on reading~\cite{Loveland77}. Besides the connectedness of $X$, the
+proof uses nothing about the midsets except that they are locally connected: neither their
+connectedness nor their dimension nor their topological type plays a role. Connectedness of $X$
+cannot be dropped: in $\{0\}\cup\{1/k:k\ge1\}\subset\R$ every midset has at most one point, yet
+the space is not locally connected.
+
+\emph{Idea.} A continuum that is not locally connected looks, near a bad point $p$, like a comb:
+thin pieces of a small ball accumulate at $p$ without being joined to it inside the ball. Choose a
+second site $y$ at a fixed distance from $p$ that the pieces reach. The comparison function
+$f_{(p,y)}$ is negative near $p$ and positive near $y$, so the midset $M(p,y)$ crosses every piece
+(\figref{fig:prop24}, left). The crossing points accumulate at a point $m$ of $M(p,y)$, and a
+small connected neighbourhood of $m$ in the midset would tie infinitely many pieces into one
+component of the ball, together with $p$. So the midset inherits the comb and cannot be locally
+connected at $m$. Example~\ref{ex:sine} shows this in the topologist's sine curve
+(\figref{fig:prop24}, right).
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig-prop24.pdf}
+\caption{Left: the argument of Proposition~\ref{prop:lc}. Points $x_k\to p$ lie in components
+$K_k$ of the ball $N_{\varepsilon/2}(p)$ that miss the component of $p$ in $N_\varepsilon(p)$
+(thick). Each $K_k$ reaches the sphere $d(p,\cdot)=\varepsilon/2$ at $y_k$, near $y$, so it
+crosses the midset $M(p,y)$ at $m_k$; the $m_k$ converge to $m$, and a connected neighbourhood
+$V$ of $m$ in the midset would join $x_k$ to $p$. Right: Example~\ref{ex:sine}, the topologist's
+sine curve with $a=(0,\frac12)$, $b=(0,-\frac12)$; the midset (red) is a convergent sequence with
+its limit. The sides $U^\pm$ are shaded as in \figref{fig:examples}.}\label{fig:prop24}
+\end{figure}
+
+\begin{proposition}[local connectedness; cf.\ Loveland \cite{Loveland77}]\label{prop:lc}
+Let $(X,d)$ be a continuum in which the midset $M(a,b)$ of every two distinct points is locally
+connected. Then $X$ is locally connected. In particular, a nondegenerate compact metric space with
+spherical midsets of dimension $n-1\ge1$ is a Peano continuum, every point has arbitrarily small
+connected open neighbourhoods, and connected open subsets of $X$ are arcwise connected.
+\end{proposition}
+
+\begin{proof}
+For $p\in X$ and $r>0$ write $N_r(p)=\{x\in X:d(p,x)\le r\}$. We use three standard facts.
+(i) A space that is connected im kleinen at every point is locally connected
+\cite[Exercise~5.22]{Nadler}; since the sets $N_r(p)$, $r>0$, form a neighbourhood base at $p$,
+$X$ is connected im kleinen at $p$ as soon as, for every $r>0$, the component of $p$ in $N_r(p)$
+is a neighbourhood of $p$. (ii) \emph{Boundary bumping}: if $E$ is a nonempty proper closed subset
+of a continuum $X$, every component of $E$ meets the boundary of $E$ \cite[Theorem~5.6]{Nadler};
+the boundary of $N_r(p)$ lies in the sphere $\{x:d(p,x)=r\}$. (iii) Components of a closed set are
+closed. We may assume that $X$ has at least two points. Each passage to a subsequence below
+re-indexes all the sequences $x_k$, $K_k$, $y_k$, $m_k$ together.
+
+\emph{Step 1: a bad point.} Suppose $X$ is not locally connected. By (i) there are $p\in X$ and
+$\varepsilon_0>0$ such that the component of $p$ in $N_{\varepsilon_0}(p)$ is not a neighbourhood
+of $p$. For $0<\varepsilon\le\varepsilon_0$ the component of $p$ in $N_\varepsilon(p)$ is contained
+in that one, so it is not a neighbourhood of $p$ either. Fix such an $\varepsilon$ with
+$X\not\subset N_{\varepsilon/2}(p)$. For $x\in N_\varepsilon(p)$ let $E(x)$ denote the component of
+$x$ in $N_\varepsilon(p)$; it is closed by (iii). Since $E(p)$ is not a neighbourhood of $p$, there
+are points $x_k\to p$ with $x_k\notin E(p)$, and we may assume $d(p,x_k)<\varepsilon/2$ for
+all~$k$.
+
+\emph{Step 2: the pieces reach a fixed sphere.} Let $K_k$ be the component of $x_k$ in
+$N_{\varepsilon/2}(p)$; it is connected, contains $x_k$ and lies in $N_\varepsilon(p)$. As
+$N_{\varepsilon/2}(p)$ is a nonempty proper closed subset of $X$, boundary bumping (ii) gives a
+point $y_k\in K_k$ with $d(p,y_k)=\varepsilon/2$. Passing to a subsequence, $y_k\to y$ with
+$d(p,y)=\varepsilon/2$; in particular $y\neq p$.
+
+\emph{Step 3: the midset $M(p,y)$ crosses every piece.} Let $f=f_{(p,y)}$, that is,
+$f(x)=d(x,p)-d(x,y)$, so that $M(p,y)=f^{-1}(0)$. Then $f(x_k)\to f(p)=-\varepsilon/2$ and
+$f(y_k)=\varepsilon/2-d(y_k,y)\to\varepsilon/2$, so for large $k$ the function $f$ is negative at
+$x_k$ and positive at $y_k$. As $K_k$ is connected, it contains a point $m_k$ with $f(m_k)=0$, that
+is, $m_k\in K_k\cap M(p,y)$. Passing to a further subsequence, $m_k\to m$. Then $m\in M(p,y)$,
+because the midset is closed, and $d(p,m)\le\varepsilon/2$.
+
+\emph{Step 4: a connected neighbourhood of $m$ in the midset.} Since $M(p,y)$ is locally
+connected and $d(p,m)<\varepsilon$, the point $m$ has a connected neighbourhood $V$ in $M(p,y)$
+with $V\subset\{x:d(p,x)<\varepsilon\}$. Then $V$ is a connected subset of $N_\varepsilon(p)$
+containing $m$, so $V\subset E(m)$. For large $k$ we have $m_k\in V\subset E(m)$. The set $K_k$ is
+connected, lies in $N_\varepsilon(p)$ and contains both $m_k$ and $x_k$, so $x_k\in E(m)$ for all
+large $k$. Since $E(m)$ is closed and $x_k\to p$, also $p\in E(m)$, hence $E(m)=E(p)$ and
+$x_k\in E(p)$ for large $k$. This contradicts the choice of the $x_k$. Hence $X$ is locally
+connected.
+
+\emph{The spherical case.} A nondegenerate compact metric space with spherical midsets of
+dimension $n-1\ge1$ is connected by Lemma~\ref{lem:connected}, whose proof does not use this
+subsection, and its midsets are spheres of positive dimension, which are locally connected. So
+$X$ is a locally connected continuum, that is, a Peano continuum. Every point of a locally
+connected space has arbitrarily small connected open neighbourhoods (its components in small open
+balls), and connected open subsets of a Peano continuum are arcwise connected
+\cite[Theorem~8.26]{Nadler}.
+\end{proof}
+
+Only one midset is used, $M(p,y)$, and only its local connectedness at one point~$m$. The proof
+can therefore be read as a test: if $X$ fails to be connected im kleinen at $p$, then some midset
+with one site at $p$ fails to be locally connected (indeed, connected im kleinen) at some point.
+
+\begin{example}[the comb in a midset]\label{ex:sine}
+Let $X\subset\R^2$ be the closure of the graph of $\sin(1/x)$, $0<x\le1$, with the Euclidean
+metric; it is the union of that graph and the segment $\{0\}\times[-1,1]$, and it is a continuum
+that is not locally connected at the points of the segment. For $a=(0,\frac12)$ and
+$b=(0,-\frac12)$ the midset is $X\cap(\R\times\{0\})=\{(0,0)\}\cup\{(1/(k\pi),0):k\ge1\}$, a
+convergent sequence together with its limit, which is not locally connected at $(0,0)$
+(\figref{fig:prop24}, right). The points $(1/(k\pi),0)$, one on each oscillation of the graph,
+play the role of the crossing points $m_k$ of the proof, and $(0,0)$ plays the role of~$m$. (The
+pair in the proof itself has one site at the bad point $p$ and the other at distance
+$\varepsilon/2$ from it; for instance $p=(0,0)$ and $y=(0,\frac12)$ give the midset
+$X\cap(\R\times\{\frac14\})$, which has the same structure.)
+\end{example}
+
+\section{Comparisons and the exchange of sites}\label{sec:comparisons}
+
+\emph{Role.} The next lemma is the precise form of mechanism (1) of Section~\ref{ss:ideas}. It
+replaces the ``protected strict signs'' of \cite{Almeida}: whatever is strictly decided by $f_t$
+on a compact set remains decided for all nearby pairs. Combined with tautness (C2), it shows that
+a cohomology class that vanishes on a closed side $D_t^\pm$ still vanishes on the corresponding
+closed side $D_s^\pm$ of every nearby pair $s$.
+
+\begin{lemma}[stability of comparisons]\label{lem:stability}
+For $t=(a,b)$ and $s=(a',b')$ in $T$,
+\[
+\|f_t-f_s\|_\infty\le d(a,a')+d(b,b').
+\]
+Consequently each of $t\mapsto K_t$, $t\mapsto D_t^-$, $t\mapsto D_t^+$ is upper
+semicontinuous: for every open $W\supset K_t$ (respectively $W\supset D_t^\pm$) there is a
+neighbourhood $R$ of $t$ in $T$ with $K_s\subset W$ (respectively $D_s^\pm\subset W$) for all
+$s\in R$. Moreover, if $C$ is compact and $C\subset U_t^\pm$, then $C\subset U_s^\pm$ for all $s$
+near $t$.
+\end{lemma}
+
+\begin{proof}
+By the triangle inequality $|d(x,a)-d(x,a')|\le d(a,a')$, and similarly for $b$, which gives the
+estimate. If $W\supset K_t$ is open, then $X\setminus W$ is compact and $|f_t|$ has a positive
+minimum $\varepsilon$ on it; if $d(a,a')+d(b,b')<\varepsilon$, then $f_s$ has no zero outside $W$
+(if $W=X$ there is nothing to prove). For $D_t^+$ apply the same argument to $f_t$, which has a
+negative maximum on $X\setminus W$ when $W\supset D_t^+$; for $D_t^-$ apply it to $-f_t$. The last
+assertion is the same argument applied to the positive minimum of $\pm f_t$ on $C$ (trivial if
+$C=\varnothing$).
+\end{proof}
+
+\begin{lemma}[exchange paths]\label{lem:exchange-path}
+There is a path $\gamma:[0,1]\to T$ with $\gamma(1)=\tau\gamma(0)$.
+\end{lemma}
+
+\begin{proof}
+Choose any pair $t_0$ and an embedded circle $c:\R/2\pi\Z\to K_{t_0}$ (possible since
+$K_{t_0}\cong S^{n-1}$ with $n\ge 2$). Put $\gamma(\theta/\pi)=(c(\theta),c(\theta+\pi))$ for
+$\theta\in[0,\pi]$. The two entries are distinct for every $\theta$, and the endpoint is the swap
+of the starting point.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig03.pdf}
+\caption{The exchange of sites. A path of pairs from $t=(a,b)$ to $\tau t=(b,a)$ ends with the
+same midset and the two closed sides interchanged. A cohomology class $v$ that splits as
+$v_t^-+v_t^+$, with $v_t^\mp$ vanishing on the opposite closed side, carries its two summands
+continuously along the path, and at the end the labels are reversed. The picture is schematic: in
+the proofs the midset moves along the path and returns to its initial position only at the
+end.}\label{fig:exchange}
+\end{figure}
+
+\section{Consequences valid in every dimension}\label{sec:every}
+
+\subsection{Connectedness}\label{ss:connectedness}
+\emph{Role.} The next lemma settles part (c) of the question recalled in the introduction by a
+direct argument, and it removes any connectedness assumption from Theorems~B and~C. The mechanism
+(a distance function that cannot be injective on a circle) is used repeatedly below.
+
+\begin{lemma}\label{lem:connected}
+Let $(X,d)$ be a metric space with at least two points in which every midset is connected and
+contains a subset homeomorphic to a circle. Then $X$ is connected. In particular a nondegenerate
+compact metric space with spherical midsets of dimension $n-1$, $n\ge 2$, is connected.
+\end{lemma}
+
+\begin{proof}
+Choose distinct $a_0,b_0$. The midset $M(a_0,b_0)$ is connected and has more than one point, so it
+lies in a component $C$ of $X$ with more than one point. For distinct $a,a'\in C$, the function
+$f_{(a,a')}$ is negative at $a$ and positive at $a'$, so it vanishes somewhere on the connected set
+$C$; thus $M(a,a')$ meets $C$, and being connected it lies in $C$. Suppose $x\in X\setminus C$.
+Then $x$ lies on no midset of two points of $C$, so $d(x,\cdot)$ is injective on $C$. But $C$
+contains a circle (inside $M(a,a')$), and there is no continuous injection of a circle into $\R$.
+Hence $X=C$.
+\end{proof}
+
+\subsection{Vanishing of middle cohomology}\label{ss:vanishing}
+\emph{Idea.} A class $v$ on $X$ is the sum of a part that lives on the $a$-side and a part that
+lives on the $b$-side. Nothing distinguishes the two sides except the labels of the sites, and the
+labels can be exchanged continuously (\figref{fig:exchange}). So the two parts are equal, and a
+class living on both sides and vanishing on both is zero. The fixed ambient group $\Ch^q(X)$ is
+what makes classes at different pairs comparable; no parametrization of the moving midsets is
+needed.
+
+\begin{lemma}[exchange vanishing]\label{lem:vanishing}
+Let $L$ be an abelian group and $q\ge 1$. Suppose that for every $t\in T$ the restriction map
+\[
+\rho_t:\ \Ch^q(X;L)\longrightarrow\Ch^q(D_t^-;L)\oplus\Ch^q(D_t^+;L)
+\]
+is an isomorphism. Then $\Ch^q(X;L)=0$. The hypothesis holds for every $q$ with
+$1\le q\le n-2$; hence $\Ch^q(X;L)=0$ in that range.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the hypothesis in degrees $1\le q\le n-2$.} In the closed Mayer--Vietoris sequence
+(C1) for $X=D_t^-\cup D_t^+$, the groups adjacent to $\Ch^q(X)$ are $\Ch^{q-1}(K_t)$ and
+$\Ch^q(K_t)$, where $K_t\cong S^{n-1}$. If $2\le q\le n-2$ both vanish. If $q=1\le n-2$, then
+$\Ch^1(K_t)=0$, and the map $\Ch^0(D_t^-)\oplus\Ch^0(D_t^+)\to\Ch^0(K_t)\cong L$ is surjective
+(already on constant classes), so the connecting map into $\Ch^1(X)$ is zero. In both cases
+$\rho_t$ is an isomorphism.
+
+\emph{Step 2: splitting a class.} Fix $v\in\Ch^q(X)$. For each $t$, let $v_t^-$ and $v_t^+$ be the
+unique classes with
+\[
+\rho_t(v_t^-)=(v|_{D_t^-},0),\qquad\rho_t(v_t^+)=(0,v|_{D_t^+}).
+\]
+Then $v=v_t^-+v_t^+$, the class $v_t^-$ vanishes on $D_t^+$, and $v_t^+$ vanishes on $D_t^-$.
+These two properties characterize the pair: if $v=w^-+w^+$ with $w^\mp$ vanishing on $D_t^\pm$,
+then $w^-|_{D_t^-}=v|_{D_t^-}-w^+|_{D_t^-}=v|_{D_t^-}$ and $w^-|_{D_t^+}=0$, so
+$\rho_t(w^-)=(v|_{D_t^-},0)$ and $w^-=v_t^-$ by injectivity of $\rho_t$; likewise $w^+=v_t^+$.
+
+\emph{Step 3: the splitting is locally constant.} By tautness (C2) the class $v_t^-$ vanishes on a
+closed neighbourhood $N^+$ of $D_t^+$, and $v_t^+$ on a closed neighbourhood $N^-$ of $D_t^-$. By
+Lemma~\ref{lem:stability} applied to the open sets $\intr N^\pm$, for $s$ near $t$ we have
+$D_s^\pm\subset N^\pm$. Hence $v=v_t^-+v_t^+$ is a decomposition with $v_t^\mp$ vanishing on
+$D_s^\pm$, and Step~2 at the pair $s$ (where $\rho_s$ is also an isomorphism, by hypothesis) gives
+$v_s^\pm=v_t^\pm$.
+
+\emph{Step 4: exchange.} Take the path $\gamma$ of Lemma~\ref{lem:exchange-path} and put
+$t=\gamma(0)$, so that $\gamma(1)=\tau t$. By Step~3 the classes $v^-_{\gamma(r)}$ are locally
+constant in $r$, hence constant, so $v_t^-=v_{\tau t}^-$. Since $D_{\tau t}^\pm=D_t^\mp$, the
+class $v_{\tau t}^-$ vanishes on $D_t^-$ and restricts to $v$ on $D_t^+$, so it equals $v_t^+$.
+Therefore $v_t^-=v_t^+$ vanishes on both closed sides, and since $\rho_t$ is injective,
+$v_t^-=v_t^+=0$ and $v=v_t^-+v_t^+=0$.
+\end{proof}
+
+\emph{Where the argument stops.} In degree $n-1$ the map $\rho_t$ is still injective: for $n=2$ by
+the argument of Step~1 in degree one, and for $n\ge 3$ because $\Ch^{n-2}(S^{n-1};L)=0$. But it
+need not be surjective: its image is the kernel of the difference map to $\Ch^{n-1}(K_t)\ne 0$.
+When $L=F$ is a field and $\Ch^n(X;F)\ne 0$, the difference map vanishes and the argument goes
+through in degree $n-1$ (Lemma~\ref{lem:carrier}). For $n=2$, restricted to classes vanishing on
+the midset, the argument does not kill $\Ch^1$ but still yields the side labels of
+Section~\ref{sec:graph}.
+
+\subsection{Dimension}\label{ss:dimension}
+\emph{Idea.} If $\dim X=k$, degree-$k$ restriction functionals distinguish distinct midsets. The
+countable group $\Ch^k(X;\F_2)$ supplies a countable cover of the space of pairs by closed sets,
+one for each class. On a rectangle in one member of the cover, one class evaluates to $1$
+throughout. Adding it to any test class shows that both values of the test class have open loci.
+On a connected slice $A\times\{b\}$ all evaluations are therefore constant and determine one midset
+$K$ (\figref{fig:thmA}). This midset misses $A$, yet it must separate two sites of $A$, which gives
+the contradiction. The rectangle argument is the higher-dimensional form of the category arguments
+of \cite{Almeida}. (Countability is used only for the family of classes indexing the cover; the
+test classes range over all of $\Ch^k(X;\F_2)$, and no claim is made about the set of restriction
+functionals or of midsets.)
+
+\begin{lemma}[Theorem~A]\label{lem:dim}
+Let $k\ge 1$ and let $X$ be a continuum all of whose midsets are connected closed $k$-manifolds.
+Then $\dim X=k+1$. In particular a continuum with spherical midsets of dimension $n-1$ has
+$\dim X=n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the published bounds.} Janos and Martin proved that a separable metrizable space has
+dimension at most $m$ if and only if it admits a totally bounded metric all of whose midsets have
+dimension at most $m-1$ \cite[Theorem~1]{JanosMartin}. Our compact metric is totally bounded, so
+$\dim X\le k+1$; and $X$ contains a $k$-dimensional midset, so $\dim X\ge k$. Suppose, for a
+contradiction, that $\dim X=k$. Write $V=\Ch^k(X;\F_2)$.
+
+\emph{Step 2: midsets define functionals.} For each $t$ let
+$\varepsilon_t:V\to\Ch^k(K_t;\F_2)\cong\F_2$ be restriction. By (C3) with $m=k$, restriction from
+$X$ to any closed subset is surjective in degree $k$, so $\varepsilon_t\ne 0$.
+
+\emph{Step 3: different midsets define different functionals.} Let $K\ne K'$ be midsets. Neither
+contains the other: if $K\subset K'$, then $K$ is open in $K'$ by invariance of domain and closed by
+compactness, so $K=K'$ by connectedness. Choose a closed coordinate disc $B\subset K$ disjoint from
+$K'$, and write $\mathring B$ for its interior as a disc. Let
+$q:K\cup K'\to B/\partial B\cong S^k$ be the quotient map on $B$ and the constant map to the base
+point on the closed set $(K\setminus\mathring B)\cup K'$; the two closed pieces meet in
+$\partial B$, where both definitions give the base point, so $q$ is continuous. The pullback of
+the generator of $\Ch^k(S^k;\F_2)$ is a class on $K\cup K'$ that is zero on $K'$ and nonzero on
+$K$, because for a closed connected $k$-manifold $K$ the map
+$\Ch^k(K,K\setminus\mathring B;\F_2)\to\Ch^k(K;\F_2)$ is an isomorphism. By (C3) it extends to a
+class $u\in V$, and $\varepsilon_K(u)\ne\varepsilon_{K'}(u)$.
+
+\emph{Step 4: a rectangle of pairs with a common midset.} The group $V$ is countable, since \v{C}ech
+cohomology of a compact metric space is a direct limit over a countable cofinal sequence of finite
+open covers with finite nerves. For $\alpha\in V$ let $Z_\alpha=\{t:\ \varepsilon_t(\alpha)\ne
+0\}$. Each $Z_\alpha$ is closed in $T$: if $\alpha|_{K_t}=0$, then by tautness $\alpha$ vanishes on
+a neighbourhood of $K_t$, which contains $K_s$ for $s$ near $t$ by Lemma~\ref{lem:stability}. By
+Step~2 the sets $Z_\alpha$ cover $T$, which is a Baire space (an open subset of a compact metric
+space). So some $Z_\alpha$ has nonempty interior, which contains a product $U\times U'$ of disjoint
+nonempty open sets. For any $\beta\in V$ the set $\{t:\ \varepsilon_t(\beta)=0\}$ is open (by the
+same tautness argument), and on $\intr Z_\alpha$ so is
+$\{t:\ \varepsilon_t(\beta)=1\}=\{t:\ \varepsilon_t(\beta+\alpha)=0\}$. Thus
+$t\mapsto\varepsilon_t(\beta)$ is locally constant on $\intr Z_\alpha$, for every $\beta$. Since
+$U\ne X$ is a nonempty open subset of the continuum $X$, it contains a nondegenerate subcontinuum
+$A$ (boundary bumping, \cite[Chapter~V]{Nadler}). Fix $b\in U'$. On the connected set
+$A\times\{b\}$ every functional $\varepsilon_t(\beta)$ is constant, so all pairs $(c,b)$, $c\in A$,
+define the same functional, and by Step~3 they have the same midset $K$.
+
+\emph{Step 5: the contradiction.} Choose distinct $a,a'\in A$. For $z\in K$ we have
+$d(z,a)=d(z,b)=d(z,a')$, so $K\subset M(a,a')$ and, by the argument of Step~3, $K=M(a,a')$. Every
+point $c\in A$ is a site of the pair $(c,b)$ with midset $K$, so $A\cap K=\varnothing$. But
+$f_{(a,a')}$ is negative at $a$ and positive at $a'$, so by connectedness of $A$ it vanishes
+somewhere in $A$, i.e.\ $M(a,a')=K$ meets $A$. This contradiction shows $\dim X=k+1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig04.pdf}
+\caption{The proof of Theorem~A. Left: Baire category in the space of pairs produces an open
+rectangle $U\times U'$ on which one class $\alpha$ evaluates to $1$ on every midset, so that each
+fixed class has locally constant evaluation there. Right: for a subcontinuum $A\subset U$ (blue)
+and a site $b\in U'$, all pairs $(c,b)$, $c\in A$, have the same midset $K$. Then $K=M(a,a')$ for
+$a,a'\in A$, so $K$ must meet the connected set $A$ between $a$ and $a'$ (dashed), although $A$
+consists of sites of pairs with midset $K$ and therefore misses $K$.}\label{fig:thmA}
+\end{figure}
+
+\subsection{The carrier lemma}\label{ss:carrier}
+\emph{Idea.} A nonzero top class must be ``carried'' by all of $X$ (\figref{fig:carrier}). If it
+were carried by a smaller closed set $Y$ and an observer $z$ lay outside $Y$, then two points of
+$Y$ at equal distance from $z$ would give a midset through $z$ that cuts $Y$ into two proper pieces
+glued along a \emph{punctured} midset; a punctured sphere has no top cohomology, so the class could
+not survive the cut. Once the class is global, the midset itself detects it, which makes the top
+group one-dimensional and restores the exchange argument in degree $n-1$.
+
+\begin{lemma}[carrier lemma]\label{lem:carrier}
+Let $F$ be a field.
+\begin{enumerate}
+\item[(a)] Every class in $\Ch^n(X;F)$ restricts to zero on every proper closed subset of $X$, and
+every proper closed subset $C$ has $\Ch^n(C;F)=0$.
+\end{enumerate}
+If moreover $\Ch^n(X;F)\ne 0$, then:
+\begin{enumerate}
+\item[(b)] $\Ch^n(X;F)\cong F$; and
+\item[(c)] $\Ch^{n-1}(X;F)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Let $c\ne 0$ and let $C$ be any closed set with $c|_C\ne 0$. The closed sets
+$Y\subset C$ with $c|_Y\ne 0$, ordered by inclusion, satisfy the hypothesis of Zorn's lemma: if
+$c$ vanished on the intersection of a chain, then by continuity (C2) it would vanish on some member
+of the chain. So there is a minimal closed $Y\subset C$ with $c|_Y\ne 0$. Suppose $z\in X\setminus
+Y$. The function $d(z,\cdot)$ is not injective on $Y$: otherwise $Y$ embeds in $\R$, so
+$\dim Y\le 1$ and $\Ch^n(Y;F)=0$ by (C3) because $n\ge 2$, contradicting $c|_Y\ne 0$. Choose
+distinct $a,b\in Y$ with $d(z,a)=d(z,b)$ and put $t=(a,b)$. Then $Y\cap D_t^-$ and $Y\cap D_t^+$
+are proper closed subsets of $Y$ (they miss $b$ and $a$ respectively), so $c$ vanishes on both by
+minimality. Their intersection $Y\cap K_t$ is a proper compact subset of $K_t\cong S^{n-1}$, since
+it misses $z\in K_t$, so $\Ch^{n-1}(Y\cap K_t;F)=0$ by (C4). The Mayer--Vietoris sequence for
+$Y=(Y\cap D_t^-)\cup(Y\cap D_t^+)$,
+\[
+\Ch^{n-1}(Y\cap K_t)\to\Ch^n(Y)\to\Ch^n(Y\cap D_t^-)\oplus\Ch^n(Y\cap D_t^+),
+\]
+shows $c|_Y=0$, a contradiction. Hence $Y=X$, so $C=X$. Thus a nonzero class vanishes on every
+proper closed subset. Since $\dim X=n$ (Lemma~\ref{lem:dim}), by (C3) restriction
+$\Ch^n(X)\to\Ch^n(C)$ is surjective, hence $\Ch^n(C)=0$ for proper closed $C$.
+
+\emph{(b)} Fix $t$. In the Mayer--Vietoris sequence for $X=D_t^-\cup D_t^+$,
+\[
+\Ch^{n-1}(D_t^-)\oplus\Ch^{n-1}(D_t^+)\to\Ch^{n-1}(K_t)\xrightarrow{\ \delta\ }\Ch^n(X)\to
+\Ch^n(D_t^-)\oplus\Ch^n(D_t^+),
+\]
+the last map is zero by (a), because the closed sides are proper. So $\delta$ is onto, and since
+$\Ch^{n-1}(K_t;F)\cong F$ and $\Ch^n(X)\ne 0$, $\delta$ is an isomorphism and $\Ch^n(X;F)\cong F$.
+
+\emph{(c)} Since $\delta$ is injective, the first map displayed in (b) is zero. The preceding part
+of the sequence is
+$\Ch^{n-2}(K_t)\to\Ch^{n-1}(X)\to\Ch^{n-1}(D_t^-)\oplus\Ch^{n-1}(D_t^+)$. For $n\ge 3$,
+$\Ch^{n-2}(K_t)=0$; for $n=2$, the map from $\Ch^0$ of the sides onto $\Ch^0(K_t)\cong F$ is
+surjective because $K_t$ is connected, so the connecting map is zero. In both cases restriction
+$\rho_t:\Ch^{n-1}(X)\to\Ch^{n-1}(D_t^-)\oplus\Ch^{n-1}(D_t^+)$ is an isomorphism for every $t$, and
+Lemma~\ref{lem:vanishing} gives $\Ch^{n-1}(X;F)=0$.
+\end{proof}
+
+Part (a) holds, with the same proof, for every coefficient group; only (b) and (c) use that $F$ is
+a field and that $\Ch^n(X;F)\ne 0$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig05.pdf}
+\caption{The carrier lemma. A minimal support $Y$ of a top class, an observer $z\notin Y$, and two
+points $a,b\in Y$ equidistant from $z$. The midset $K_t$ cuts $Y$ along $Y\cap K_t$ (red), which
+misses $z$; the Mayer--Vietoris sequence then kills the class on $Y$.}\label{fig:carrier}
+\end{figure}
+
+\subsection{No low-dimensional open patches}\label{ss:patches}
+\emph{Role.} For $n=2$ the next lemma says that $X$ has no open arc (no ``free arc''), which is
+used to see that the maximal simplices of a polyhedron are triangles and that distance functions
+are not injective on open sets.
+
+\begin{lemma}\label{lem:patches}
+No nonempty open subset of $X$ is homeomorphic to $\R^j$ with $1\le j\le n-1$.
+\end{lemma}
+
+\begin{proof}
+Let $O\subset X$ be open with $O\cong\R^j$, and choose distinct sites $a,b\in O$. Since $f_{(a,b)}$
+changes sign on the connected set $O$, the midset $K=M(a,b)$ meets $O$. The set $K\cap O$ is a
+nonempty open subset of the $(n-1)$-manifold $K$, so $\dim(K\cap O)=n-1$. If $j<n-1$ this
+contradicts $\dim(K\cap O)\le\dim O=j$. If $j=n-1$, invariance of domain shows that $K\cap O$ is
+open in $O$; it is also closed in $O$, so $K\cap O=O$ by connectedness, contradicting
+$a\in O\setminus K$.
+\end{proof}
+
+\subsection{No separation by two points (circle midsets)}\label{ss:twopoint}
+\emph{Origin.} The next lemma is the two-point separator mechanism of Loveland
+\cite[proof of Theorem~3.2]{Loveland77}; we include it because the precise form is used in
+Sections~\ref{sec:graph} and~\ref{sec:surfaces}, where $X$ must be a Peano continuum without cut
+points.
+
+\begin{lemma}\label{lem:twopoint}
+Let $n=2$. No set of at most two points disconnects $X$.
+\end{lemma}
+
+\begin{proof}
+Suppose $E$ has at most two points and $X\setminus E=A\sqcup B$ with $A,B$ nonempty and open.
+Since $X\setminus E$ is open in $X$, so are $A$ and $B$.
+
+\emph{Step 1: a midset with points in both parts.} By local connectedness
+(Section~\ref{ss:lc}) there is a nonempty connected open $V\subset A$; it has more than one point,
+because $X$ is a continuum and has no isolated points. Take $z\in B$. The function $d(z,\cdot)$ is
+not injective on $V$. Otherwise choose an arc $\alpha\subset V$ (connected open subsets of a Peano
+continuum are arcwise connected); the injective function $d(z,\cdot)$ maps $\alpha$
+homeomorphically onto an interval $[r_1,r_2]$, and by injectivity on $V$ the set
+$V\cap d(z,\cdot)^{-1}((r_1,r_2))$ is exactly the interior of $\alpha$. This is an open arc in $X$,
+contrary to Lemma~\ref{lem:patches}. So there are distinct $a,b\in V$ with $z\in M(a,b)$. The
+circle $M(a,b)$ also meets $V\subset A$ (the sign of $f_{(a,b)}$ changes on $V$).
+
+\emph{Step 2: the separating set has two points.} A circle meeting both $A$ and $B$ must meet $E$
+in at least two points, because a circle minus one point is connected. So $E=\{p,q\}$ with
+$p,q\in M(a,b)$, and the component of $M(a,b)\setminus\{p,q\}$ containing $z$ is an open arc in
+$B$ with endpoints $p$ and $q$. The other component of $M(a,b)\setminus\{p,q\}$ is then an open arc
+from $p$ to $q$ that contains the points of $M(a,b)$ in $V\subset A$, so it lies in $A$.
+
+\emph{Step 3: the midset of $p$ and $q$.} Along the closure of each of these two arcs, $f_{(p,q)}$
+is negative at $p$ and positive at $q$, so $M(p,q)$ meets both $B$ and $A$. But $M(p,q)$ is
+connected and misses its sites $p,q$, so it lies in $X\setminus E=A\sqcup B$ and meets both parts,
+a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig06.pdf}
+\caption{Left: an open patch of dimension $n-1$ would be swallowed by a midset. Right: if two
+points $p,q$ separated $X$, a midset through an observer $z\in B$ would contain arcs from $p$ to
+$q$ in both parts, and then the connected midset $M(p,q)$ would be forced into both parts without
+passing through $p$ or $q$.}\label{fig:patches}
+\end{figure}
+
+\section{Closed manifolds}\label{sec:manifolds}
+
+\subsection{The fundamental group}\label{ss:pi1}
+\emph{Idea.} The next lemma is the exchange argument of Lemma~\ref{lem:vanishing} with the
+fundamental group in place of cohomology. A midset is simply connected when $n\ge 3$, so a thin
+neighbourhood of it carries no loops of $X$ and van Kampen's theorem splits $\pi_1(X)$ into the
+loops of the two sides (\figref{fig:pi1}). Exchanging the sites shows that the two factors are
+conjugate, and conjugate free factors are trivial. The hypothesis of semilocal simple connectivity
+is used only to have a universal cover, in which a simply connected midset lifts.
+
+\begin{lemma}\label{lem:pi1}
+Suppose $n\ge 3$ and $X$ is semilocally simply connected. Then $\pi_1(X)=1$.
+\end{lemma}
+
+\begin{proof}
+$X$ is connected (Lemma~\ref{lem:connected}), locally path connected (Section~\ref{ss:lc}) and
+semilocally simply connected, so it has a universal covering $\pi:\widetilde X\to X$
+\cite[pp.~63--65]{Hatcher}. Subgroups of $\pi_1(X,x_0)$ are transported to other base points along
+paths; this changes them only by conjugation, so conjugacy classes of subgroups do not depend on
+the base point. Write $G=\pi_1(X)$.
+
+\emph{Step 1: midsets have neighbourhoods with trivial loops.} Fix $t$. Since $K_t\cong S^{n-1}$ is
+path connected, locally path connected and simply connected, the inclusion
+$K_t\hookrightarrow X$ lifts to a map $\iota:K_t\to\widetilde X$
+\cite[Proposition~1.33]{Hatcher}; as $\pi\circ\iota$ is injective, $\iota$ is a continuous
+injection of a compact space into a Hausdorff space, hence an embedding onto a compact set $S$ with
+$\pi|_S$ injective. The set
+$R=\{(x,y)\in\widetilde X^2:\ x\ne y,\ \pi(x)=\pi(y)\}$ is closed: near a diagonal point use an
+evenly covered neighbourhood on which $\pi$ is injective, and near a point $(x,y)$ with
+$\pi(x)\ne\pi(y)$ use preimages of disjoint neighbourhoods. Since the compact set $S\times S$ lies
+in the open set $\widetilde X^2\setminus R$, the tube lemma for compact sets
+\cite[Section~26, Exercise~9]{Munkres} gives open sets $V_1,V_2\supset S$ with
+$V_1\times V_2\cap R=\varnothing$; put $V=V_1\cap V_2$. Then $\pi|_V$ is an injective open
+continuous map, hence a homeomorphism onto the open set $\pi(V)\supset K_t$. A loop in $\pi(V)$ is
+the image of a loop in $V$ (apply $(\pi|_V)^{-1}$), so it lifts to a closed loop in $\widetilde X$
+and is null-homotopic in $X$. For any prescribed open $W\supset K_t$, let $N$ be the component of
+$\pi(V)\cap W$ containing the connected set $K_t$; it is open (as $X$ is locally connected) and
+path connected (Section~\ref{ss:lc}), and all its loops are trivial in $G$. Call such an $N$
+\emph{admissible} for $t$.
+
+\emph{Step 2: a free product decomposition.} Let $N$ be admissible, choose $x_0\in N$, and put
+$A^\pm=N\cup U_t^\pm$. These are open, cover $X$ (since $K_t\subset N$), and meet exactly in $N$.
+They are path connected: from a point of $U_t^+$ follow a path towards a point of $K_t$ and stop at
+its first zero of $f_t$; until then the path stays in $U_t^+$, and the endpoint is in $N$. Van
+Kampen's theorem \cite[Theorem~1.20]{Hatcher}, with base point $x_0\in A^-\cap A^+$, shows that
+$\pi_1(A^-)*\pi_1(A^+)\to G$ is onto with kernel the normal closure of the elements
+$i^-(\omega)i^+(\omega)^{-1}$, $\omega\in\pi_1(N,x_0)$. Since every $i^\pm(\omega)$ already maps to
+$1$ in $G$, this kernel equals the normal closure of all $i^-(\omega)$ and all $i^+(\omega)$. Hence
+$G\cong Q^-*Q^+$, where $Q^\pm$ is the quotient of $\pi_1(A^\pm,x_0)$ by the normal closure of the
+image of $\pi_1(N,x_0)$. Factors embed in a free product, so $Q^\pm$ maps isomorphically onto
+$G^\pm_t=\operatorname{im}(\pi_1(A^\pm,x_0)\to G)$, and $G=G^-_t*G^+_t$ is an internal free
+product.
+
+\emph{Step 3: independence of choices.} If $N'\subset N$ is also admissible and $x_0\in N'$, the
+corresponding subgroups satisfy ${G'}^\pm_t\subset G^\pm_t$, and both pairs give free product
+decompositions of $G$. Let $r^-:G\to G^-_t$ be the retraction killing $G^+_t$. Since $G$ is
+generated by ${G'}^-_t\cup{G'}^+_t$, its image $G^-_t$ is generated by
+$r^-({G'}^-_t)\cup r^-({G'}^+_t)={G'}^-_t\cup\{1\}$, so ${G'}^-_t=G^-_t$; similarly for $+$. Two
+admissible neighbourhoods are compared through the component of their intersection containing
+$K_t$, which is admissible. So the ordered pair of conjugacy classes $([G^-_t],[G^+_t])$ depends
+only on $t$.
+
+\emph{Step 4: local constancy.} Let $N$ be admissible for $t$. The compact sets
+$(X\setminus N)\cap D_t^\pm$ lie in $U_t^\pm$, because $K_t\subset N$. By
+Lemma~\ref{lem:stability}, for $s$ near $t$ they lie in $U_s^\pm$, and $K_s\subset N$; so $f_s$
+has the same sign as $f_t$ on $X\setminus N$. Choose $N_s\subset N$ admissible for $s$ and a base
+point $x_0\in N_s$. Then $U_s^\pm\subset N\cup U_t^\pm$, so $A^\pm_s\subset A^\pm_t$ and
+$G^\pm_s\subset G^\pm_t$. The retraction argument of Step~3 gives equality. Thus the pair of
+conjugacy classes is locally constant on $T$.
+
+\emph{Step 5: exchange.} Along the path of Lemma~\ref{lem:exchange-path} the pair is constant,
+while $U_{\tau t}^\mp=U_t^\pm$ gives $G^\mp_{\tau t}=G^\pm_t$ for the same $N$ and base point.
+Hence $G^-_t$ is conjugate to $G^+_t$, say $gG^-_tg^{-1}=G^+_t$. Apply the retraction $r^-$ of
+Step~3: for $h\in G^-_t$, $r^-(g)\,h\,r^-(g)^{-1}=r^-(ghg^{-1})=1$, so $h=1$. Thus $G^-_t=1$, hence
+$G^+_t=1$ and $G=1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig07.pdf}
+\caption{The fundamental group argument. A neighbourhood $N$ of a simply connected midset all of
+whose loops die in $X$ splits $\pi_1(X)$ as a free product of the images of the two sides;
+exchanging the sites shows the factors are conjugate.}\label{fig:pi1}
+\end{figure}
+
+\subsection{Theorem B}\label{ss:thmB}
+\emph{Idea.} For surfaces, a closed surface carries a mod-$2$ fundamental class, so the carrier
+lemma applies and kills the first cohomology; the only closed connected surface with vanishing
+mod-$2$ first cohomology is the sphere. For $n\ge 3$ the exchange argument kills $\pi_1$ and the
+middle cohomology, Poincar\'e duality kills the rest, and the topological Poincar\'e conjecture
+finishes. The manifold hypothesis is used for the passage from covering dimension to the dimension
+of the manifold, for the mod-$2$ fundamental class, for local contractibility and the homotopy type
+of a CW complex, for Poincar\'e duality, and for the final recognition. Section~\ref{sec:further}
+shows which of these steps survive for ANRs and homology manifolds.
+
+\begin{theorem}[Theorem~B]\label{thm:manifolds}
+Let $n\ge 2$. A nondegenerate closed topological manifold $X$ (of unspecified dimension, not
+assumed connected) with a compatible metric whose midsets are homeomorphic to $S^{n-1}$ is
+homeomorphic to $S^n$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:connected}, $X$ is connected, and by Lemma~\ref{lem:dim} its covering dimension
+is $n$; since a topological $m$-manifold has covering dimension $m$
+\cite[Chapter~IV]{HurewiczWallman}, $X$ is an $n$-manifold.
+
+\emph{The case $n=2$.} A closed connected surface is $\F_2$-orientable and has
+$H_2(X;\F_2)\cong\F_2$ \cite[Theorem~3.26]{Hatcher}, hence $H^2(X;\F_2)\cong\F_2$ by the universal
+coefficient theorem over a field; \v{C}ech and singular cohomology agree on $X$
+(Section~\ref{ss:cohomology}), so $\Ch^2(X;\F_2)\ne 0$. The carrier lemma
+(Lemma~\ref{lem:carrier}(c), with $n=2$ and $F=\F_2$) gives $\Ch^1(X;\F_2)=0$. Every closed
+connected surface other than $S^2$ has nonzero first cohomology with $\F_2$ coefficients (the
+torus, the connected sums of tori, the projective plane and the connected sums of projective planes
+all do), so the classification of closed surfaces gives $X\cong S^2$.
+
+\emph{The case $n\ge 3$.}
+\begin{enumerate}
+\item A manifold is locally contractible, hence semilocally simply connected, so $\pi_1(X)=1$ by
+Lemma~\ref{lem:pi1}; in particular $X$ is orientable \cite[Proposition~3.25]{Hatcher}.
+\item By Lemma~\ref{lem:vanishing}, $\Ch^i(X;L)=0$ for $1\le i\le n-2$ and every abelian group
+$L$, and \v{C}ech and singular cohomology agree on $X$ (Section~\ref{ss:cohomology}). Take
+$L=H_i(X;\Z)$. By the universal coefficient theorem \cite[Theorem~3.2]{Hatcher} the map
+$H^i(X;L)\to\operatorname{Hom}(H_i(X;\Z),L)$ is surjective, so the identity of $L$ is zero. Hence
+$H_i(X;\Z)=0$ for $1\le i\le n-2$.
+\item Poincar\'e duality \cite[Theorem~3.30]{Hatcher} gives
+$H_{n-1}(X;\Z)\cong H^1(X;\Z)\cong\operatorname{Hom}(H_1(X;\Z),\Z)=0$ and
+$H_n(X;\Z)\cong H^0(X;\Z)\cong\Z$; and $H_i(X;\Z)=0$ for $i>n$
+\cite[Proposition~3.29]{Hatcher}.
+\item A compact manifold has the homotopy type of a CW complex $Y$
+\cite[Corollary~A.12]{Hatcher}. By the Hurewicz theorem \cite[Theorem~4.32]{Hatcher} applied
+successively, $Y$ is $(n-1)$-connected and the Hurewicz map $\pi_n(Y)\to H_n(Y;\Z)\cong\Z$ is an
+isomorphism. A generator $f:S^n\to Y$ therefore satisfies $f_*[S^n]=\pm$ a generator, so $f$
+induces an isomorphism on integral homology in all degrees, and Whitehead's theorem
+\cite[Corollary~4.33]{Hatcher} shows that $f$ is a homotopy equivalence. Thus $X\simeq S^n$.
+\item By the topological Poincar\'e conjecture, a closed manifold homotopy equivalent to $S^n$ is
+homeomorphic to $S^n$. For $n\ge 5$ this is Newman's theorem \cite[Theorem~7]{Newman}, applicable
+because $X$ is $(n-1)$-connected; for $n=4$ it is Freedman's theorem
+\cite[Theorem~1.6]{Freedman}; for $n=3$, $X$ is triangulable \cite[Section~35]{Moise}, PL
+$3$-manifolds are smoothable \cite{Munkres60}, and Perelman's theorem
+\cite[Corollary~0.2(a)]{MorganTian} gives $X\cong S^3$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Three-page books and polyhedra}\label{sec:books}
+
+\subsection{No three-page book}\label{ss:book}
+A \emph{three-page book} is the union of three closed rectangles (\emph{pages}) identified along
+one common edge (the \emph{spine}) and otherwise disjoint. Any two pages form a closed disc, and
+the spine lies in the interior of that disc except for its two endpoints.
+
+\emph{Idea.} Inside a disc, a curve that separates opposite signs cannot leave the disc at a single
+point without letting the two signs meet. At the spine of a book, the midset of two sites on the
+spine would have to stay in each of the three discs formed by two pages, hence in the spine itself;
+then the zero set on the spine would extend beyond a maximal zero component (\figref{fig:book}).
+The cohomological form of ``cannot leave the disc'' (Step~1) is needed because the disc is not
+open in $X$: the midset may escape through the interior of the disc into the third page.
+
+\begin{lemma}\label{lem:book}
+If $n=2$, no compact subset of $X$ is a three-page book.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a disc observation.} Let $\varphi:X\to\R$ be continuous with zero set a circle $K$.
+Let $D\subset X$ be an embedded closed disc, and let $I\subset K\cap\intr D$ be a closed arc or a
+point such that every neighbourhood of $I$ in $D$ contains points where $\varphi>0$ and points where
+$\varphi<0$. (Here $\intr D$ is the interior of the disc $D$, which need not be open in $X$.) We
+claim: some neighbourhood of $I$ in $K$ lies in $D$.
+
+Suppose not. Since $I$ is a point or a proper closed arc of the circle $K$ and is disjoint from the
+compact set $\partial D$, we may choose an open arc $J$ of $K$ containing $I$ with
+$\overline J\cap\partial D=\varnothing$. Use interval coordinates on $J$. Since $J$ is a
+neighbourhood of $I$ in $K$, it does not lie in $D$; choose $y\in J\setminus D$ (so $y\notin I$),
+and a point $y'\in J$ on the other side of $I$. The open arc $V\subset J$ between $y$ and $y'$
+contains $I$, its closure $\overline V\subset J$ misses $\partial D$, and its endpoint $y$ lies in
+$K\setminus D$. Glue a second disc to $D$ along $\partial D$ to obtain an auxiliary sphere
+$\Sigma\supset D$, and set
+\[
+E=\partial D\cup(D\cap K),\qquad E'=\partial D\cup\bigl(D\cap(K\setminus V)\bigr),\qquad
+B=D\cap\overline V.
+\]
+Then $E=E'\cup B$, $\Ch^1(B;\F_2)=0$ (a compact subset of an arc), and
+$E'\cap B=D\cap(\overline V\setminus V)$ has at most one point. The Mayer--Vietoris sequence of
+$E=E'\cup B$ shows that restriction $\Ch^1(E;\F_2)\to\Ch^1(E';\F_2)$ is an isomorphism. By
+naturality of Alexander duality (C4), $\tilde H_0(\Sigma\setminus E)\to\tilde H_0(\Sigma\setminus
+E')$ is an isomorphism: points in different components of $\Sigma\setminus E$ remain in different
+components of $\Sigma\setminus E'$.
+
+Now $I\subset V$ misses $E'$. The component of $\Sigma\setminus E'$ containing $I$ is open in
+$\Sigma$, so it contains a neighbourhood of $I$ in $D$, and hence points
+$x_\pm\in\intr D\setminus K$ with $\pm\varphi(x_\pm)>0$. They lie in one component of
+$\Sigma\setminus E'$, hence in one component of $\Sigma\setminus E$. But $\Sigma\setminus E$ is the
+disjoint union of the open cap $\Sigma\setminus D$ and $\intr D\setminus K$, so a path from $x_+$
+to $x_-$ in $\Sigma\setminus E$ stays in $\intr D\setminus K$, where $\varphi$ has no zero. This
+contradicts the intermediate value theorem.
+
+\emph{Step 2: a zero component approached by both signs.} Suppose a book with spine $\sigma$ lies in
+$X$. Choose sites $a,b$ in the interior of $\sigma$, let $t=(a,b)$, and let $[a,b]\subset\sigma$ be
+the segment between them. Let $\Pi^+=\{f_t>0\}\cap[a,b]$ and $\Pi^-=\{f_t<0\}\cap[a,b]$; then
+$a\in\Pi^-$, $b\in\Pi^+$. If $\overline{\Pi^+}\cap\overline{\Pi^-}\ne\varnothing$, a common point is
+a zero, and the component $I$ of $K_t\cap[a,b]$ containing it is approached by both signs.
+Otherwise let $p_0=\min\overline{\Pi^+}$ and $n_0=\max(\overline{\Pi^-}\cap[a,p_0])$. Then
+$n_0<p_0$ and $f_t(n_0)=f_t(p_0)=0$ (a nonzero value would persist on a neighbourhood and
+contradict the choice of $p_0$ or $n_0$), and $f_t=0$ on $[n_0,p_0]$, since a point of $(n_0,p_0)$
+with nonzero value would lie in $\overline{\Pi^+}$ before $p_0$ or in $\overline{\Pi^-}$ after
+$n_0$. Points of $\Pi^-$ accumulate at $n_0$ from the left and points of $\Pi^+$ at $p_0$ from the
+right, so $I=[n_0,p_0]$ is a component of $K_t\cap[a,b]$ approached by both signs. In both cases
+$I\subset(a,b)$.
+
+\emph{Step 3: three discs.} For each pair of pages their union is a disc containing $I$ in its
+interior, and every neighbourhood of $I$ in it meets both signs (already along the spine). By
+Step~1, applied to $\varphi=f_t$, a neighbourhood of $I$ in $K_t$ lies in each of the three discs,
+hence in their intersection $\sigma$. Since $I$ is a point or a proper subarc of the circle $K_t$,
+this neighbourhood contains an arc $J_0\subset\sigma$ of zeros with $I$ in its relative interior.
+Its intersection with $(a,b)$ contains a connected set of zeros strictly larger than $I$,
+contradicting the choice of $I$ as a component of $K_t\cap[a,b]$.
+\end{proof}
+
+\subsection{Polyhedra with a top class}\label{ss:polyhedra-top}
+\emph{Idea.} The local exclusions (no free arcs, no books) and the carrier lemma reduce a
+polyhedron to a pseudo-surface with Euler characteristic two: a closed surface $S$ in which finitely
+many points may have been identified. Then $2=\chi(X)=\chi(S)-\sum_v(c_v-1)\le 2$, with equality
+only if no identification occurs.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig08.pdf}
+\caption{Left: a three-page book with a zero component $I$ of the comparison function on the spine
+$\sigma$. Right: the disc observation. If the midset (purple) left the disc $D$ near $I$ through an
+arc $\overline V$ (red), Alexander duality in the capped sphere would allow the two sides to be
+joined inside $D$.}\label{fig:book}
+\end{figure}
+
+\begin{corollary}\label{cor:pseudo}
+Let $n=2$. If $X$ is homeomorphic to a finite polyhedron and $\Ch^2(X;\F_2)\ne 0$, then
+$X\cong S^2$.
+\end{corollary}
+
+\begin{proof}
+Fix a triangulation.
+\begin{enumerate}
+\item By Lemma~\ref{lem:dim}, $\dim X=2$, so there are no simplices of dimension $\ge 3$.
+\item Every maximal simplex is a triangle. A maximal edge would have interior open in $X$ and
+homeomorphic to $\R$, contrary to Lemma~\ref{lem:patches}; a maximal vertex would be isolated,
+impossible in a continuum.
+\item Every edge lies in at most two triangles: three triangles on a common edge contain a
+three-page book, excluded by Lemma~\ref{lem:book}.
+\item On a finite complex \v{C}ech cohomology is simplicial cohomology, and over a field
+$\Ch^2(Y;\F_2)$ is the dual of the finite-dimensional space $H_2(Y;\F_2)$ for every subcomplex
+$Y$. Since there are no $3$-simplices, $H_2(Y;\F_2)$ is the space of simplicial $2$-cycles of $Y$.
+So there is a nonzero mod-$2$ $2$-cycle $z$ on $X$. Its support (the union of the triangles with
+coefficient $1$) is all of $X$: otherwise it is a proper subcomplex $Y$ with $H_2(Y;\F_2)\ne 0$,
+hence $\Ch^2(Y;\F_2)\ne 0$, contrary to Lemma~\ref{lem:carrier}(a). So every triangle has
+coefficient $1$, and as $z$ is a cycle each edge lies in an even number of triangles, hence (by 2
+and 3) in exactly two.
+\item The triangles are connected through common edges. Indeed, the sum of the triangles in one
+adjacency class is a $2$-cycle, because the two triangles at any edge belong to the same class; if
+there were two classes, it would be a nonzero cycle supported on a proper subcomplex.
+\item The link of a vertex $v$ is a graph whose vertices are the edges at $v$ and whose edges are
+the triangles at $v$; every vertex has degree two, so the link is a disjoint union of $c_v\ge 1$
+circles. Replace $v$ by $c_v$ vertices $(v,C)$, one for each link component $C$, attaching each
+edge and triangle at $v$ to the copy whose link component contains it. This changes only the
+vertex set, so the resulting complex $S$ has $\chi(S)=\chi(X)+\sum_v(c_v-1)$. The link of $(v,C)$
+in $S$ is the circle $C$, and every edge of $S$ lies in two triangles, so $S$ is a closed surface;
+it is connected by 5, and $X$ is the quotient of $S$ identifying the copies of each vertex
+(\figref{fig:resolve}).
+\item By Lemma~\ref{lem:carrier}, the mod-$2$ Betti numbers of $X$ are $1,0,1$, so $\chi(X)=2$.
+Since $\chi(S)\le 2$ for a connected closed surface, every $c_v=1$; then $X=S$ is a closed surface
+with $\chi=2$, so $X\cong S^2$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig09.pdf}
+\caption{Resolving a singular vertex of a pseudo-surface. Each vertex whose link has $c_v$ circles
+is replaced by $c_v$ vertices; the Euler characteristic increases by $c_v-1$.}\label{fig:resolve}
+\end{figure}
+
+\section{Excluding a boundary chart}\label{sec:boundary}
+
+Throughout this section $n=2$, and $T=X^2\setminus\Delta$ is the space of pairs. A \emph{plane
+chart} is an open subset of $X$ homeomorphic to $\R^2$. A \emph{boundary chart} is an open subset
+of $X$ homeomorphic to a relatively open neighbourhood of a boundary point in the closed
+half-plane. Every arc in a plane chart is locally flat (Schoenflies), so near each of its interior
+points it is a diameter of a small disc in suitable coordinates; the two halves of such a disc are
+the \emph{local sides} of the arc. A strand of $K_t$ in a plane chart is \emph{same-sign} if $f_t$
+has the same strict sign on both local sides, and \emph{sign-changing} otherwise.
+
+\emph{Role.} The next lemma says that a closed arc that lies in the midset of every pair of nearby
+sites cannot separate $X$ (\figref{fig:shared}). It will be used to exclude arcs that cut off a
+``pocket'' along the free boundary of a half-plane chart.
+
+\begin{lemma}[shared arcs]\label{lem:shared}
+Let $V\subset X$ be path connected and contain a topological circle. If a closed arc $C$ is
+contained in $M(v,w)$ for all distinct $v,w\in V$, then $X\setminus C$ is path connected.
+\end{lemma}
+
+\begin{proof}
+First, $V\cap C=\varnothing$, since a site is not on its own midset. Let $z\in X\setminus C$. The
+continuous function $v\mapsto d(z,v)$ is not injective on the circle in $V$, so $z\in M(v,w)$ for
+some distinct $v,w\in V$. This midset is a circle containing the arc $C$, so $M(v,w)\setminus C$ is
+an open arc; it contains $z$, and it meets $V$ because $f_{(v,w)}$ changes sign along a path in $V$
+from $v$ to $w$ (and the zero found there is not in $C$). Thus every $z$ can be joined to $V$
+within $X\setminus C$, and $V$ itself is path connected.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig10.pdf}
+\caption{The shared-arc lemma. If an arc $C$ lies in every midset of sites from $V$, then every
+observer $z$ lies on such a midset, which joins $z$ to $V$ along the open arc
+$M(v,w)\setminus C$.}\label{fig:shared}
+\end{figure}
+
+\subsection{Continuous parametrizations and local rigidity}\label{ss:rigidity}
+\emph{Role.} Midsets carry no canonical parametrization. Descriptive set theory provides
+parametrizations that vary continuously along a dense $G_\delta$ set of pairs, and a single map $g$
+that ``winds once'' around all nearby midsets. The last assertion of the next lemma converts
+winding numbers of maps on open sets into invariants that are locally constant in the pair.
+
+\begin{lemma}\label{lem:param}
+There is a dense $G_\delta$ set $G\subset T$ and maps $e_t:S^1\to K_t$, $t\in G$, which are
+homeomorphisms and depend continuously on $t\in G$ in the uniform topology. Each $t\in G$ has an
+open rectangle $R\ni t$, an open set $N\supset\bigcup_{s\in R}K_s$, and a map $g:N\to S^1$ whose
+restriction to every $K_s$, $s\in R$, has odd degree. (Degrees are taken mod~$2$, as in
+Section~\ref{ss:cohomology}.) Moreover, for any map $q:D\to S^1$ defined on an open set
+$D\subset X$, the parity of $\deg(q|_{K_s})$ is locally constant on $\{s\in R:\ K_s\subset D\}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a continuous choice of parametrizations.} The embeddings $S^1\to X$ form a $G_\delta$
+subset of $C(S^1,X)$, hence a Polish space $\mathcal E$: an embedding is a map with positive minimal
+separation $d(e(\theta),e(\theta'))$ on each compact set of parameter pairs at circle distance at
+least $1/m$, for all $m$. The relation $\{(t,e):\ e(S^1)\subset K_t\}\subset T\times\mathcal E$ is
+closed, and since a circle contained in a circle equals it, it is the relation $e(S^1)=K_t$. All its
+sections are nonempty. By the Jankov--von Neumann theorem it has a uniformizing function that is
+measurable for the $\sigma$-algebra generated by analytic sets \cite[Theorem~18.1]{Kechris}; such
+sets have the Baire property \cite[Theorem~21.6]{Kechris}, so the function is Baire measurable and
+therefore continuous on a dense $G_\delta$ set $G$ \cite[Theorem~8.38]{Kechris} (a comeagre subset
+of the Polish space $T$ contains a dense $G_\delta$).
+
+\emph{Step 2: even degree is an open condition.} Let $q:D\to S^1$ and let $s\in T$ with
+$K_s\subset D$ and $\deg(q|_{K_s})$ even, i.e.\ $q|_{K_s}$ induces zero on $\Ch^1(\cdot\,;\F_2)$.
+Then $q|_{K_s}$ has a square root $r:K_s\to S^1$, $r^2=q|_{K_s}$, by the lifting criterion for the
+double covering $z\mapsto z^2$ \cite[Proposition~1.33]{Hatcher}. Extend the two real coordinates of
+$r$ by Tietze's theorem and normalize: this gives $\tilde r:W\to S^1$ on an open $W\supset K_s$
+with $\tilde r|_{K_s}=r$. On a smaller open $W'\supset K_s$ the maps $\tilde r^2$ and $q$ are never
+antipodal, so they are homotopic on $W'$ by the short-arc homotopy. By
+Lemma~\ref{lem:stability}, $K_{s'}\subset W'$ for $s'$ near $s$, and then
+$\deg(q|_{K_{s'}})=\deg(\tilde r^2|_{K_{s'}})$ is even.
+
+\emph{Step 3: the map $g$.} Extend $e_t^{-1}:K_t\to S^1$ to an open neighbourhood $N$ of $K_t$ as in
+Step~2 (this is $g$), and choose an open rectangle $R\ni t$ so small that $K_s$ lies in a compact
+subset of $N$ for $s\in R$ and that, for every $s\in G\cap R$, the map $g\circ e_s$ is uniformly
+close to $g\circ e_t=\mathrm{id}$, hence homotopic to it and of degree one; this uses continuity of
+$s\mapsto e_s$ on $G$ at $t$. The set of $s\in R$ where $g|_{K_s}$ has even degree is open by Step~2
+and misses the dense subset $G\cap R$ of $R$, so it is empty. Finally, the odd locus of $q$ is the
+even locus of the map $q\bar g$, which is defined on $D\cap N$, so both parity loci are open.
+\end{proof}
+
+\begin{lemma}[grid lemma; {\cite[Lemma~2.9]{Almeida}}]\label{lem:grid}
+Let $U,V$ be connected spaces and $E\subset U$, $F\subset V$ closed sets with $E\ne U$, $F\ne V$.
+Then $(U\times V)\setminus(E\times F)$ is connected.
+\end{lemma}
+
+\begin{proof}
+The set is the union of the rows $\{u\}\times V$ with $u\notin E$ and the columns $U\times\{v\}$
+with $v\notin F$. Each row and each column is connected, and every row meets every column. Since
+there is at least one row and one column, the union is connected.
+\end{proof}
+
+\emph{Idea.} At a same-sign strand the comparison function touches zero without changing sign, as
+in the touches of \cite[Definition~5.3]{Almeida}. Nearby pairs therefore satisfy a one-sided
+inequality between distances on a whole disc around the strand. For a generic observer the pairs at
+which equality occurs form a ``grid'' $E\times F$ whose complement is connected
+(\figref{fig:rigidity}), so a winding invariant cannot change, and a moving strand would change it.
+Hence the strand is frozen. In contrast, a sign-changing strand moves freely, as in
+Example~\ref{ex:round}.
+
+\begin{lemma}[local rigidity]\label{lem:rigidity}
+Let $t\in G$, let $O$ be a plane chart and $x\in K_t\cap O$. If the strand of $K_t$ through $x$ is
+same-sign, then there are neighbourhoods $W\ni x$ in $O$ and $R\ni t$ in $T$ with
+$K_s\cap W=K_t\cap W$ for all $s\in R$.
+\end{lemma}
+
+\begin{proof}
+Suppose $f_t<0$ on both local sides. In the other case the same argument works with all
+inequalities reversed (and, in Step~2, with $E$ the minimizers on $U$ and $F$ the maximizers on
+$V$). Throughout, the rectangles are chosen inside the rectangle that Lemma~\ref{lem:param}
+provides at $t$.
+
+\emph{Step 1: a one-sided inequality on a rectangle.} Choose a compact parameter interval
+$J\subset S^1$ around $e_t^{-1}(x)$ with $e_t(J)\subset O$, and a small closed disc $D_0\subset O$
+cut into two halves by the strand and disjoint from $e_t(S^1\setminus\intr J)$. Arcs in the plane
+are tame, so we may choose the homeomorphism $O\cong\R^2$ so that $e_t(J)$ is a straight segment,
+and give $O$ the induced PL structure. Yagasaki's extension theorem
+\cite[Theorem~1.1]{Yagasaki}, applied to the inclusion of this compact subpolyhedron, gives for
+every embedding of the segment close to the inclusion an ambient homeomorphism of $O$ realizing
+it, depending continuously on the embedding and equal to the identity at the inclusion. Applied to
+$e_s\circ(e_t|_J)^{-1}$ for $s\in G$ near $t$, this gives homeomorphisms $h_s$ of $O$ with
+$h_s\circ e_t|_J=e_s|_J$ and $h_s\to\mathrm{id}$ uniformly on compact sets. The rest of $K_s$,
+namely $e_s(S^1\setminus\intr J)$, stays at a positive distance from $h_s(D_0)$ by uniform
+convergence, so each of the two open halves of $h_s(D_0)$ misses $K_s$ and $f_s$ has constant sign
+on it; since $f_s(h_s(w_\pm))\to f_t(w_\pm)<0$ for fixed witnesses $w_\pm$ in the two halves of
+$D_0$, the sign is negative. As $h_s\to\mathrm{id}$ uniformly on $D_0$, the discs $h_s(D_0)$ contain
+a fixed smaller open disc $W\ni x$ with compact closure in $\intr D_0$. Hence $f_s\le 0$ on $W$ for
+all $s\in G$ near $t$, and by density and continuity on an open rectangle $R=U\times V\ni t$ with
+connected factors:
+\begin{equation}\label{eq:onesided}
+d(z,u)\le d(z,v)\qquad(z\in W,\ (u,v)\in R).
+\end{equation}
+Shrinking $R$ (keeping connected factors, and inside the rectangle given by
+Lemma~\ref{lem:param}), we may also fix a point $w\in O\setminus\overline W$ that lies on no
+$K_s$, $s\in R$.
+
+\emph{Step 2: generic observers.} Call $z\in W$ \emph{generic} if $d(z,\cdot)$ is constant on no
+nonempty open subset of $X$. For each member of a countable base of $X$ (each member has at least
+two points, as $X$ has no isolated points), the observers with constant distance on it form a closed
+set contained in a midset of two of its points, a circle, which is nowhere dense in $W$. So generic
+observers are residual in $W$. For any $z\in W$, since
+$d(z,u)\le\sup_Ud(z,\cdot)\le\inf_Vd(z,\cdot)\le d(z,v)$, equality in \eqref{eq:onesided} at
+$(u,v)$ forces $d(z,u)=\sup_Ud(z,\cdot)=\inf_Vd(z,\cdot)=d(z,v)$. So, when
+$\sup_Ud(z,\cdot)=\inf_Vd(z,\cdot)$, equality holds precisely on the product $E\times F$ of the set
+$E\subset U$ of maximizers of $d(z,\cdot)$ on $U$ and the set $F\subset V$ of minimizers on $V$;
+when the two extremal values differ, equality is impossible and we set $E=F=\varnothing$. Both are
+relatively closed and nowhere dense when $z$ is generic, since $d(z,\cdot)$ is constant on no open
+set. By Lemma~\ref{lem:grid}, for generic $z$, $\{s\in R:\ z\notin K_s\}=R\setminus(E\times F)$ is
+connected.
+
+\emph{Step 3: a winding invariant.} The set $X\setminus O$ is nonempty and closed, and the quotient
+$X/(X\setminus O)$ is the one-point compactification $O^+\cong S^2$ of $O$. Use a plane coordinate
+on $S^2\setminus\{w\}$. For $z\in W\setminus K_s$ let $i_s(z)\in\Z/2$ be the winding number mod~$2$
+of the image of $K_s$ around $z$ in this plane. It equals the degree parity of the direction map
+$X\setminus\{w,z\}\to S^1$, $y\mapsto$ direction from $z$ to the image of $y$. By
+Lemma~\ref{lem:param} it is locally constant in $s$ on $\{s\in R:\ z\notin K_s\}$; for generic $z$
+this set is connected (Step~2), so $i_s(z)$ does not depend on $s$.
+
+\emph{Step 4: rigidity.} For fixed $s$, $i_s$ is locally constant on $W\setminus K_s$ and changes by
+one across any strand of $K_s$ in $W$. Indeed, take a closed straightening disc $\Delta\subset W$
+which meets the projected loop in a single crosscut (a diameter in the straightening coordinates);
+this is possible because the collapse is injective on $O$ and, $K_s$ being an embedded circle, near
+each of its points $K_s\cap W$ is a single arc; centre $\Delta$ at a point of the strand. Replace
+that crosscut by one of the two boundary arcs of $\Delta$ with the same endpoints. The modified loop
+misses $\intr\Delta$, so its mod-$2$ index is constant on $\intr\Delta$. The mod-$2$ difference of
+the two loops (as $1$-cycles) is the Jordan curve formed by the crosscut and the boundary arc, whose
+index is $1$ on one side of the crosscut in $\Delta$ and $0$ on the other. Since mod-$2$ indices add,
+$i_s$ takes opposite values on the two sides. Suppose $K_s\cap W\ne K_t\cap W$ for some $s\in R$,
+and take $y\in W$ on one curve but not the other, say $y\in K_s\setminus K_t$. A small disc around
+$y$ misses $K_t$ and meets $K_s$ in one strand. On this disc $i_t$ is constant and $i_s$ jumps
+across the strand, but $i_s=i_t$ at all generic observers, which are dense on both sides. This is a
+contradiction; the case $y\in K_t\setminus K_s$ is the same.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig11.pdf}
+\caption{Local rigidity. Left: at a sign-changing strand the two local sides have opposite signs.
+Centre: at a same-sign strand both sides have the same sign; such strands do not move under small
+motions of generic sites. Right: the grid lemma. The pairs $(u,v)$ at which a generic observer lies
+on the midset form a product $E\times F$ (red dots, schematically) of nowhere dense sets; every row
+and every column off $E$ and $F$ (green) meets every other, so the complement is
+connected.}\label{fig:rigidity}
+\end{figure}
+
+\subsection{The theorem}\label{ss:boundary-thm}
+\emph{Idea.} Near a free edge, a midset that separates a site in the chart from a site near the
+edge must reach the edge, and parity forces a touching (same-sign) strand to run from each half of
+the edge into the chart. By local rigidity, all observers on touching strands have distance to the
+site $a$ independent of small motions of $a$, and this forces distinct such observers to have
+distinct distances to $a$. Two touching strands starting on the two halves of the edge, however,
+both cross the level $h_a=\delta/2$ (\figref{fig:boundary}).
+
+\begin{theorem}\label{thm:boundary}
+If $n=2$, then $X$ contains no boundary chart.
+\end{theorem}
+
+\begin{proof}
+Suppose a boundary chart exists. Inside it choose a closed half-disc $H$, with straight base $B$ on
+the free edge and an artificial semicircle $S$, lying with its corners strictly inside the chart.
+Let $O=H\setminus(B\cup S)$ be the open half-disc in the chart coordinates; it is a plane chart,
+and $\partial H=B\cup S$ is its frontier. Let $p$ be the midpoint of $B$ and $\delta=d(p,S)>0$.
+Choose points $l,p,r$ in this order on a subinterval of $B$ all of whose points are within
+$\delta/8$ of $p$ (\figref{fig:boundary}).
+
+\emph{Step 1: choosing a site.} Choose disjoint open discs $A,L,L'\subset O$ near $p,l,r$ such that
+$d(a,p)<\delta/8$ for $a\in A$; such that for $(a,b)\in A\times L$ the signs of $f_{(a,b)}$ at $l$
+and $p$ are strict and opposite; and similarly for $A\times L'$ at $p$ and $r$. This is possible
+because the pair $(p,l)$ has $f_{(p,l)}(p)<0<f_{(p,l)}(l)$, and strict signs persist
+(Lemma~\ref{lem:stability}). By the Kuratowski--Ulam theorem \cite[Theorem~8.41]{Kechris} there is
+$a\in A$ whose section $G_a=\{b:\ (a,b)\in G\}$ is comeagre in both $L$ and $L'$. Fix this $a$.
+
+\emph{Step 2: the components of a midset in the half-disc.} For $b\in G_a\cap(L\cup L')$ the circle
+$\partial H=B\cup S$ meets $K_{(a,b)}$ at least twice, once on each of the two arcs of $\partial H$
+between the two opposite-sign points. So $K_{(a,b)}\setminus O$ has at least two points; hence no
+component of $K_{(a,b)}\cap O$ is the circle minus one point, and every component is an open arc,
+closed in $O$ (a component of a closed set), whose closure is an arc with two distinct endpoints on
+$\partial H$: a crosscut of $H$. Along such a component, being same-sign is locally constant, so
+each component is either same-sign or sign-changing. Call the same-sign components, for all
+$b\in G_a\cap(L\cup L')$, the \emph{collected arcs}.
+
+\emph{Step 3: collected arcs consist of observers with locally constant distances.} Let
+$A\supset A_1\supset A_2\supset\cdots$ be a decreasing base of open neighbourhoods of $a$ (all
+contained in the plane chart $O$), and
+\[
+P_j(a)=\{z\in X:\ d(z,\cdot)\text{ is constant on }A_j\}.
+\]
+These sets increase with $j$, and $P_j(a)\subset J_j$, where $J_j$ is the midset of two distinct
+points of $A_j$, a circle. By Lemma~\ref{lem:rigidity} applied to $(a,b)\in G$, each point of a
+collected arc has a neighbourhood subarc in some $P_j(a)$: nearby pairs $(a',b)$ have the same
+midset near that point, so $d(z,a')=d(z,b)=d(z,a)$ for $a'$ near $a$.
+
+\emph{Step 4: collected arcs are disjoint or equal, and countable.} If two collected arcs meet at a
+point $y$, subarcs of both around $y$ lie in one circle $J_j$ (take the larger index), and each is a
+relative neighbourhood of $y$ there; so the arcs coincide near $y$. Their intersection is thus open
+in each arc, and closed in each because both are closed in $O$; so the arcs are equal. Each
+collected arc contains an open subarc of some $J_j$, and a circle contains only countably many
+disjoint open arcs, so there are only countably many collected arcs.
+
+\emph{Step 5: the distance to $a$ separates collected observers.} The function $h_a=d(a,\cdot)$ is
+injective on $\bigcup_jP_j(a)$. Indeed, if distinct $z,z'$ there had $d(a,z)=d(a,z')$, then for
+large $j$ both have constant distance to the points of $A_j$, with the same constant, so the open
+subset $A_j$ of the plane chart $O$ lies in the circle $M(z,z')$, which is impossible (a circle has
+empty interior in the plane).
+
+\emph{Step 6: excluding arcs that return to the base.} Let $C$ be the closure of a collected arc
+with both endpoints $c_1,c_2$ on $B$ (corners count as points of $B$). Then $C$ separates $X$.
+Indeed, in the chart coordinates $C\cup[c_1,c_2]$ is a Jordan curve, and its bounded complementary
+domain $Q$ (the \emph{pocket}) lies in $O$, because the lower half-plane and $B\setminus[c_1,c_2]$
+lie in the unbounded domain. The set $Q\cup(c_1,c_2)$ is open in $X\setminus C$ (using half-disc
+neighbourhoods in the larger chart along the base), and it is relatively closed in $X\setminus C$
+because its closure $Q\cup C\cup[c_1,c_2]$ is compact and meets $X\setminus C$ only in
+$Q\cup(c_1,c_2)$, the corners $c_1,c_2$ lying on $C$. Its complement in $X\setminus C$ is nonempty
+(it contains points of $O$ near $S$). Now the set $\{b\in L\cup L':\ C\subset M(a,b)\}$ is
+relatively closed. If it contained an open disc $V_0$, every observer on $C$ would have constant
+distance on $V_0$, so $C$ would lie in $M(v,w)$ for all distinct $v,w\in V_0$, and
+Lemma~\ref{lem:shared} would make $X\setminus C$ path connected. So this set is nowhere dense.
+Remove these countably many nowhere dense sets and choose $b_l\in L$ and $b_r\in L'$ in the
+remaining comeagre parts of $G_a$. For these two choices, the closure of every same-sign component
+meets $S$.
+
+\emph{Step 7: a same-sign contact on each half of the base.} Put $K=K_{(a,b_l)}$, identify the base
+with a horizontal interval in the chart coordinates (writing $l,p$ also for their horizontal
+coordinates), and for small $\eta>0$ let $\Omega=(l-\eta,p+\eta)\times[0,\eta)\subset H$ be a thin
+strip along $[l,p]$; its closure misses $S$ and the corners. Since $l,p\notin K$ and $K$ is closed,
+we may take $\eta$ so small that the vertical segments $\{l\}\times[0,\eta/2]$ and
+$\{p\}\times[0,\eta/2]$ miss $K$; their upper endpoints $l',p'$ lie in $\Omega\cap O$. Let
+$\Theta=[l-\eta/2,p+\eta/2]\times[\eta/4,3\eta/4]$, a compact subset of $\Omega\cap O$ whose
+interior is connected and contains $l',p'$. By Step~2 (with $b=b_l$) the components of $K\cap O$
+are open arcs, closed in $O$; only finitely many of them meet $\Theta$. Their union is a properly
+embedded $1$-manifold with finitely many components in the plane domain $O$, hence tame: some
+homeomorphism of $O$ carries it onto a PL $1$-submanifold \cite[Sections~9--10]{Moise}. In these
+tamed coordinates join $l'$ to $p'$ by a simple PL arc in $\intr\Theta$ in general position with
+respect to that union and meeting the two vertical segments only at $l'$ and $p'$ (their parts in
+$\Theta$ are slits from the bottom edge, so $\intr\Theta$ minus them stays connected); it misses
+the other components of $K\cap O$, which do not meet $\Theta$. Together with the two vertical
+segments this gives a simple arc $\gamma$ from $l$ to $p$, lying in $\Omega$ and in $O$ except at
+its ends, which crosses $K$ transversally in finitely many points, at each of which $K$ is a single
+strand. Close $\gamma$ to a simple closed curve $\Lambda$ by a return arc from $p$ to $l$ which,
+except at its endpoints, lies in the open mirror strip $(l-\eta,p+\eta)\times(-\eta,0)$ of a
+fictitious lower half-plane glued to the chart along the free edge. For $y\in K\setminus\gamma$ let
+$\omega(y)\in\Z/2$ be the winding number mod~$2$ of $\Lambda$ around $y$ if $y$ lies in the boundary
+chart (doubled along the free edge, and regarded as an open subset of $\R^2$), and $\omega(y)=0$
+otherwise. Since $\Lambda$ lies in $\Omega$ and its mirror image, $\omega=0$ near $S$, near the
+corners and outside $\Omega$, so $\omega$ is locally constant on $K\setminus\gamma$ (near points of
+$B$ the curve $K$ stays in $H$, and $\Lambda$ meets $B$ only at $l,p\notin K$). At each crossing
+$\omega$ changes, since $\Lambda$ is simple and $K$ crosses it transversally. Going once around the
+circle $K$ the number of changes is even, so $\gamma$ crosses $K$ an even number
+of times. On the other hand $f_{(a,b_l)}$ has opposite signs at $l$ and $p$, so $\gamma$ crosses an
+odd number of sign-changing strands. Therefore $\gamma$ crosses at least one same-sign strand
+(\figref{fig:parity}).
+
+\emph{Step 8: the contradiction.} Take strips $\Omega_k$ as above with $\eta_k\downarrow 0$, and the
+corresponding paths $\gamma_k$. Each $\gamma_k$ crosses some same-sign component of $K\cap O$. Each
+such component has closure meeting $S$ (Step~6) and comes within
+$\varepsilon_k=\sup_{y\in\Omega_k}d(y,[l,p])$ of $[l,p]$, where $\varepsilon_k\to 0$; so for large
+$k$ its diameter is at least $d([l,p],S)/2>0$. A circle contains only finitely many pairwise
+disjoint arcs of diameter bounded below: by uniform continuity of a parametrization $S^1\to K$,
+their parameter intervals have lengths bounded below. Hence one same-sign component is crossed by
+$\gamma_k$ for infinitely many $k$, and therefore comes within $\varepsilon_k$ of $[l,p]$ for
+infinitely many $k$; its closure meets $[l,p]$. Since $l,p\notin K$ and the open arc lies in $O$, it
+does so at an endpoint in $(l,p)$; its other endpoint lies on $S$. The same argument with $b_r$
+gives a collected arc from a point of $(p,r)$ to $S$. These two collected arcs have different base
+endpoints, so they are distinct, hence disjoint (Step~4). On each, $h_a$ is less than $\delta/4$ at
+the base endpoint and more than $7\delta/8$ at the endpoint on $S$, so each contains an observer
+with $h_a=\delta/2$. These are two distinct points of $\bigcup_jP_j(a)$ with the same value of
+$h_a$, contradicting Step~5.
+\end{proof}
+
+\emph{What fails without Step 6.} A crosscut of a planar domain need not separate it (an arc
+joining the two boundary circles of an annulus does not), so one cannot argue directly with
+arbitrary crosscuts. The free edge is used to make arcs that return to the edge separate (they cut
+off a pocket), and such arcs are then excluded by the shared-arc lemma. See \figref{fig:pockets}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig12.pdf}
+\caption{The boundary argument. A half-disc $H$ on the free edge $B$, the base points $l,p,r$ and
+a site $a$ near $p$. For suitable second sites $b_l$ and $b_r$, same-sign arcs run from $(l,p)$
+and from $(p,r)$ to the artificial semicircle $S$. Both meet the level $h_a=\delta/2$ (red points),
+but distinct observers on same-sign arcs must have distinct distances to $a$.}\label{fig:boundary}
+\end{figure}
+
+\begin{corollary}\label{cor:polyhedra}
+Among nondegenerate finite polyhedra, exactly those homeomorphic to $S^2$ admit a compatible metric
+all of whose midsets are circles.
+\end{corollary}
+
+\begin{proof}
+Let $X$ be such a polyhedron with such a metric. It is connected by Lemma~\ref{lem:connected}.
+Steps 1--3 of the proof of Corollary~\ref{cor:pseudo}, which do not use the hypothesis on $\Ch^2$,
+show that every maximal simplex is a triangle and every edge lies in one or two triangles. An
+interior point of an edge with only one triangle has a boundary chart, which is excluded by
+Theorem~\ref{thm:boundary}. So every edge lies in exactly two triangles, and the sum of all
+triangles (there is at least one) is a nonzero mod-$2$ cycle; by step 4 of that proof,
+$\Ch^2(X;\F_2)\ne 0$, and Corollary~\ref{cor:pseudo} gives $X\cong S^2$. The converse is
+Example~\ref{ex:round}.
+\end{proof}
+
+\begin{corollary}\label{cor:semialgebraic}
+A nondegenerate compact connected semialgebraic subset of a Euclidean space, with any compatible
+metric with circle midsets, is homeomorphic to $S^2$.
+\end{corollary}
+
+\begin{proof}
+A compact semialgebraic set is homeomorphic to a finite polyhedron \cite[Theorem~3.12]{Coste};
+apply Corollary~\ref{cor:polyhedra}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig13.pdf}
+\caption{Why pockets are needed. Left: an arc whose two endpoints lie on the free edge cuts off a
+pocket and separates. Right: in general a crosscut need not separate a planar
+domain.}\label{fig:pockets}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig14.pdf}
+\caption{The parity count of Step~7. The path $\gamma$ from $l$ to $p$ in the thin strip $\Omega$
+(upper half of the dotted rectangle), closed by a return arc (dashed) in the mirror strip of a
+fictitious lower half-plane, crosses the circle $K$ an even number of times (red points). Since
+$f>0$ at $l$ and $f<0$ at $p$, it crosses an odd number of sign-changing strands, so it also crosses
+a same-sign strand. Here there is one crossing of each kind; the signs of $f$ on the two local
+sides of each strand are marked.}\label{fig:parity}
+\end{figure}
+
+\section{The exchange graph}\label{sec:graph}
+
+In this section $n=2$, $F$ is a field, and $H=\Ch^1(X;F)$.
+
+\emph{Idea.} For circle midsets the exchange argument does not kill $\Ch^1$, but it still produces a
+combinatorial structure: each pair of sites decides, for classes vanishing on the midset, which
+part lives on which side. These decisions vary upper semicontinuously and are reversed by the swap,
+which is exactly what is needed for an equivariant map to a graph with a free involution, hence to
+the circle (\figref{fig:graph}). An equivariant map from the deleted product to the circle is the
+classical certificate of planarity for graphs.
+
+\begin{theorem}\label{thm:exchange-graph}
+If $\dim_FH\ge 2$, then $T$ admits a continuous map to $S^1$ that is equivariant for the swap on $T$
+and the antipodal map on $S^1$. Consequently $X$ embeds in $S^2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the side projection.} Since $K_t$ is connected,
+$\Ch^0(D_t^-)\oplus\Ch^0(D_t^+)\to\Ch^0(K_t)$ is surjective, so by (C1) restriction
+$H\to\Ch^1(D_t^-)\oplus\Ch^1(D_t^+)$ is injective, with image the kernel of the difference map to
+$\Ch^1(K_t)$. If $v\in H$ and $v|_{K_t}=0$, there is therefore a unique $P_t(v)\in H$ restricting to
+$v$ on $D_t^-$ and to $0$ on $D_t^+$. Then $v-P_t(v)$ restricts to $0$ on $D_t^-$ and to $v$ on
+$D_t^+$, and $P_{\tau t}(v)=v-P_t(v)$.
+
+\emph{Step 2: labels.} Fix a two-dimensional subspace $V\subset H$ and put
+$E_t=\ker(V\to\Ch^1(K_t))$. Since $\dim\Ch^1(K_t)\le 1$, $\dim E_t\in\{1,2\}$. The \emph{label} of
+$t$ is the linear map $P_t:E_t\to H$ together with its domain. Order labels by extension of maps.
+For each basis vector $v$ of $E_t$, the classes $P_t(v)$ and $v-P_t(v)$ vanish on neighbourhoods of
+$D_t^+$ and $D_t^-$ respectively (C2), hence on $D_s^+$ and $D_s^-$ for $s$ near $t$
+(Lemma~\ref{lem:stability}). Then $v|_{K_s}=0$ and, by uniqueness, $P_s(v)=P_t(v)$. So \emph{every
+label is extended by the labels of all nearby pairs}.
+
+\emph{Step 3: the graph.} Let $\Gamma$ be the order complex of the set of labels that occur. A
+strictly increasing chain has length at most two (domains of dimensions one and two), so $\Gamma$
+is a graph, whose edges join a rank-one label to a rank-two label extending it; we give $\Gamma$ the
+weak (CW) topology. The swap acts on labels by $(E,P)\mapsto(E,v\mapsto v-P(v))$; it preserves the
+order (if $P'$ extends $P$, then $\mathrm{id}-P'$ extends $\mathrm{id}-P$), so it acts on $\Gamma$
+simplicially. It has no fixed label: if $P(v)=v-P(v)$ for some $v\ne 0$ in $E$, this class vanishes
+on both closed sides, hence is zero by injectivity, and then $v=P(v)+(v-P(v))=0$. Since the swap
+preserves ranks, it also fixes no edge and reverses no edge. So the swap acts freely on $\Gamma$.
+
+\emph{Step 4: a map to the graph.} Let $\Lambda\subset T$ be the set of pairs with rank-one labels
+and $\Lambda_i$ the set with label $i$. By Step~2, the rank-two locus is open, so $\Lambda$ is
+closed. Near any pair $t$ only labels extending the label of $t$ occur; hence a neighbourhood of
+$t$ meets at most one $\Lambda_i$ (none if $t$ has rank two, and only
+$\Lambda_{\mathrm{label}(t)}$ otherwise). So $\{\Lambda_i\}$ is a discrete family, each
+$\Lambda_i$ is closed (a limit of points of $\Lambda_i$ has label $i$), and
+$\Lambda\setminus\Lambda_i$ is closed. For each rank-two label $j$ the set $O_j$ of pairs with label
+$j$ is open. Choose pairwise disjoint open sets $W_i\supset\Lambda_i$ inside the open sets where the
+label extends $i$; with the swap-invariant metric
+$d_T((x,y),(x',y'))=d(x,x')+d(y,y')$ on $T$ one may take
+$W_i=\{t:\ d_T(t,\Lambda_i)<d_T(t,\Lambda\setminus\Lambda_i)/3\}$ intersected with that open set
+(with $d_T(t,\varnothing)=\infty$), which makes the choice equivariant. The sets $W_i,O_j$ cover
+$T$; each point lies in at most one $W_i$ and one $O_j$; and $W_i\cap O_j\ne\varnothing$ implies
+that $j$ extends $i$. Take a locally finite partition of unity $(\varphi_C)$ subordinate to this
+cover and indexed by its members $C$ (the cover is swap-invariant: $\tau W_i=W_{\tau i}$ and
+$\tau O_j=O_{\tau j}$). The functions
+$\psi_C(t)=\frac12\bigl(\varphi_C(t)+\varphi_{\tau C}(\tau t)\bigr)$ form an equivariant partition
+of unity subordinate to the same cover. Its barycentric map sends $t$ to the point of the nerve
+with barycentric coordinates $(\psi_C(t))_C$; the nerve is a subcomplex of $\Gamma$ (a member $W_i$
+corresponds to the vertex $i$, a member $O_j$ to the vertex $j$), and by local finiteness the map
+takes values locally in a finite subcomplex, so it is continuous for the weak topology. It is
+equivariant by construction.
+
+\emph{Step 5: to the circle.} Send the two vertices of each swap orbit to an antipodal pair of
+points of $S^1$, map one edge of each edge orbit by any path between the images of its endpoints,
+and map the partner edge by the antipodal path. This gives an equivariant map $\Gamma\to S^1$, and
+the composite $T\to S^1$ is the required map.
+
+\emph{Step 6: planarity.} For a triangulated graph $P\subset X$ write
+\[
+D(P)=\bigcup_{\substack{\sigma,\eta\in P,\\ \sigma\cap\eta=\varnothing}}|\sigma|\times|\eta|
+\subset T
+\]
+for its simplicial deleted product, with the swap $(x,y)\mapsto(y,x)$. If $X$ contained a
+subdivision of $K_5$ or $K_{3,3}$, restricting the map of Step~5 to its simplicial deleted product
+would give an equivariant map $D(P)\to S^1$. This is impossible. The mod-$2$ van Kampen
+obstruction of a graph is the square $w_1(\xi)^2$ of the first Stiefel--Whitney class of the line
+bundle $\xi$ associated with the double cover of the deleted product over its quotient by the swap
+\cite[Section~3]{Melikhov}; an equivariant map to $S^1$ pulls $w_1(\xi)$ back from $\R P^1$, where
+its square vanishes; and the obstruction of $K_5$ and of $K_{3,3}$ is nonzero
+\cite[Section~3]{Melikhov}, \cite[proof of Theorem~6.2]{CGN}; for a subdivision one restricts to the
+deleted product of the original graph, which is contained in that of the subdivision. By
+Section~\ref{ss:lc} and Lemma~\ref{lem:twopoint}, $X$ is a Peano continuum without cut points. By
+Claytor's theorem \cite{Claytor} (see \cite{Thomassen} for a short proof), a Peano continuum without
+cut points that contains neither $K_5$ nor $K_{3,3}$ embeds in $S^2$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig15.pdf}
+\caption{The exchange graph $\Gamma$. Vertices are labels (rank one or two), edges join a rank-one
+label to a rank-two label extending it, and the swap acts freely. Partner vertices go to antipodal
+points of the circle, and partner edges to antipodal arcs.}\label{fig:graph}
+\end{figure}
+
+\section{Subcontinua of surfaces}\label{sec:surfaces}
+
+In this section $n=2$. We first treat subcontinua of the sphere, then use them to bound the first
+cohomology, and finally pass to closed surfaces.
+
+\subsection{The planar case}\label{ss:planar}
+We use the following classical facts about a Peano continuum $Z\subset S^2$
+\cite[Theorem~8.5]{HruskaWalsh}. If $Z$ has no cut points, then the boundary of each component of
+$S^2\setminus Z$ (a \emph{hole}) is a simple closed curve, and along any sequence of distinct holes
+the diameters tend to zero. If moreover $Z$ has no separating pair of points, then two distinct hole
+boundaries share at most one point, and the hole boundaries are intrinsic: they are exactly the
+embedded circles in $Z$ whose removal does not disconnect $Z$ \cite[proof of
+Proposition~8.6]{HruskaWalsh}; see also \cite[Theorem~6]{RichterThomassen}. In particular they then
+do not depend on the embedding; we call them \emph{peripheral circles}. A hole $U$ with $\partial
+U=J$ is a whole component of $S^2\setminus J$ (it is open, and closed in $S^2\setminus J$), so near
+each point of $J$ it fills exactly one local side of $J$.
+
+\emph{Idea.} A proper planar subcontinuum $X$ with infinitely many holes is planar, so the exchange
+graph alone gives no contradiction. The extra edge $e$ makes the space non-planar, and the question
+becomes whether the equivariant map can be extended across the new cells $e\times B$. Two
+cohomology classes supported near $p$ and near $q$ (detecting pairs of small holes) force the map at
+$(p,x)$ and at $(q,x)$ into two quarter planes that can be joined through the point $c$
+(\figref{fig:planar}). The extension then contradicts the van Kampen obstruction.
+
+\begin{proposition}\label{prop:planar}
+If $X$ embeds in $S^2$, then $X\cong S^2$.
+\end{proposition}
+
+\begin{proof}
+Regard $X\subset S^2$ and suppose $X\ne S^2$. By Lemma~\ref{lem:twopoint}, $X$ is a Peano continuum
+without cut points and without separating pairs, so all the facts above apply, to $X$ and to any
+other embedded copy of $X$.
+
+\emph{Step 1: infinitely many holes.} If there were only finitely many holes, choose a point $p$ on
+one hole boundary and on no other (possible, since two boundaries share at most one point). By the
+Schoenflies theorem there are coordinates near $p$ in which that boundary is a straight line; a
+small round disc around $p$ in these coordinates meets only that hole, which fills one of its
+halves, and so gives a boundary chart of $X$ at $p$, contrary to Theorem~\ref{thm:boundary}. So
+there are infinitely many holes. Choose distinct holes $U,V$ and points $p\in\partial U$,
+$q\in\partial V$ lying on no other hole boundary (the exceptional points of $\partial U$ form a
+countable set, one for each other hole). Every neighbourhood of $p$ meets infinitely many holes:
+otherwise a smaller disc around $p$ would meet only $U$ and give a boundary chart. The same holds
+at $q$ (\figref{fig:planar}).
+
+\emph{Step 2: adding an edge.} Form $Y=X\cup e$ by attaching an arc $e$ with endpoints $p,q$ and
+interior disjoint from $X$. Then $Y$ is a Peano continuum without cut points. It is not planar: in
+an embedding of $Y$ in $S^2$, the interior of $e$ lies in one hole of the embedded copy of $X$,
+whose boundary is a peripheral circle containing both $p$ and $q$; but $p$ and $q$ lie on no common
+peripheral circle. By Claytor's theorem \cite{Claytor,Thomassen}, $Y$ contains a subdivision $G$ of
+$K_5$ or $K_{3,3}$. Since $X$ is planar, $G$ meets the interior of $e$. Every point of $\intr e$ has
+a neighbourhood in $Y$ that is an open interval, so a point of $G\cap\intr e$ has degree at most two
+in $G$; it has degree at least two, since a subdivided $K_5$ or $K_{3,3}$ has no vertex of degree
+one. So it is not a branch point of $G$ and has a two-sided neighbourhood in $G$. Hence
+$G\cap\intr e$ is open and closed in $\intr e$, so $e\subset G$, and $e$ lies in a single edge of the
+underlying $K_5$ or $K_{3,3}$; triangulate $G$ with the branch vertices and $p,q$ as vertices, so
+that $e$ is one edge with vertices $p,q$. Let $L=G\setminus\intr e\subset X$, and let $B$ be the
+union of the closed simplices of $L$ disjoint from $e$; it is compact and misses $p,q$.
+
+\emph{Step 3: two classes supported near the endpoints.} First choose disjoint closed discs
+$N_p\ni p$ and $N_q\ni q$ in $S^2$ so small that every $z\in N_p\cap X$ satisfies
+$d(z,p)<d(p,B)/3$, and similarly at $q$ (possible because $X\to S^2$ is an embedding). Then
+$d(z,x)\ge d(p,x)-d(z,p)>2d(p,B)/3>d(z,p)$ for all $x\in B$: we say $N_p\cap X$ \emph{strictly
+favours} $p$ against $B$. Next, since infinitely many holes meet $\intr N_p$ and $\intr N_q$, choose
+four distinct holes $h_1,h_2$ meeting $\intr N_p$ and $h_3,h_4$ meeting $\intr N_q$, and points
+$y_i\in h_i\cap\intr N_{p\text{ or }q}$. By Alexander duality (C4) the classes $[y_1]-[y_2]$ and
+$[y_3]-[y_4]$ in $\tilde H_0(S^2\setminus X;\F_2)$ give classes $v_1,v_2\in\Ch^1(X;\F_2)$, linearly
+independent because the four holes are distinct components. By naturality of (C4), $v_1$ vanishes
+on $X\setminus\intr N_p$, because $y_1$ and $y_2$ are joined inside $\intr N_p$, in the complement
+of that set; similarly $v_2$ vanishes on $X\setminus\intr N_q$.
+
+\emph{Step 4: a constrained equivariant map.} By Lemma~\ref{lem:requirements} below there is an
+equivariant map $g:D(L)\to S^1\subset\R^2$ on the simplicial deleted product of $L$ such that
+$g(p,x)$ has negative first coordinate and $g(q,x)$ has negative second coordinate for all $x\in B$.
+
+\emph{Step 5: extending over the new cells.} Parametrize $e$ from $p$ to $q$ and let
+$c=(-1,-1)/\sqrt2$. For $x\in B$, on the first half of $e$ join $g(p,x)$ to $c$, and on the second
+half join $c$ to $g(q,x)$, by normalized straight segments; the first coordinate is negative along
+the first segment and the second coordinate along the second, so the normalization is continuous.
+Call the resulting map $g_e:e\times B\to S^1$, and define the map on $B\times e$ by
+$(x,y)\mapsto-g_e(y,x)$. The new cells of $D(G)$ are exactly the products of $e$ with simplices of
+$L$ disjoint from $e$, and their transposes, and the new map agrees with $g$ on their faces. This
+gives an equivariant map $D(G)\to S^1$, which is impossible by the van Kampen obstruction as in
+Theorem~\ref{thm:exchange-graph}; the obstruction survives subdivision because the deleted product
+of a subdivision contains all products of originally disjoint simplices.
+\end{proof}
+
+\begin{lemma}\label{lem:requirements}
+In the situation of the proof of Proposition~\ref{prop:planar} there is a continuous map
+$g:D(L)\to S^1$ with $g(y,x)=-g(x,y)$, such that $g(p,x)$ has negative first coordinate and
+$g(q,x)$ has negative second coordinate for all $x\in B$.
+\end{lemma}
+
+\begin{proof}
+Run the construction of Theorem~\ref{thm:exchange-graph} on the closed, swap-invariant subspace
+$T'=D(L)\subset T$ (with the subspace topology), with $F=\F_2$ and $V_0=\langle v_1,v_2\rangle$ in
+place of $V$. Steps 1--5 of that proof restrict to $T'$ without change.
+
+\emph{Requirements.} Say a label \emph{requires a negative $i$-th coordinate} if $v_i$ is in its
+domain and $P(v_i)=v_i$, and a \emph{positive $i$-th coordinate} if $v_i$ is in its domain and
+$P(v_i)=0$. Extension of labels preserves requirements, and the swap reverses them. For $t=(p,x)$
+with $x\in B$, the closed side $D_t^+=\{d(\cdot,p)\ge d(\cdot,x)\}$ misses $N_p\cap X$ by strict
+favouring, so $v_1$ vanishes on $D_t^+$. Hence $v_1\in E_t$ and $P_t(v_1)=v_1$: the label of
+$(p,x)$ requires a negative first coordinate. Likewise the label of $(q,x)$ requires a negative
+second coordinate.
+
+\emph{The map.} In Step~4 of the proof of Theorem~\ref{thm:exchange-graph}, additionally shrink each
+$W_i$ to miss each of the four closed sets $\{p\}\times B$, $\{q\}\times B$, $B\times\{p\}$,
+$B\times\{q\}$ whose labels carry a requirement that $i$ lacks; this is possible because
+$\Lambda_i$ misses such a set, and it can be done equivariantly. Then at every point of
+$\{p\}\times B$ each active vertex requires a negative first coordinate, and similarly for the
+other three sets. Send each vertex to a point of $S^1$ satisfying all its requirements, partners to
+antipodal points. Map each edge into the set of points satisfying the requirements of its rank-one
+endpoint, which also contains the image of the rank-two endpoint (whose requirements include those
+of the rank-one endpoint); this set is the circle, an open semicircle or an open quarter-circle,
+hence path connected. Use antipodal paths on partner edges. The composite has the required
+properties.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig16.pdf}
+\caption{The planar case. Peripheral circles $\partial U$ and $\partial V$ carry points $p,q$ near
+which infinitely many small holes accumulate (green). Classes $v_1,v_2$ detect pairs of small holes
+inside the discs $N_p,N_q$. The abstract edge $e$ joins points on distinct peripheral circles, so
+$X\cup e$ is not planar.}\label{fig:planar}
+\end{figure}
+
+\subsection{The rank of first cohomology}\label{ss:rank}
+
+\begin{corollary}\label{cor:rank}
+If $n=2$, then $\dim_F\Ch^1(X;F)\le 1$ for every field $F$.
+\end{corollary}
+
+\begin{proof}
+If $\dim_F\Ch^1(X;F)\ge 2$, then $X$ embeds in $S^2$ by Theorem~\ref{thm:exchange-graph}, so
+$X\cong S^2$ by Proposition~\ref{prop:planar}, and $\Ch^1(S^2;F)=0$, a contradiction.
+\end{proof}
+
+\subsection{Closed surfaces}\label{ss:closed-surfaces}
+
+\begin{lemma}\label{lem:capping}
+Let $Z$ be a nondegenerate Peano continuum without cut points, embedded as a proper subset of a
+closed connected surface $M$, with $\dim_{\F_2}\Ch^1(Z;\F_2)<\infty$. Then $Z$ contains an open arc
+or a boundary chart.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: finitely many complementary components.} All coefficients are $\F_2$. The exact
+sequence of the pair $(M,Z)$ contains $\Ch^1(Z)\to\Ch^2(M,Z)\to H^2(M)\cong\F_2$. Moreover
+$\Ch^2(M,Z)\cong H^2_c(M\setminus Z)=\bigoplus_WH^2_c(W)$, the sum over the components $W$ of
+$M\setminus Z$ \cite[Chapter~6, Section~6]{Spanier}; on manifolds this compactly supported
+cohomology agrees with the singular one, and by mod-$2$ Poincar\'e duality for (possibly
+noncompact) surfaces $H^2_c(W)\cong\F_2$ \cite[Section~3.3]{Hatcher}. So $M\setminus Z$ has at most
+$1+\dim\Ch^1(Z)$ components. The frontier of $Z$ in $M$ is nonempty since $M$ is connected.
+
+\emph{Step 2: capping a disc.} Choose a closed coordinate disc $D\subset M$ centred at a frontier
+point, so small that $Z\not\subset D$. Glue an external closed disc $D_{\mathrm{out}}$ to $D$ along
+$\partial D$, forming a sphere $\Sigma$, and put $Z'=(Z\cap D)\cup D_{\mathrm{out}}$
+(\figref{fig:capping}). We check that $Z'$ is a Peano continuum without cut points. Identify
+$\Sigma$ with $\R^2\cup\{\infty\}$ so that, in the coordinates of a coordinate neighbourhood
+$U\supset D$ of $M$, $D$ is the closed unit disc and $D_{\mathrm{out}}$ is the closure of its
+complement; near $\partial D$ we measure distances on both sides with the Euclidean metric of
+$\R^2$.
+\begin{itemize}
+\item \emph{Local connectedness.} At points of $Z\cap\intr D$ this is local connectedness of $Z$,
+and at points of $\intr D_{\mathrm{out}}$ it is clear. Points of $\partial D\setminus Z$ have a
+neighbourhood in $Z'$ contained in $D_{\mathrm{out}}$, because $Z$ is closed. Let
+$x\in Z\cap\partial D$. Given a small $\varepsilon>0$, take a connected open neighbourhood
+$N\subset U$ of $x$ in $Z$ of diameter $<\varepsilon$; it is arcwise connected. For $y\in N\cap D$,
+follow an arc in $N$ from $y$ to $x$ up to its first point $v$ on $\partial D$. This initial arc
+lies in $Z\cap D\subset Z'$. Join $v$ to $x$ by the shorter arc of $\partial D$, which lies in
+$D_{\mathrm{out}}\subset Z'$ and has length at most $(\pi/2)|v-x|<(\pi/2)\varepsilon$. Points of
+$D_{\mathrm{out}}$ near $x$ are joined to $x$ inside $D_{\mathrm{out}}$. Hence every point of $Z'$
+sufficiently near $x$ lies in a connected subset of $Z'$ containing $x$ of diameter less than
+$4\varepsilon$, so $Z'$ is connected im kleinen at $x$. A space that is connected im kleinen at
+every point is locally connected \cite[Chapter~V]{Nadler}. (Connectedness of $Z'$ is proved next.)
+\item \emph{Connectedness and no cut points.} Let $w\in Z'$. Every point of $Z\cap\intr D$ other
+than $w$ is joined to $\partial D$ in $Z'\setminus\{w\}$: since $Z\setminus\{w\}$ is connected and
+open in the Peano continuum $Z$, it is arcwise connected, so there is an arc in $Z\setminus\{w\}$ to
+a point of $Z$ outside $D$; stop it at its first point on $\partial D$. If
+$w\notin\intr D_{\mathrm{out}}$, then $D_{\mathrm{out}}\setminus\{w\}$ is connected and contains
+$\partial D\setminus\{w\}$; if $w\in\intr D_{\mathrm{out}}$, then $D_{\mathrm{out}}\setminus\{w\}$
+is still connected. In all cases $Z'\setminus\{w\}$ is connected.
+\end{itemize}
+
+\emph{Step 3: finitely many holes near the centre.} The holes of $Z'$ in $\Sigma$ lie in $\intr D$,
+have Jordan boundaries and form a null family \cite[Theorem~8.5]{HruskaWalsh}; these two facts need
+only that $Z'$ is a Peano continuum without cut points. Fix a smaller concentric disc
+$D'\subset\intr D$. Only finitely many holes meeting $D'$ have closure touching $\partial D$, since
+their diameters are bounded below. Every other hole meeting $D'$ is open in $M\setminus Z$ with
+boundary in $Z$, hence a component of $M\setminus Z$; there are finitely many of these by Step~1. So
+only finitely many holes meet $D'$, and since the centre is a frontier point, one of their
+boundaries, say $J$, passes through it.
+
+\emph{Step 4: an arc or a chart.} Take a subarc $\alpha\subset J\cap\intr D'$. If another of the
+finitely many boundaries shares an open subarc with $\alpha$, then near an interior point of the
+shared arc each of the two holes fills one local side (as recalled before
+Proposition~\ref{prop:planar}), and since they are disjoint they fill opposite sides; so $Z$ is
+locally that arc: an open arc in $Z$. Otherwise the other boundaries meet $\alpha$ in a closed
+nowhere dense set; at a point of $\alpha$ off this set, a small disc sees only $J$ and its hole, and
+the Schoenflies theorem gives a boundary chart of $Z$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig17.pdf}
+\caption{Capping. A disc $D$ centred on the frontier of $Z$ is capped by an external disc (drawn as
+the orange ring around $D$, glued along $\partial D$). The resulting planar continuum $Z'$ has only
+finitely many holes meeting the smaller disc $D'$; a boundary point of one of them gives either an
+open arc or a boundary chart.}\label{fig:capping}
+\end{figure}
+
+\begin{theorem}\label{thm:surfaces}
+If $n=2$ and $X$ embeds in a closed connected surface $M$, then $X\cong S^2$.
+\end{theorem}
+
+\begin{proof}
+\begin{sloppypar}
+By Lemma~\ref{lem:twopoint}, $X$ is a Peano continuum without cut points, and by
+Corollary~\ref{cor:rank}, $\dim\Ch^1(X;\F_2)\le 1$. If the embedding were not onto,
+Lemma~\ref{lem:capping} would give an open arc or a boundary chart in $X$, excluded by
+Lemma~\ref{lem:patches} and Theorem~\ref{thm:boundary}. So $X=M$ is a closed surface, and
+Theorem~\ref{thm:manifolds} gives $X\cong S^2$.
+\end{sloppypar}
+\end{proof}
+
+\section{Consequences under further hypotheses}\label{sec:further}
+
+Besides the identification of covering dimension with manifold dimension, the proof of Theorem~B
+for $n\ge 3$ uses the manifold hypothesis in three places: local contractibility (for semilocal
+simple connectivity, the agreement of \v{C}ech and singular cohomology, and the homotopy type of a
+CW complex), Poincar\'e duality (to compute $H_{n-1}$ and $H_n$), and the final topological
+recognition. (The case $n=2$ uses only the mod-$2$ fundamental class of a closed surface, the
+agreement of \v{C}ech and singular cohomology, and the classification of surfaces.) Replacing each
+of these by a weaker structure gives the following. Throughout, finite-dimensionality is supplied
+by Theorem~A: $\dim X=n$.
+
+\begin{proposition}\label{prop:anr}
+Let $n\ge 3$ and let $X$ be a continuum with spherical midsets of dimension $n-1$ that is an ANR.
+Then:
+\begin{enumerate}
+\item[(a)] $\pi_1(X)=1$ and $H_i(X;\Z)=0$ for $1\le i\le n-2$;
+\item[(b)] if $\Ch^n(X;\Q)\ne 0$ and $\Ch^n(X;\F_p)\ne 0$ for every prime $p$, then $X$ is
+homotopy equivalent to $S^n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(a)} A compact ANR is locally contractible, hence semilocally simply connected, so
+$\pi_1(X)=1$ by Lemma~\ref{lem:pi1}. On a compact ANR, \v{C}ech and singular cohomology agree
+(Section~\ref{ss:cohomology}), so Lemma~\ref{lem:vanishing} and the universal coefficient argument
+in step~2 of the proof of Theorem~\ref{thm:manifolds} give $H_i(X;\Z)=0$ for $1\le i\le n-2$.
+
+\emph{(b)} By West's theorem \cite{West}, every compact ANR has the homotopy type of a finite CW
+complex; in particular the integral homology groups of $X$ are finitely generated. Let $F$ be $\Q$
+or $\F_p$. By Lemma~\ref{lem:carrier}, $\Ch^{n-1}(X;F)=0$ and $\Ch^n(X;F)\cong F$, and
+$\Ch^q(X;F)=0$ for $q>n$ by Lemma~\ref{lem:dim} and (C3). By the universal coefficient theorem,
+\[
+H^q(X;F)\cong\operatorname{Hom}(H_q(X),F)\oplus\operatorname{Ext}(H_{q-1}(X),F).
+\]
+\begin{itemize}
+\item $q=n-1$: $\operatorname{Hom}(H_{n-1}(X),F)=0$ for $F=\Q$ and all $F=\F_p$; for a finitely
+generated group this forces $H_{n-1}(X)=0$ ($F=\Q$ kills the rank, $F=\F_p$ the $p$-torsion).
+\item $q=n$: since $H_{n-1}(X)=0$, $\operatorname{Hom}(H_n(X),F)\cong F$ for these $F$, so
+$H_n(X)$ has rank one and $H_n(X)\otimes\F_p\cong\F_p$ for every $p$; hence $H_n(X)\cong\Z$.
+\item $q>n$: $\operatorname{Hom}(H_q(X),F)=0$ for these $F$, so $H_q(X)=0$.
+\end{itemize}
+Together with (a), $X$ is a simply connected space of the homotopy type of a CW complex with the
+integral homology of $S^n$. The Hurewicz and Whitehead theorems, as in step~4 of the proof of
+Theorem~\ref{thm:manifolds}, give a homotopy equivalence $S^n\to X$.
+\end{proof}
+
+\emph{Comment.} Hypothesis (b) is the cohomological shadow of ``$X$ has a fundamental class''. The
+carrier lemma converts it into vanishing in degree $n-1$, and the exchange lemma has already
+handled degrees $1,\dots,n-2$. What remains between a homotopy sphere and a sphere is the local
+topology. By Theorem~A and Borsuk's theorem that a finite-dimensional locally contractible
+compactum is an ANR, the ANR hypothesis may be replaced by local contractibility.
+
+Recall that an \emph{ANR homology $n$-manifold} is a locally compact ANR $X$ with
+$H_*(X,X\setminus\{x\};\Z)\cong H_*(\R^n,\R^n\setminus\{0\};\Z)$ for all $x$. It is
+\emph{resolvable} if there is a proper cell-like surjection onto it from a topological $n$-manifold
+without boundary, and it has the \emph{disjoint disks property} if for every $\varepsilon>0$ any two
+maps of the $2$-disc into $X$ can be $\varepsilon$-approximated by maps with disjoint images.
+
+\begin{corollary}\label{cor:anrhm}
+Let $n\ge 3$. A compact ANR homology $n$-manifold with a compatible metric whose midsets are
+homeomorphic to $S^{n-1}$ is homotopy equivalent to $S^n$.
+\end{corollary}
+
+\begin{proof}
+By Lemmas~\ref{lem:connected} and~\ref{lem:dim}, $X$ is connected and $\dim X=n$; in particular
+$X$ is finite-dimensional, so it is a cohomology $n$-manifold over $\Z$ in the sense of Bredon
+\cite[Chapter~V, Section~16]{BredonSheaf} (for locally contractible spaces Borel--Moore and
+singular local homology agree). Its orientation sheaf is locally constant \cite{BredonWilder};
+since $X$ is simply connected (Proposition~\ref{prop:anr}(a)) and locally path connected, it is
+constant, so $X$ is orientable over $\Z$; a cohomology manifold over $\Z$ is one over every field
+$F$, orientable if it is over $\Z$ \cite[Chapter~V, Section~16]{BredonSheaf}. Poincar\'e duality
+for orientable compact connected cohomology manifolds \cite[Chapter~V, Section~9]{BredonSheaf}
+gives $H^n(X;F)\cong F$ for sheaf cohomology with constant coefficients, which agrees with \v{C}ech
+cohomology on paracompact spaces. Apply Proposition~\ref{prop:anr}(b).
+\end{proof}
+
+\begin{corollary}\label{cor:resolvable}
+Let $n\ge 5$. A compact resolvable ANR homology $n$-manifold with the disjoint disks property,
+equipped with a compatible metric whose midsets are homeomorphic to $S^{n-1}$, is homeomorphic to
+$S^n$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:dim}, $\dim X=n$, so the compact ANR $X$ embeds in $\R^{2n+1}$ as a neighbourhood
+retract: it is an ENR homology $n$-manifold. By Edwards' cell-like approximation theorem, a
+resolvable ENR homology $n$-manifold with the disjoint disks property, $n\ge 5$, is a topological
+$n$-manifold; see \cite[Section~24]{Daverman} for $n\ge 6$ and \cite{DavermanHalverson} for $n=5$.
+Being compact with the local homology of $\R^n$ at every point, it is a closed manifold. Apply
+Theorem~\ref{thm:manifolds}.
+\end{proof}
+
+\begin{corollary}\label{cor:cm2}
+Let $n=2$. A compact cohomology $2$-manifold over $\Z$ in the sense of Bredon
+\cite[Chapter~V, Section~16]{BredonSheaf}, with a compatible metric with circle midsets, is
+homeomorphic to $S^2$.
+\end{corollary}
+
+\begin{proof}
+A metrizable, locally compact cohomology $2$-manifold over $\Z$ is a topological $2$-manifold
+\cite[Theorem~V.16.32]{BredonSheaf}. It has no boundary, because a cohomology $n$-manifold has the
+local cohomology of $\R^n$ at every point. So $X$ is a closed surface, and
+Theorem~\ref{thm:manifolds} gives $X\cong S^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:gspace}
+Let $2\le n\le 4$. If a nondegenerate compact Busemann $G$-space has spherical midsets of dimension
+$n-1$, then it is homeomorphic to $S^n$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:dim} the space has dimension $n$. Busemann $G$-spaces of dimension at most $4$
+are topological manifolds without boundary: Busemann for dimensions $1$ and $2$, Krakus for
+dimension $3$ and Thurston for dimension $4$ \cite[Theorems~4.1, 4.4 and~4.5]{HalversonRepovs},
+\cite{Krakus,Thurston}. (That there are no boundary points also follows from the homogeneity of
+$G$-spaces.) Apply Theorem~\ref{thm:manifolds}.
+\end{proof}
+
+For example, the round sphere $S^n$ with its angular metric is a compact $G$-space with great-sphere
+midsets, so Corollary~\ref{cor:gspace} is not vacuous.
+
+\begin{remark}[how the hypotheses enter]
+Proposition~\ref{prop:anr} uses local contractibility (and Theorem~A); Corollary~\ref{cor:anrhm}
+adds the local homology of a manifold, which supplies the top class through duality;
+Corollary~\ref{cor:resolvable} adds the resolvability and general position needed to recognize a
+manifold; and Corollaries~\ref{cor:cm2} and~\ref{cor:gspace} use the classical theorems that
+cohomology $2$-manifolds, and $G$-spaces of dimension at most $4$, are manifolds. For $n\ge 3$ the
+midset hypothesis contributes the dimension, the vanishing of $\pi_1$ and of cohomology in degrees
+$1,\dots,n-2$ (Proposition~\ref{prop:anr}(a)), and, in the presence of a top class, in degree
+$n-1$ as well (Proposition~\ref{prop:anr}(b), Corollary~\ref{cor:anrhm}). In every dimension
+$n\ge 3$ the remaining gap between a homotopy-sphere ANR homology manifold and a sphere is the
+recognition problem for such spaces (resolvability, and the disjoint disks property for $n\ge 5$);
+we do not know whether the midset hypothesis helps there.
+\end{remark}
+
+\section{Scope and limitations}\label{sec:scope}
+
+\begin{enumerate}
+\item[(1)] \emph{What remains open.} Conjecture~\ref{conj:main} is open for every $n\ge 2$. For
+$n=2$, the results reduce the conjecture to spaces that are not finite polyhedra and do not embed
+in closed surfaces, and they show that every counterexample is a two-dimensional Peano continuum
+without cut points, separating pairs, free arcs, three-page books or boundary charts, with
+$\dim_F\Ch^1(X;F)\le 1$ for every field $F$. They do not show that a counterexample is locally
+planar anywhere.
+\item[(2)] \emph{Why counting does not transfer.} In the argument of \cite{Almeida} for two-point
+midsets, a perturbation that destroys a touch creates an isolated new zero, and counting zeros
+gives a contradiction. In dimension two, the analogous perturbation creates a region of the
+opposite sign which need not be isolated; it may extend along the rest of the midset. This is why
+the arguments above use cohomology of the midset and its closed subsets rather than cardinalities.
+\item[(3)] \emph{Why semicontinuity is the right continuity.} The midset map $t\mapsto K_t$ is upper
+semicontinuous by Lemma~\ref{lem:stability}, and Hausdorff continuity on all of the space of pairs
+is not used. The splittings of Lemma~\ref{lem:vanishing} (cohomological) and Lemma~\ref{lem:pi1}
+(group-theoretic) and the labels of Theorem~\ref{thm:exchange-graph} are locally constant, or
+extend nearby, under upper semicontinuous motion alone. Lemma~\ref{lem:param} obtains
+parametrizations that vary continuously in the uniform topology only relative to a dense $G_\delta$
+set of pairs; the winding parities used in Lemma~\ref{lem:rigidity} are made locally constant on
+an open rectangle by the odd-degree map of Lemma~\ref{lem:param}.
+\item[(4)] \emph{Where the hypotheses of Theorem~C are used.} The polyhedral structure is used to
+reduce to pseudo-surfaces (Corollary~\ref{cor:pseudo}), and the surface embedding to apply plane
+topology (Jordan boundaries of holes, Schoenflies) in Proposition~\ref{prop:planar} and
+Lemma~\ref{lem:capping}. Neither hypothesis restricts the metric.
+\item[(5)] \emph{Where higher dimensions differ.} For $n\ge 3$ the analogues of
+Lemma~\ref{lem:book} and Theorems~\ref{thm:boundary} and~\ref{thm:exchange-graph} would require the
+topology of $(n-1)$-spheres in $n$-dimensional spaces, where wild embeddings exist. By contrast,
+Lemmas~\ref{lem:stability}, \ref{lem:exchange-path} and~\ref{lem:connected}
+to~\ref{lem:patches} hold for every $n$, and Lemma~\ref{lem:pi1} for every $n\ge 3$; they allow
+wild embeddings of the midsets. The fundamental-group argument uses only that the midsets are
+simply connected, that $X$ is a Peano continuum (Section~\ref{ss:lc}), and that $X$ is semilocally
+simply connected.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Almeida} L. Alves de Almeida, \emph{The double midset conjecture for metric continua},
+preprint (2026), hexagon:2611.00899v1.
+
+\bibitem{BredonSheaf} G. E. Bredon, \emph{Sheaf Theory}, 2nd ed., Graduate Texts in Mathematics
+170, Springer, 1997.
+
+\bibitem{BredonWilder} G. E. Bredon, Wilder manifolds are locally orientable, Proc. Nat. Acad.
+Sci. U.S.A. 63 (1969), 1079--1081.
+
+\bibitem{CGN} G. Cairns, E. Groves and Y. Nikolayevsky, Bad drawings of small complete graphs,
+Australas. J. Combin. 75 (2019), 322--342.
+
+\bibitem{Claytor} S. Claytor, Topological immersion of Peanian continua in a spherical surface,
+Ann. of Math. 35 (1934), 809--835.
+
+\bibitem{Coste} M. Coste, \emph{An Introduction to Semialgebraic Geometry}, lecture notes, 2002,
+author's notes.
+
+\bibitem{Daverman} R. J. Daverman, \emph{Decompositions of Manifolds}, Academic Press, 1986;
+reprinted AMS Chelsea, 2007.
+
+\bibitem{DavermanHalverson} R. J. Daverman and D. M. Halverson, The cell-like approximation
+theorem in dimension 5, Fund. Math. 197 (2007), 81--121.
+
+\bibitem{DKY} W. D\k{e}bski, K. Kawamura and K. Yamada, Subsets of $\R^n$ with convex midsets,
+Topology Appl. 60 (1994), 109--115.
+
+\bibitem{Freedman} M. H. Freedman, The topology of four-dimensional manifolds, J. Differential
+Geom. 17 (1982), 357--453.
+
+\bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{Hattori} Y. Hattori, Special metrics, in \emph{Proceedings of the Ninth Prague
+Topological Symposium} (Prague, 2001), Topology Atlas, Toronto, 2002, 155--164;
+arXiv:math/0204130.
+
+\bibitem{HalversonRepovs} D. M. Halverson and D. Repov\v{s}, The Bing--Borsuk and the Busemann
+conjectures, Math. Commun. 13 (2008), 163--184; arXiv:0811.0886.
+
+\bibitem{HruskaWalsh} G. C. Hruska and G. S. Walsh, Planar boundaries and parabolic subgroups,
+Math. Res. Lett. 30 (2023), 1081--1112; arXiv:2008.07639.
+
+\bibitem{HurewiczWallman} W. Hurewicz and H. Wallman, \emph{Dimension Theory}, Princeton
+University Press, 1941.
+
+\bibitem{JanosMartin} L. Janos and H. Martin, Metric characterizations of dimension for separable
+metric spaces, Proc. Amer. Math. Soc. 70 (1978), 209--212.
+
+\bibitem{Kechris} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in
+Mathematics 156, Springer, 1995.
+
+\bibitem{Krakus} B. Krakus, Any $3$-dimensional $G$-space is a manifold, Bull. Acad. Polon. Sci.
+S\'er. Sci. Math. Astronom. Phys. 16 (1968), 737--740.
+
+\bibitem{LL97} L. D. Loveland and S. M. Loveland, Planar sets that lines hit twice, Houston J.
+Math. 23 (1997), 485--497.
+
+\bibitem{Loveland77} L. D. Loveland, Metric spaces with connected midsets, Houston J. Math. 3
+(1977), 495--501.
+
+\bibitem{LV73} L. D. Loveland and J. E. Valentine, A characterization of $2$-dimensional spherical
+space, Proc. Amer. Math. Soc. 38 (1973), 598--604.
+
+\bibitem{LV75} L. D. Loveland and J. E. Valentine, Characterizing a circle with the double midset
+property, Proc. Amer. Math. Soc. 53 (1975), 443--444.
+
+\bibitem{LW} L. D. Loveland and S. G. Wayment, Characterizing a curve with the double midset
+property, Amer. Math. Monthly 81 (1974), 1003--1006.
+
+\bibitem{Massey} W. S. Massey, \emph{Algebraic Topology: An Introduction}, Graduate Texts in
+Mathematics 56, Springer, 1977.
+
+\bibitem{Melikhov} S. A. Melikhov, The van Kampen obstruction and its relatives, Proc. Steklov
+Inst. Math. 266 (2009), 142--176; arXiv:math/0612082.
+
+\bibitem{Moise} E. E. Moise, \emph{Geometric Topology in Dimensions 2 and 3}, Graduate Texts in
+Mathematics 47, Springer, 1977.
+
+\bibitem{MorganTian} J. Morgan and G. Tian, \emph{Ricci Flow and the Poincar\'e Conjecture}, Clay
+Mathematics Monographs 3, American Mathematical Society, 2007.
+
+\bibitem{Munkres} J. R. Munkres, \emph{Topology}, 2nd ed., Prentice Hall, 2000.
+
+\bibitem{Munkres60} J. R. Munkres, Obstructions to the smoothing of piecewise-differentiable
+homeomorphisms, Ann. of Math. 72 (1960), 521--554.
+
+\bibitem{Nadler} S. B. Nadler, Jr., \emph{Continuum Theory: An Introduction}, Marcel Dekker, 1992.
+
+\bibitem{Newman} M. H. A. Newman, The engulfing theorem for topological manifolds, Ann. of Math.
+84 (1966), 555--571.
+
+\bibitem{RichterThomassen} R. B. Richter and C. Thomassen, $3$-connected planar spaces uniquely
+embed in the sphere, Trans. Amer. Math. Soc. 354 (2002), 4585--4595.
+
+\bibitem{Spanier} E. H. Spanier, \emph{Algebraic Topology}, McGraw--Hill, 1966.
+
+\bibitem{Thomassen} C. Thomassen, The locally connected compact metric spaces embeddable in the
+plane, Combinatorica 24 (2004), 699--718.
+
+\bibitem{Thurston} P. Thurston, $4$-dimensional Busemann $G$-spaces are $4$-manifolds,
+Differential Geom. Appl. 6 (1996), 245--270.
+
+\bibitem{West} J. E. West, Mapping Hilbert cube manifolds to ANR's: a solution of a conjecture of
+Borsuk, Ann. of Math. 106 (1977), 1--18.
+
+\bibitem{Yagasaki} T. Yagasaki, Spaces of embeddings of compact polyhedra into $2$-manifolds,
+Topology Appl. 108 (2000), 107--122; arXiv:math/0010222.
+
+\end{thebibliography}
+
+
+\end{document}

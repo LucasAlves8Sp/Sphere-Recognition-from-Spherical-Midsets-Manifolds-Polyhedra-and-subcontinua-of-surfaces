@@ -70,7 +70,7 @@ independent human expert has yet verified the proofs. Details: [`AI_DISCLOSURE.m
 
 | Path | Contents |
 | --- | --- |
-| [`paper/`](paper/) | The paper (PDF) |
+| [`paper/`](paper/) | The paper (PDF) and its LaTeX source ([`paper/source/`](paper/source/)) |
 | [`lean/`](lean/) | Lean 4 / Mathlib project, with its own [README](lean/README.md) and [`formalization.yaml`](lean/formalization.yaml) |
 | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) | Use of AI |
 | [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json) | Citation and Zenodo metadata |
